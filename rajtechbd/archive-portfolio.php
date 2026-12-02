@@ -7,9 +7,8 @@
 
 get_header();
 
-$theme_uri    = get_template_directory_uri();
-$contact_page = get_page_by_path( 'contact' );
-$contact_url  = $contact_page ? esc_url( get_permalink( $contact_page->ID ) ) : esc_url( home_url( '/contact/' ) );
+$theme_uri   = get_template_directory_uri();
+$contact_url = function_exists( 'rajtechbd_get_page_url' ) ? rajtechbd_get_page_url( 'contact' ) : esc_url( home_url( '/contact/' ) );
 ?>
 
   <!-- Portfolio Archive Header -->
@@ -44,7 +43,7 @@ $contact_url  = $contact_page ? esc_url( get_permalink( $contact_page->ID ) ) : 
                 <div>
                   <?php if ( has_post_thumbnail() ) : ?>
                     <a href="<?php the_permalink(); ?>" class="block h-52 overflow-hidden bg-slate-900">
-                      <?php the_post_thumbnail( 'medium_large', array( 'class' => 'w-full h-full object-cover hover:scale-105 transition-transform duration-500' ) ); ?>
+                      <?php the_post_thumbnail( 'medium_large', array( 'class' => 'w-full h-full object-cover hover:scale-105 transition-transform duration-500', 'loading' => 'lazy', 'decoding' => 'async' ) ); ?>
                     </a>
                   <?php else : ?>
                     <div class="h-52 bg-[#0B1528] flex items-center justify-center text-white/30 font-mono-tag text-xs">

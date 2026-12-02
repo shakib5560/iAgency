@@ -131,13 +131,24 @@ else :
           </div>
 
           <!-- Fast SLA Commitment -->
-          <div class="p-5 rounded-lg border border-[#BAE6FD] bg-[#F0F9FF]">
+          <div class="p-5 rounded-lg border border-[#BAE6FD] bg-[#F0F9FF] mb-4">
             <div class="flex items-center gap-2 text-xs font-mono-tag font-bold text-[#0284C7] uppercase mb-1">
               <span class="w-2 h-2 rounded-full bg-[#0284C7]"></span> GUARANTEED RESPONSE TIME
             </div>
             <p class="text-xs text-[#0369A1] leading-relaxed">
               We respond to all technical scoping inquiries within 4 business hours. Critical enterprise SLA production alerts are handled under 15 minutes.
             </p>
+          </div>
+
+          <!-- Instant Meeting Slot Trigger -->
+          <div class="p-5 rounded-lg border border-[#E2E8F0] bg-white flex items-center justify-between gap-4">
+            <div>
+              <div class="text-xs font-mono-tag font-bold text-[#0F172A] uppercase mb-0.5">LIVE CALENDAR BOOKING</div>
+              <p class="text-xs text-[#475569] m-0">Prefer to pick a specific date and time slot directly?</p>
+            </div>
+            <button type="button" data-open-meeting-modal class="shrink-0 px-4 py-2.5 rounded-[6px] bg-[#0F172A] text-white text-xs font-bold hover:bg-[#1E293B] transition-colors cursor-pointer">
+              Book a Meeting
+            </button>
           </div>
         </div>
 

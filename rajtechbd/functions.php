@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly
 }
 
-define( 'RAJTECHBD_VERSION', '1.2.0' );
+define( 'RAJTECHBD_VERSION', '1.2.1' );
 define( 'RAJTECHBD_DIR', get_template_directory() );
 define( 'RAJTECHBD_URI', get_template_directory_uri() );
 
@@ -252,7 +252,7 @@ function rajtechbd_scripts() {
         RAJTECHBD_VERSION
     );
 
-    // Theme JS
+    // Theme JS (deferred so HTML parsing never blocks)
     wp_enqueue_script(
         'rajtechbd-theme-js',
         RAJTECHBD_URI . '/assets/js/theme.js',
@@ -260,14 +260,94 @@ function rajtechbd_scripts() {
         RAJTECHBD_VERSION,
         true
     );
-
-    // Pass AJAX and nonces to theme.js if needed
-    wp_localize_script( 'rajtechbd-theme-js', 'rajtechbdData', array(
-        'ajaxUrl' => admin_url( 'admin-ajax.php' ),
-        'siteUrl' => home_url( '/' ),
-    ) );
 }
 add_action( 'wp_enqueue_scripts', 'rajtechbd_scripts' );
+
+/**
+ * Defer non-critical frontend theme scripts for faster First Contentful Paint.
+ */
+function rajtechbd_defer_frontend_scripts( $tag, $handle, $src ) {
+    if ( is_admin() ) {
+        return $tag;
+    }
+    $defer_handles = array( 'rajtechbd-theme-js', 'rajtechbd-meeting-booking' );
+    if ( in_array( $handle, $defer_handles, true ) && false === strpos( $tag, ' defer' ) ) {
+        return str_replace( ' src=', ' defer src=', $tag );
+    }
+    return $tag;
+}
+add_filter( 'script_loader_tag', 'rajtechbd_defer_frontend_scripts', 10, 3 );
+
+/**
+ * Strip WordPress core emoji bloat, redundant head links, and pingback attack surface.
+ */
+function rajtechbd_performance_cleanup() {
+    remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
+    remove_action( 'admin_print_scripts', 'print_emoji_detection_script' );
+    remove_action( 'wp_print_styles', 'print_emoji_styles' );
+    remove_action( 'admin_print_styles', 'print_emoji_styles' );
+    remove_filter( 'the_content_feed', 'wp_staticize_emoji' );
+    remove_filter( 'comment_text_rss', 'wp_staticize_emoji' );
+    remove_filter( 'wp_mail', 'wp_staticize_emoji_for_email' );
+    add_filter( 'emoji_svg_url', '__return_false' );
+
+    remove_action( 'wp_head', 'wp_generator' );
+    remove_action( 'wp_head', 'rsd_link' );
+    remove_action( 'wp_head', 'wlwmanifest_link' );
+    remove_action( 'wp_head', 'wp_shortlink_wp_head', 10 );
+    remove_action( 'wp_head', 'adjacent_posts_rel_link_wp_head', 10 );
+}
+add_action( 'init', 'rajtechbd_performance_cleanup' );
+
+add_filter( 'xmlrpc_methods', function ( $methods ) {
+    unset( $methods['pingback.ping'], $methods['pingback.extensions.getPingbacks'] );
+    return $methods;
+} );
+
+add_filter( 'wp_headers', function ( $headers ) {
+    unset( $headers['X-Pingback'] );
+    return $headers;
+} );
+
+/**
+ * Cached page permalink lookup by slug to eliminate repeated get_page_by_path() queries.
+ *
+ * @param string $slug          Page slug.
+ * @param string $fallback_path Optional fallback URL path.
+ * @return string Escaped URL.
+ */
+function rajtechbd_get_page_url( $slug, $fallback_path = '' ) {
+    static $memory_cache = null;
+
+    if ( null === $memory_cache ) {
+        $cached = get_transient( 'rajtechbd_page_urls_v1' );
+        $memory_cache = is_array( $cached ) ? $cached : array();
+    }
+
+    if ( ! isset( $memory_cache[ $slug ] ) ) {
+        $page = get_page_by_path( $slug );
+        if ( $page && 'publish' === $page->post_status ) {
+            $memory_cache[ $slug ] = get_permalink( $page->ID );
+        } else {
+            $path = '' !== $fallback_path ? $fallback_path : '/' . trim( $slug, '/' ) . '/';
+            $memory_cache[ $slug ] = home_url( $path );
+        }
+        set_transient( 'rajtechbd_page_urls_v1', $memory_cache, HOUR_IN_SECONDS );
+    }
+
+    return esc_url( $memory_cache[ $slug ] );
+}
+
+function rajtechbd_flush_page_url_cache( $post_id = 0 ) {
+    if ( $post_id && 'page' !== get_post_type( $post_id ) ) {
+        return;
+    }
+    delete_transient( 'rajtechbd_page_urls_v1' );
+}
+add_action( 'save_post_page', 'rajtechbd_flush_page_url_cache' );
+add_action( 'trashed_post', 'rajtechbd_flush_page_url_cache' );
+add_action( 'deleted_post', 'rajtechbd_flush_page_url_cache' );
+add_action( 'untrashed_post', 'rajtechbd_flush_page_url_cache' );
 
 /**
  * Register Widget Areas
@@ -438,6 +518,19 @@ function rajtechbd_admin_setup_page() {
                     Generate All Starter Pages, Portfolio &amp; Menu
                 </button>
             </form>
+        </div>
+
+        <div style="margin-top: 24px; background: #ffffff; border: 1px solid #E2E8F0; border-radius: 8px; padding: 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;">
+            <div>
+                <h3 style="font-size: 15px; font-weight: 700; color: #0F172A; margin: 0 0 4px 0;">Meeting Booking Calendar &amp; Popup Controls</h3>
+                <p style="font-size: 13px; color: #475569; margin: 0;">
+                    Manage booked meetings, configure working hours &amp; time slots, or dynamically enable/disable the website calendar popup.
+                </p>
+            </div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <a href="<?php echo esc_url( admin_url( 'admin.php?page=rajtechbd-meetings' ) ); ?>" class="button button-primary">Open Meeting Scheduler</a>
+                <a href="<?php echo esc_url( admin_url( 'admin.php?page=rajtechbd-meetings-settings' ) ); ?>" class="button">Popup &amp; Settings</a>
+            </div>
         </div>
 
         <div style="margin-top: 24px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; padding: 20px;">
@@ -675,67 +768,62 @@ function rajtechbd_create_starter_pages() {
 }
 
 /**
- * Automatically ensure the Payment System page exists in WordPress
+ * Ensure core custom-template pages (Payment System & Career) exist once without querying every frontend request.
  */
-function rajtechbd_ensure_payment_system_page() {
-    $slug = 'payment-system';
-    $page = get_page_by_path( $slug );
-    if ( ! $page ) {
-        $page_id = wp_insert_post( array(
-            'post_title'     => 'Payment System',
-            'post_name'      => $slug,
-            'post_content'   => '<!-- Handled by page-payment-system.php -->',
-            'post_status'    => 'publish',
-            'post_type'      => 'page',
-            'comment_status' => 'closed',
-        ) );
-        if ( $page_id && ! is_wp_error( $page_id ) ) {
-            update_post_meta( $page_id, '_wp_page_template', 'page-payment-system.php' );
-        }
-    } else {
-        $current_template = get_post_meta( $page->ID, '_wp_page_template', true );
-        if ( 'page-payment-system.php' !== $current_template ) {
-            update_post_meta( $page->ID, '_wp_page_template', 'page-payment-system.php' );
+function rajtechbd_ensure_core_pages( $force = false ) {
+    if ( ! $force && get_option( 'rajtechbd_core_pages_ensured_v1' ) ) {
+        return;
+    }
+
+    $required_pages = array(
+        'payment-system' => array(
+            'title'    => 'Payment System',
+            'template' => 'page-payment-system.php',
+            'content'  => '<!-- Handled by page-payment-system.php -->',
+        ),
+        'career'         => array(
+            'title'    => 'Career',
+            'template' => 'page-career.php',
+            'content'  => '<!-- Handled by page-career.php -->',
+        ),
+    );
+
+    foreach ( $required_pages as $slug => $cfg ) {
+        $page = get_page_by_path( $slug );
+        if ( ! $page ) {
+            $page_id = wp_insert_post( array(
+                'post_title'     => $cfg['title'],
+                'post_name'      => $slug,
+                'post_content'   => $cfg['content'],
+                'post_status'    => 'publish',
+                'post_type'      => 'page',
+                'comment_status' => 'closed',
+            ) );
+            if ( $page_id && ! is_wp_error( $page_id ) ) {
+                update_post_meta( $page_id, '_wp_page_template', $cfg['template'] );
+            }
+        } else {
+            $current_template = get_post_meta( $page->ID, '_wp_page_template', true );
+            if ( $cfg['template'] !== $current_template ) {
+                update_post_meta( $page->ID, '_wp_page_template', $cfg['template'] );
+            }
         }
     }
+
+    update_option( 'rajtechbd_core_pages_ensured_v1', true );
+    rajtechbd_flush_page_url_cache();
 }
-add_action( 'init', 'rajtechbd_ensure_payment_system_page' );
-add_action( 'after_switch_theme', 'rajtechbd_ensure_payment_system_page' );
+add_action( 'admin_init', 'rajtechbd_ensure_core_pages' );
+add_action( 'after_switch_theme', function () {
+    rajtechbd_ensure_core_pages( true );
+} );
 
 /**
- * Automatically ensure the Career page exists in WordPress
- */
-function rajtechbd_ensure_career_page() {
-    $slug = 'career';
-    $page = get_page_by_path( $slug );
-    if ( ! $page ) {
-        $page_id = wp_insert_post( array(
-            'post_title'     => 'Career',
-            'post_name'      => $slug,
-            'post_content'   => '<!-- Handled by page-career.php -->',
-            'post_status'    => 'publish',
-            'post_type'      => 'page',
-            'comment_status' => 'closed',
-        ) );
-        if ( $page_id && ! is_wp_error( $page_id ) ) {
-            update_post_meta( $page_id, '_wp_page_template', 'page-career.php' );
-        }
-    } else {
-        $current_template = get_post_meta( $page->ID, '_wp_page_template', true );
-        if ( 'page-career.php' !== $current_template ) {
-            update_post_meta( $page->ID, '_wp_page_template', 'page-career.php' );
-        }
-    }
-}
-add_action( 'init', 'rajtechbd_ensure_career_page' );
-add_action( 'after_switch_theme', 'rajtechbd_ensure_career_page' );
-
-/**
- * Universal Route Fallback: If requested URL path is /payment-system/ or /career/ and 404 is triggered, load appropriate template
+ * Universal Route Fallback: If requested URL path is /payment-system/, /career/, or /contact/ and 404 is triggered, load appropriate template
  */
 function rajtechbd_payment_system_template_redirect( $template ) {
     if ( is_404() ) {
-        $req_uri = isset( $_SERVER['REQUEST_URI'] ) ? trim( parse_url( $_SERVER['REQUEST_URI'], PHP_URL_PATH ), '/' ) : '';
+        $req_uri = isset( $_SERVER['REQUEST_URI'] ) ? trim( (string) wp_parse_url( sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ), PHP_URL_PATH ), '/' ) : '';
         if ( 'payment-system' === $req_uri || 'payment' === $req_uri ) {
             global $wp_query;
             if ( is_object( $wp_query ) ) {
@@ -773,17 +861,31 @@ function rajtechbd_payment_system_template_redirect( $template ) {
 add_filter( 'template_include', 'rajtechbd_payment_system_template_redirect', 99 );
 
 /**
+ * SEO Meta, Resource Hints & Schema.org Structured Data
+ */
+if ( file_exists( RAJTECHBD_DIR . '/inc/seo-head.php' ) ) {
+    require_once RAJTECHBD_DIR . '/inc/seo-head.php';
+}
+
+/**
  * Career Applications Database & Admin Management System
  */
-if ( file_exists( get_template_directory() . '/inc/career-applications.php' ) ) {
-    require_once get_template_directory() . '/inc/career-applications.php';
+if ( file_exists( RAJTECHBD_DIR . '/inc/career-applications.php' ) ) {
+    require_once RAJTECHBD_DIR . '/inc/career-applications.php';
 }
 
 /**
  * Technical Discovery Inquiries Database & CRM Pipeline System
  */
-if ( file_exists( get_template_directory() . '/inc/discovery-inquiries.php' ) ) {
-    require_once get_template_directory() . '/inc/discovery-inquiries.php';
+if ( file_exists( RAJTECHBD_DIR . '/inc/discovery-inquiries.php' ) ) {
+    require_once RAJTECHBD_DIR . '/inc/discovery-inquiries.php';
+}
+
+/**
+ * Dynamic Meeting Booking System & Admin Schedule Manager
+ */
+if ( file_exists( RAJTECHBD_DIR . '/inc/meeting-scheduler.php' ) ) {
+    require_once RAJTECHBD_DIR . '/inc/meeting-scheduler.php';
 }
 
 

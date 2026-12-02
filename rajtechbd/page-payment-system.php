@@ -7,9 +7,8 @@
 
 get_header();
 
-$theme_uri    = get_template_directory_uri();
-$contact_page = get_page_by_path( 'contact' );
-$contact_url  = $contact_page ? esc_url( get_permalink( $contact_page->ID ) ) : esc_url( home_url( '/contact/' ) );
+$theme_uri   = get_template_directory_uri();
+$contact_url = function_exists( 'rajtechbd_get_page_url' ) ? rajtechbd_get_page_url( 'contact' ) : esc_url( home_url( '/contact/' ) );
 
 // Handle Payment Verification Form Submission
 $payment_verified_msg = false;

@@ -7,9 +7,8 @@
 
 get_header();
 
-$theme_uri    = get_template_directory_uri();
-$contact_page = get_page_by_path( 'contact' );
-$contact_url  = $contact_page ? esc_url( get_permalink( $contact_page->ID ) ) : esc_url( home_url( '/contact/' ) );
+$theme_uri   = get_template_directory_uri();
+$contact_url = function_exists( 'rajtechbd_get_page_url' ) ? rajtechbd_get_page_url( 'contact' ) : esc_url( home_url( '/contact/' ) );
 
 // Handle Career Application Form Submission
 $application_sent = false;
@@ -364,25 +363,67 @@ else :
           'amber'   => 'bg-amber-50 text-amber-700 border-amber-200',
       );
       ?>
-      <div class="space-y-4">
+      <div class="job-faq-container space-y-4">
         <?php if ( ! empty( $job_openings ) ) : ?>
-          <?php foreach ( $job_openings as $job ) :
+          <?php foreach ( $job_openings as $idx => $job ) :
             $color_key   = isset( $job['badge_color'] ) ? $job['badge_color'] : 'sky';
             $badge_class = isset( $badge_styles[ $color_key ] ) ? $badge_styles[ $color_key ] : $badge_styles['sky'];
+            $panel_id    = 'job-desc-' . ( ! empty( $job['id'] ) ? (int) $job['id'] : (int) $idx );
           ?>
-            <div class="bg-white border border-[#E2E8F0] rounded-xl p-6 hover:border-[#0284C7] transition-all flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-xs">
-              <div>
-                <div class="flex flex-wrap items-center gap-3 mb-2">
-                  <h3 class="text-lg font-bold text-[#0F172A]"><?php echo esc_html( $job['title'] ); ?></h3>
-                  <span class="px-2.5 py-0.5 rounded text-[11px] font-mono-tag font-bold border <?php echo esc_attr( $badge_class ); ?>"><?php echo esc_html( $job['type'] ); ?></span>
+            <div class="job-faq-item bg-white border border-[#E2E8F0] rounded-xl hover:border-[#0284C7] transition-all shadow-xs overflow-hidden">
+              <div class="job-faq-header p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6 cursor-pointer select-none"
+                   role="button"
+                   tabindex="0"
+                   aria-expanded="false"
+                   aria-controls="<?php echo esc_attr( $panel_id ); ?>">
+                <div>
+                  <div class="flex flex-wrap items-center gap-3 mb-2">
+                    <h3 class="text-lg font-bold text-[#0F172A]"><?php echo esc_html( $job['title'] ); ?></h3>
+                    <span class="px-2.5 py-0.5 rounded text-[11px] font-mono-tag font-bold border <?php echo esc_attr( $badge_class ); ?>"><?php echo esc_html( $job['type'] ); ?></span>
+                  </div>
+                  <p class="text-xs text-[#64748B]">
+                    Experience: <?php echo esc_html( $job['experience'] ); ?> &bull; Location: <?php echo esc_html( $job['location'] ); ?><?php if ( ! empty( $job['tech'] ) ) : ?> &bull; Tech: <?php echo esc_html( $job['tech'] ); ?><?php endif; ?>
+                  </p>
                 </div>
-                <p class="text-xs text-[#64748B]">
-                  Experience: <?php echo esc_html( $job['experience'] ); ?> &bull; Location: <?php echo esc_html( $job['location'] ); ?><?php if ( ! empty( $job['tech'] ) ) : ?> &bull; Tech: <?php echo esc_html( $job['tech'] ); ?><?php endif; ?>
-                </p>
+                <div class="flex items-center justify-between md:justify-end gap-3 shrink-0">
+                  <button type="button"
+                          data-apply-role-btn
+                          onclick="event.stopPropagation(); selectPosition('<?php echo esc_attr( wp_slash( $job['title'] ) ); ?>');"
+                          class="shrink-0 px-4 py-2 bg-white hover:bg-[#0284C7] text-[#0284C7] hover:text-white border border-[#0284C7] rounded-lg text-xs font-bold font-mono-tag uppercase transition-all cursor-pointer">
+                    Apply For Role &darr;
+                  </button>
+                  <span class="faq-icon job-faq-icon" aria-hidden="true">&#9660;</span>
+                </div>
               </div>
-              <button type="button" onclick="selectPosition('<?php echo esc_attr( wp_slash( $job['title'] ) ); ?>')" class="shrink-0 px-4 py-2 bg-white hover:bg-[#0284C7] text-[#0284C7] hover:text-white border border-[#0284C7] rounded-lg text-xs font-bold font-mono-tag uppercase transition-all cursor-pointer">
-                Apply For Role &darr;
-              </button>
+
+              <div id="<?php echo esc_attr( $panel_id ); ?>" class="job-faq-body" aria-hidden="true">
+                <div class="job-faq-body-inner">
+                  <div class="border-t border-[#F1F5F9] mx-6 pt-5 pb-6">
+                    <div class="text-[11px] font-mono-tag font-bold uppercase tracking-wider text-[#0284C7] mb-3">
+                      Role Description &amp; Requirements
+                    </div>
+                    <?php if ( ! empty( $job['description'] ) ) : ?>
+                      <div class="job-description-content text-sm text-[#475569] leading-relaxed">
+                        <?php echo wp_kses_post( $job['description'] ); ?>
+                      </div>
+                    <?php else : ?>
+                      <p class="text-sm text-[#64748B] leading-relaxed m-0">
+                        <?php
+                        echo esc_html(
+                            sprintf(
+                                'We are hiring for %s (%s, %s).%s Submit your application below with your Google Drive CV/Resume link to be considered.',
+                                $job['title'],
+                                $job['type'],
+                                $job['location'],
+                                ! empty( $job['tech'] ) ? ' Key focus: ' . $job['tech'] . '.' : ''
+                            )
+                        );
+                        ?>
+                      </p>
+                    <?php endif; ?>
+                  </div>
+                </div>
+              </div>
             </div>
           <?php endforeach; ?>
         <?php else : ?>

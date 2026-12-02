@@ -50,7 +50,7 @@ get_header();
                 <div>
                   <?php if ( has_post_thumbnail() ) : ?>
                     <a href="<?php the_permalink(); ?>" class="block h-52 overflow-hidden bg-slate-900">
-                      <?php the_post_thumbnail( 'medium_large', array( 'class' => 'w-full h-full object-cover hover:scale-105 transition-transform duration-500' ) ); ?>
+                      <?php the_post_thumbnail( 'medium_large', array( 'class' => 'w-full h-full object-cover hover:scale-105 transition-transform duration-500', 'loading' => 'lazy', 'decoding' => 'async' ) ); ?>
                     </a>
                   <?php else : ?>
                     <div class="h-52 bg-[#0B1528] flex items-center justify-center text-white/30 font-mono-tag text-xs p-6 text-center">

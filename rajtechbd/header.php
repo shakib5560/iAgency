@@ -9,9 +9,8 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-$theme_uri    = get_template_directory_uri();
-$contact_page = get_page_by_path( 'contact' );
-$contact_url  = $contact_page ? esc_url( get_permalink( $contact_page->ID ) ) : esc_url( home_url( '/contact/' ) );
+$theme_uri       = get_template_directory_uri();
+$contact_url     = function_exists( 'rajtechbd_get_page_url' ) ? rajtechbd_get_page_url( 'contact' ) : esc_url( home_url( '/contact/' ) );
 $is_main_landing = is_front_page() || is_home();
 ?><!DOCTYPE html>
 <html <?php language_attributes(); ?> class="scroll-smooth">
@@ -130,6 +129,7 @@ $is_main_landing = is_front_page() || is_home();
       if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       if (link.target && link.target !== '_self') return;
       if (link.hasAttribute('download')) return;
+      if ((link.hasAttribute('data-open-meeting-modal') || link.hasAttribute('data-rajtechbd-booking-trigger') || link.classList.contains('rajtechbd-open-booking')) && document.getElementById('rajtechbd-booking-modal')) return;
 
       var href = link.getAttribute('href');
       if (!href || href.charAt(0) === '#' || href.indexOf('javascript:') === 0 || href.indexOf('tel:') === 0 || href.indexOf('mailto:') === 0) return;
@@ -253,21 +253,22 @@ $is_main_landing = is_front_page() || is_home();
       }, 200);
     }
 
-    if (document.readyState === 'complete') {
-      completeLoading();
+    if (document.readyState === 'complete' || document.readyState === 'interactive') {
+      setTimeout(completeLoading, 120);
     } else {
-      window.addEventListener('load', completeLoading);
       document.addEventListener('DOMContentLoaded', function() {
-        if (progress < 65) {
-          progress = 65;
-          bar.style.width = '65%';
-          bar.parentElement.setAttribute('aria-valuenow', 65);
+        if (progress < 75) {
+          progress = 75;
+          bar.style.width = '75%';
+          bar.parentElement.setAttribute('aria-valuenow', 75);
         }
-      });
+        setTimeout(completeLoading, 120);
+      }, { once: true });
+      window.addEventListener('load', completeLoading, { once: true });
     }
 
-    // Safety fallback: guaranteed to dismiss within 1.6s so it never hangs
-    setTimeout(completeLoading, 1600);
+    // Safety fallback: guaranteed to dismiss quickly within 900ms so first paint never stalls
+    setTimeout(completeLoading, 900);
   })();
   </script>
 <?php else : ?>
@@ -330,6 +331,8 @@ $is_main_landing = is_front_page() || is_home();
                  alt="<?php echo esc_attr( get_bloginfo( 'name', 'display' ) ); ?> - Software & ERP Systems" 
                  width="300" 
                  height="72" 
+                 decoding="async"
+                 fetchpriority="high"
                  class="h-9 sm:h-10 md:h-11 w-auto max-w-[170px] sm:max-w-[200px] object-contain transition-transform group-hover:scale-102"
                  style="aspect-ratio: 300 / 72;"
                  onerror="this.onerror=null;this.src='<?php echo esc_url( $theme_uri . '/assets/images/black-logo-1.png' ); ?>';">
@@ -360,7 +363,7 @@ $is_main_landing = is_front_page() || is_home();
         </a>
 
         <!-- Schedule Consultation CTA (Hidden on mobile navbar as requested, visible on tab & desktop) -->
-        <a href="<?php echo $contact_url; ?>" class="hidden md:inline-flex items-center justify-center px-5 py-2.5 rounded-[6px] bg-[#F59E0B] text-[#0F172A] font-bold text-sm tracking-wide hover:bg-[#d97706] hover-lift transition-all shadow-xs">
+        <a id="rajtechbd-navbar-schedule-btn" href="<?php echo $contact_url; ?>" data-open-meeting-modal class="hidden md:inline-flex items-center justify-center px-5 py-2.5 rounded-[6px] bg-[#F59E0B] text-[#0F172A] font-bold text-sm tracking-wide hover:bg-[#d97706] hover-lift transition-all shadow-xs">
           Schedule Consultation
         </a>
 
@@ -387,7 +390,7 @@ $is_main_landing = is_front_page() || is_home();
                alt="<?php echo esc_attr( get_bloginfo( 'name', 'display' ) ); ?> Logo" 
                width="300" 
                height="72"
-               loading="eager"
+               loading="lazy"
                decoding="async"
                class="h-9 sm:h-10 w-auto max-w-[165px] xs:max-w-[185px] object-contain transition-opacity hover:opacity-95"
                style="aspect-ratio: 300 / 72;"
@@ -415,7 +418,7 @@ $is_main_landing = is_front_page() || is_home();
 
     <!-- Mobile Drawer Footer CTA & Contact -->
     <div class="pt-6 border-t border-[#F1F5F9] space-y-3">
-      <a href="<?php echo $contact_url; ?>" class="w-full inline-flex items-center justify-center px-5 py-3 rounded-[6px] bg-[#F59E0B] text-[#0F172A] font-bold text-sm tracking-wide hover:bg-[#d97706] transition-all">
+      <a id="rajtechbd-mobile-schedule-btn" href="<?php echo $contact_url; ?>" data-open-meeting-modal class="w-full inline-flex items-center justify-center px-5 py-3 rounded-[6px] bg-[#F59E0B] text-[#0F172A] font-bold text-sm tracking-wide hover:bg-[#d97706] transition-all">
         Schedule Consultation
       </a>
       <a href="https://wa.me/8801758522846" target="_blank" rel="noopener" class="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-[6px] bg-[#F0FDF4] border border-[#86EFAC] text-[#15803D] font-bold text-xs tracking-wide">

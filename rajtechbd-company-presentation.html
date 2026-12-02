@@ -1,0 +1,3523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RajTechBD — Company Presentation</title>
+  <meta name="description" content="RajTechBD — Software development partner transforming ideas into scalable digital products. Services, complete workflow, team collaboration, payment milestones, and delivery excellence." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-canvas: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --ink-primary: #0b1528;
+      --ink-secondary: #334155;
+      --ink-muted: #475569;
+      --ink-faint: #64748b;
+
+      /* RajTechBD Brand-Inspired Subtle Accents */
+      --brand-red: #c61d23;
+      --brand-red-soft: rgba(198, 29, 35, 0.09);
+      --brand-red-border: rgba(198, 29, 35, 0.24);
+      --brand-sky: #0369a1;
+      --brand-sky-bright: #0284c7;
+      --brand-sky-soft: rgba(2, 132, 199, 0.095);
+      --brand-sky-border: rgba(2, 132, 199, 0.24);
+      --brand-navy: #0b1528;
+      --brand-emerald: #047857;
+      --brand-emerald-soft: rgba(5, 150, 105, 0.105);
+
+      /* Glassmorphism Surfaces (Crisp Visibility on Pure White) */
+      --glass-bg: rgba(255, 255, 255, 0.84);
+      --glass-bg-strong: rgba(255, 255, 255, 0.94);
+      --glass-border: rgba(15, 23, 42, 0.12);
+      --glass-border-strong: rgba(15, 23, 42, 0.17);
+      --glass-shadow:
+        0 18px 42px -14px rgba(15, 23, 42, 0.1),
+        0 4px 12px -2px rgba(15, 23, 42, 0.045),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
+      --glass-shadow-hover:
+        0 24px 52px -14px rgba(15, 23, 42, 0.14),
+        0 6px 16px -2px rgba(15, 23, 42, 0.055),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
+
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    /* Selectable text inside slides for client copy/notes */
+    .slide-inner {
+      user-select: text;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      color: inherit;
+    }
+
+    /* ================= TOP PROGRESS HAIRLINE ================= */
+    .top-progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2.5px;
+      background: rgba(15, 23, 42, 0.045);
+      z-index: 60;
+      pointer-events: none;
+    }
+
+    .top-progress-fill {
+      height: 100%;
+      width: 10%;
+      background: linear-gradient(90deg, var(--brand-red) 0%, var(--brand-sky) 100%);
+      transition: width 0.45s var(--ease-out-expo);
+    }
+
+    /* ================= PERSISTENT HEADER CHROME ================= */
+    .deck-header {
+      position: fixed;
+      top: 3px;
+      left: 0;
+      right: 0;
+      height: 54px;
+      padding: 0 clamp(24px, 3.6vw, 56px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 40;
+      pointer-events: none;
+    }
+
+    .deck-header-left,
+    .deck-header-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      pointer-events: auto;
+    }
+
+    .header-logo-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .header-logo-wrap.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-4px);
+    }
+
+    .header-logo-img {
+      height: 26px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    .header-context-tag {
+      position: fixed;
+      top: 19px;
+      left: clamp(24px, 3.6vw, 56px);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .header-context-tag.is-visible {
+      opacity: 1;
+    }
+
+    .slide-meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border-strong);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    }
+
+    .slide-meta-section {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+    }
+
+    .slide-meta-divider {
+      width: 1px;
+      height: 12px;
+      background: rgba(15, 23, 42, 0.18);
+    }
+
+    .slide-meta-count {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ================= DECK STAGE & AMBIENT CANVAS ================= */
+    .deck-stage {
+      position: relative;
+      width: 100vw;
+      height: 100dvh;
+      background: var(--bg-canvas);
+      overflow: hidden;
+    }
+
+    .ambient-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .ambient-grid {
+      position: absolute;
+      inset: 0;
+      background-size: 52px 52px;
+      background-image:
+        linear-gradient(to right, rgba(15, 23, 42, 0.036) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.036) 1px, transparent 1px);
+      mask-image: radial-gradient(ellipse 92% 86% at 50% 48%, rgba(0, 0, 0, 0.9) 25%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 92% 86% at 50% 48%, rgba(0, 0, 0, 0.9) 25%, transparent 100%);
+    }
+
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(76px);
+      opacity: 0.95;
+      transition: transform 0.9s var(--ease-out-expo), opacity 0.8s ease;
+    }
+
+    .orb-sky {
+      width: 620px;
+      height: 620px;
+      top: -150px;
+      right: -100px;
+      background: radial-gradient(circle, rgba(2, 132, 199, 0.12) 0%, rgba(2, 132, 199, 0) 70%);
+    }
+
+    .orb-red {
+      width: 560px;
+      height: 560px;
+      bottom: -140px;
+      left: -100px;
+      background: radial-gradient(circle, rgba(198, 29, 35, 0.095) 0%, rgba(198, 29, 35, 0) 70%);
+    }
+
+    .orb-slate {
+      width: 480px;
+      height: 480px;
+      top: 34%;
+      left: 38%;
+      background: radial-gradient(circle, rgba(15, 23, 42, 0.045) 0%, rgba(15, 23, 42, 0) 72%);
+    }
+
+    /* ================= INDIVIDUAL SLIDE CONTAINER ================= */
+    .slide {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      padding: max(62px, 6.4vh) clamp(24px, 3.6vw, 56px) max(74px, 8vh);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(14px) scale(0.992);
+      transition:
+        opacity 0.42s var(--ease-out-expo),
+        transform 0.48s var(--ease-out-expo),
+        visibility 0s linear 0.45s;
+    }
+
+    .no-slide-anim,
+    .no-slide-anim * {
+      transition: none !important;
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: none;
+      transition:
+        opacity 0.46s var(--ease-out-expo),
+        transform 0.52s var(--ease-out-expo),
+        visibility 0s linear 0s;
+      z-index: 2;
+    }
+
+    .slide-inner {
+      width: 100%;
+      max-width: min(93vw, 1520px);
+      display: flex;
+      flex-direction: column;
+      gap: clamp(13px, 2vh, 26px);
+    }
+
+    /* Lightweight slide entrance without hiding elements in opacity:0 traps */
+    .slide.active .stagger {
+      opacity: 1;
+    }
+
+    /* ================= SHARED TYPOGRAPHY & GLASS COMPONENTS ================= */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--brand-sky);
+      margin-bottom: 8px;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--brand-red);
+      display: inline-block;
+    }
+
+    .slide-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .slide-title {
+      font-size: clamp(1.85rem, 2.8vw, 2.68rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      color: var(--ink-primary);
+    }
+
+    .slide-subtitle {
+      font-size: clamp(0.95rem, 1.16vw, 1.12rem);
+      color: var(--ink-secondary);
+      line-height: 1.52;
+      max-width: 68ch;
+      margin-top: 7px;
+    }
+
+    .header-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border-strong);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+      white-space: nowrap;
+    }
+
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--glass-shadow);
+      transition: transform 0.28s var(--ease-out-expo), box-shadow 0.28s var(--ease-out-expo), border-color 0.25s ease;
+    }
+
+    .glass-card-hover:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--glass-shadow-hover);
+      border-color: rgba(15, 23, 42, 0.18);
+    }
+
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      background: rgba(241, 245, 249, 0.95);
+      border: 1px solid rgba(15, 23, 42, 0.11);
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .tag-pill.sky {
+      background: var(--brand-sky-soft);
+      border-color: var(--brand-sky-border);
+      color: var(--brand-sky);
+    }
+
+    .tag-pill.red {
+      background: var(--brand-red-soft);
+      border-color: var(--brand-red-border);
+      color: var(--brand-red);
+    }
+
+    .tag-pill.emerald {
+      background: var(--brand-emerald-soft);
+      border-color: rgba(5, 150, 105, 0.2);
+      color: var(--brand-emerald);
+    }
+
+    /* ================= SLIDE 1: COMPANY INTRODUCTION ================= */
+    .s1-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.98fr;
+      gap: clamp(28px, 4.2vw, 68px);
+      align-items: center;
+    }
+
+    .s1-logo {
+      height: clamp(38px, 5vh, 52px);
+      width: auto;
+      display: block;
+      margin-bottom: 18px;
+    }
+
+    .s1-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 15px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--glass-border-strong);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-primary);
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      margin-bottom: 18px;
+    }
+
+    .s1-pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--brand-red);
+    }
+
+    .s1-headline {
+      font-size: clamp(2.3rem, 3.85vw, 3.65rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+      color: var(--ink-primary);
+      margin-bottom: 18px;
+    }
+
+    .s1-headline .accent {
+      color: var(--brand-red);
+    }
+
+    .s1-overview {
+      font-size: clamp(1rem, 1.24vw, 1.18rem);
+      line-height: 1.62;
+      color: var(--ink-secondary);
+      max-width: 56ch;
+      margin-bottom: 20px;
+    }
+
+    .s1-positioning {
+      padding: 16px 20px;
+      border-left: 3.5px solid var(--brand-red);
+      background: rgba(241, 245, 249, 0.88);
+      border-top: 1px solid rgba(15, 23, 42, 0.09);
+      border-right: 1px solid rgba(15, 23, 42, 0.09);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.09);
+      border-radius: 0 12px 12px 0;
+      font-size: clamp(0.94rem, 1.08vw, 1.04rem);
+      line-height: 1.56;
+      color: var(--ink-primary);
+      font-weight: 500;
+      max-width: 56ch;
+      margin-bottom: 24px;
+    }
+
+    .s1-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(15, 23, 42, 0.12);
+      max-width: 600px;
+    }
+
+    .s1-metric-val {
+      font-size: clamp(1.25rem, 1.7vw, 1.65rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+    }
+
+    .s1-metric-lbl {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-top: 3px;
+    }
+
+    .s1-visual-frame {
+      position: relative;
+      padding: 16px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border-strong);
+      box-shadow: 0 28px 64px -18px rgba(15, 23, 42, 0.15);
+    }
+
+    .s1-photo-box {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      height: clamp(290px, 47vh, 460px);
+      background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+      border: 1px solid rgba(15, 23, 42, 0.09);
+    }
+
+    .s1-photo-box img {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-fallback-pattern {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(2, 132, 199, 0.12), transparent 55%),
+        radial-gradient(circle at 80% 80%, rgba(198, 29, 35, 0.1), transparent 55%),
+        #f1f5f9;
+    }
+
+    .s1-float-card {
+      position: relative;
+      z-index: 3;
+      margin-top: -56px;
+      margin-left: 16px;
+      margin-right: 16px;
+      padding: 16px 20px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border-strong);
+      box-shadow: 0 14px 32px -8px rgba(15, 23, 42, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .s1-float-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .s1-float-sub {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    /* ================= SLIDE 2: OUR SERVICES ================= */
+    .s2-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(11px, 1.5vh, 22px) clamp(14px, 1.5vw, 22px);
+    }
+
+    .service-card {
+      position: relative;
+      padding: clamp(15px, 2.1vh, 26px) clamp(16px, 1.8vw, 24px);
+      min-height: clamp(138px, 21vh, 226px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: clamp(10px, 1.4vh, 14px);
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--brand-red), var(--brand-sky-bright));
+      opacity: 0.18;
+      transition: opacity 0.25s ease;
+    }
+
+    .service-card:hover::before {
+      opacity: 1;
+    }
+
+    .service-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .service-num {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--brand-red);
+      letter-spacing: 0.08em;
+    }
+
+    .service-icon-box {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: #f1f5f9;
+      border: 1px solid rgba(15, 23, 42, 0.11);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-primary);
+      flex-shrink: 0;
+    }
+
+    .service-title {
+      font-size: clamp(1.02rem, 1.2vw, 1.16rem);
+      font-weight: 700;
+      line-height: 1.28;
+      color: var(--ink-primary);
+      margin-bottom: 6px;
+    }
+
+    .service-desc {
+      font-size: clamp(0.84rem, 0.96vw, 0.94rem);
+      line-height: 1.5;
+      color: var(--ink-secondary);
+    }
+
+    .service-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 11px;
+      border-top: 1px solid rgba(15, 23, 42, 0.09);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    /* ================= SLIDE 3: FROM IDEA TO PRODUCT ================= */
+    .s3-track {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: clamp(12px, 1.2vw, 18px);
+      position: relative;
+      align-items: stretch;
+    }
+
+    .idea-stage {
+      padding: clamp(16px, 2.2vh, 22px) clamp(14px, 1.2vw, 18px);
+      min-height: clamp(250px, 40vh, 365px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      position: relative;
+    }
+
+    .idea-stage-num {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--brand-sky);
+      letter-spacing: 0.08em;
+    }
+
+    .idea-stage-arrow {
+      color: var(--ink-muted);
+      font-size: 13px;
+    }
+
+    .idea-schematic {
+      height: clamp(86px, 12vh, 120px);
+      border-radius: 11px;
+      background: #f1f5f9;
+      border: 1px solid rgba(15, 23, 42, 0.09);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+    }
+
+    .idea-stage-title {
+      font-size: clamp(0.98rem, 1.12vw, 1.12rem);
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.28;
+      margin-bottom: 6px;
+    }
+
+    .idea-stage-desc {
+      font-size: clamp(0.82rem, 0.94vw, 0.92rem);
+      line-height: 1.5;
+      color: var(--ink-secondary);
+    }
+
+    .idea-maturity {
+      height: 5px;
+      border-radius: 99px;
+      background: rgba(15, 23, 42, 0.09);
+      overflow: hidden;
+    }
+
+    .idea-maturity > span {
+      display: block;
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--brand-sky-bright), var(--brand-red));
+    }
+
+    .s3-summary-bar {
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .s3-summary-text {
+      font-size: clamp(0.9rem, 1.04vw, 0.98rem);
+      color: var(--ink-secondary);
+      font-weight: 500;
+    }
+
+    .s3-summary-text strong {
+      color: var(--ink-primary);
+    }
+
+    /* ================= SLIDE 4: COMPLETE WORKING PROCESS (14 STEPS) ================= */
+    .process-phase-legend {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .process-rows {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(14px, 1.9vh, 22px);
+    }
+
+    .process-row-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+    }
+
+    .process-grid-7 {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: clamp(9px, 1vw, 14px);
+      position: relative;
+    }
+
+    .process-node {
+      position: relative;
+      padding: clamp(14px, 1.85vh, 20px) clamp(12px, 1vw, 16px);
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 10px 24px -10px rgba(15, 23, 42, 0.1);
+      text-align: left;
+      transition: transform 0.22s var(--ease-out-expo), border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: clamp(114px, 16.5vh, 158px);
+      cursor: pointer;
+    }
+
+    .process-node:hover,
+    .process-node.is-selected {
+      transform: translateY(-2px);
+      border-color: var(--brand-sky-bright);
+      background: #ffffff;
+      box-shadow: 0 14px 28px -10px rgba(2, 132, 199, 0.22);
+    }
+
+    .process-node.phase-red:hover,
+    .process-node.phase-red.is-selected {
+      border-color: var(--brand-red);
+      box-shadow: 0 14px 28px -10px rgba(198, 29, 35, 0.2);
+    }
+
+    .process-node-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .process-step-num {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(15, 23, 42, 0.08);
+      color: var(--ink-primary);
+    }
+
+    .process-node.phase-sky .process-step-num {
+      background: var(--brand-sky-soft);
+      color: var(--brand-sky);
+    }
+
+    .process-node.phase-red .process-step-num {
+      background: var(--brand-red-soft);
+      color: var(--brand-red);
+    }
+
+    .process-node.phase-emerald .process-step-num {
+      background: var(--brand-emerald-soft);
+      color: var(--brand-emerald);
+    }
+
+    .process-connector {
+      font-size: 13px;
+      color: var(--ink-muted);
+      font-weight: 700;
+    }
+
+    .process-step-name {
+      font-size: clamp(0.84rem, 1vw, 0.96rem);
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--ink-primary);
+    }
+
+    .process-step-hint {
+      font-size: clamp(0.74rem, 0.84vw, 0.8rem);
+      line-height: 1.35;
+      color: var(--ink-muted);
+      margin-top: 3px;
+    }
+
+    .process-bridge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 2px 0;
+    }
+
+    .process-bridge-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(15, 23, 42, 0.06), rgba(2, 132, 199, 0.35), rgba(15, 23, 42, 0.06));
+    }
+
+    .process-bridge-pill {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--brand-sky);
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: var(--brand-sky-soft);
+      border: 1px solid var(--brand-sky-border);
+    }
+
+    .process-detail-bar {
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: clamp(0.86rem, 0.98vw, 0.94rem);
+      color: var(--ink-secondary);
+    }
+
+    .process-detail-bar strong {
+      color: var(--ink-primary);
+    }
+
+    /* ================= SLIDE 5: REQUIREMENT ANALYSIS & PROJECT PLANNING ================= */
+    .s5-split {
+      display: grid;
+      grid-template-columns: 1.02fr 0.98fr;
+      gap: clamp(20px, 3vw, 42px);
+      align-items: stretch;
+    }
+
+    .planning-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(12px, 1.4vw, 18px);
+    }
+
+    .planning-item {
+      padding: clamp(16px, 2.2vh, 24px);
+      min-height: clamp(148px, 22vh, 210px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .planning-item-num {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--brand-sky);
+      letter-spacing: 0.08em;
+    }
+
+    .planning-item-title {
+      font-size: clamp(0.98rem, 1.16vw, 1.14rem);
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.3;
+    }
+
+    .planning-item-desc {
+      font-size: clamp(0.84rem, 0.96vw, 0.94rem);
+      line-height: 1.52;
+      color: var(--ink-secondary);
+    }
+
+    .blueprint-mockup {
+      padding: clamp(20px, 2.5vh, 28px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: clamp(12px, 1.8vh, 18px);
+      background: rgba(255, 255, 255, 0.92);
+    }
+
+    .mockup-window-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.1);
+    }
+
+    .window-dots {
+      display: flex;
+      gap: 7px;
+    }
+
+    .window-dots span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.16);
+    }
+
+    .window-dots span:first-child { background: rgba(198, 29, 35, 0.72); }
+    .window-dots span:nth-child(2) { background: rgba(245, 158, 11, 0.72); }
+    .window-dots span:nth-child(3) { background: rgba(5, 150, 105, 0.72); }
+
+    .mockup-block {
+      padding: clamp(12px, 1.6vh, 16px) 16px;
+      border-radius: 11px;
+      background: #f1f5f9;
+      border: 1px solid rgba(15, 23, 42, 0.09);
+    }
+
+    .mockup-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink-muted);
+      margin-bottom: 9px;
+    }
+
+    .stack-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .gantt-row {
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.84rem;
+      margin-bottom: 8px;
+    }
+
+    .gantt-row:last-child { margin-bottom: 0; }
+
+    .gantt-track {
+      height: 22px;
+      border-radius: 7px;
+      background: rgba(15, 23, 42, 0.07);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .gantt-bar {
+      position: absolute;
+      top: 2px;
+      bottom: 2px;
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      padding: 0 9px;
+    }
+
+    /* ================= SLIDE 6: UI/UX DESIGN & DEVELOPMENT ================= */
+    .s6-split {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: clamp(20px, 3vw, 42px);
+      align-items: stretch;
+    }
+
+    .s6-tracks {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: clamp(12px, 1.5vh, 16px);
+    }
+
+    .s6-track-card {
+      padding: clamp(16px, 2.2vh, 22px) clamp(18px, 1.6vw, 24px);
+    }
+
+    .s6-track-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      gap: 10px;
+    }
+
+    .s6-track-title {
+      font-size: clamp(0.98rem, 1.16vw, 1.12rem);
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .s6-chips {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .s6-chip {
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: #f1f5f9;
+      border: 1px solid rgba(15, 23, 42, 0.09);
+      font-size: clamp(0.82rem, 0.94vw, 0.92rem);
+      font-weight: 600;
+      color: var(--ink-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .s6-chip-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--brand-sky-bright);
+      flex-shrink: 0;
+    }
+
+    .s6-chip-dot.red { background: var(--brand-red); }
+    .s6-chip-dot.emerald { background: var(--brand-emerald); }
+
+    .app-showcase-wrap {
+      position: relative;
+      padding: 16px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border-strong);
+      box-shadow: 0 24px 58px -18px rgba(15, 23, 42, 0.14);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .app-ui-frame {
+      border-radius: 14px;
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.11);
+      overflow: hidden;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .app-ui-topbar {
+      padding: 11px 16px;
+      background: #f1f5f9;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.09);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .app-ui-url {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      padding: 4px 12px;
+      border-radius: 7px;
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.1);
+    }
+
+    .app-ui-body {
+      display: grid;
+      grid-template-columns: 142px 1fr;
+      min-height: clamp(238px, 33vh, 325px);
+      flex: 1;
+    }
+
+    .app-ui-sidebar {
+      padding: 14px 12px;
+      background: #f8fafc;
+      border-right: 1px solid rgba(15, 23, 42, 0.09);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .ui-nav-item {
+      padding: 7px 10px;
+      border-radius: 7px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .ui-nav-item.active {
+      background: var(--brand-sky-soft);
+      color: var(--brand-sky);
+      font-weight: 700;
+    }
+
+    .app-ui-main {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ui-kpi-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .ui-kpi-box {
+      padding: 11px 12px;
+      border-radius: 9px;
+      background: #f1f5f9;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+    }
+
+    .ui-kpi-lbl {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+    }
+
+    .ui-kpi-val {
+      font-size: clamp(1rem, 1.25vw, 1.22rem);
+      font-weight: 800;
+      color: var(--ink-primary);
+      margin-top: 3px;
+    }
+
+    .ui-chart-box {
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(15, 23, 42, 0.09);
+      background: #ffffff;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .s6-photo-strip {
+      display: grid;
+      grid-template-columns: 124px 1fr;
+      gap: 14px;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 13px;
+      background: #f1f5f9;
+      border: 1px solid rgba(15, 23, 42, 0.09);
+    }
+
+    .s6-mini-thumb {
+      position: relative;
+      height: 60px;
+      border-radius: 9px;
+      overflow: hidden;
+      background: #e2e8f0;
+    }
+
+    .s6-mini-thumb img {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* ================= SLIDE 7: TEAM & COLLABORATION ================= */
+    .s7-layout {
+      display: grid;
+      grid-template-columns: 0.84fr 1.16fr;
+      gap: clamp(18px, 2.8vw, 38px);
+      align-items: stretch;
+    }
+
+    .s7-culture-card {
+      padding: clamp(14px, 2vh, 20px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .s7-photo-wrap {
+      position: relative;
+      height: clamp(134px, 21vh, 245px);
+      border-radius: 13px;
+      overflow: hidden;
+      background: #f1f5f9;
+      border: 1px solid rgba(15, 23, 42, 0.09);
+    }
+
+    .s7-photo-wrap img {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .culture-pillars {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(8px, 1vh, 11px);
+    }
+
+    .culture-pillar {
+      padding: clamp(10px, 1.3vh, 13px) 13px;
+      border-radius: 11px;
+      background: #f1f5f9;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+    }
+
+    .culture-pillar-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .culture-pillar-sub {
+      font-size: 0.79rem;
+      color: var(--ink-secondary);
+      margin-top: 3px;
+      line-height: 1.4;
+    }
+
+    .roles-pod-wrap {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: clamp(10px, 1.4vh, 14px);
+    }
+
+    .roles-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(9px, 1.2vh, 16px);
+      flex: 1;
+    }
+
+    .role-card {
+      padding: clamp(12px, 1.75vh, 22px) clamp(14px, 1.4vw, 20px);
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+    }
+
+    .role-emblem {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: #f1f5f9;
+      border: 1px solid rgba(15, 23, 42, 0.11);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-primary);
+      flex-shrink: 0;
+    }
+
+    .role-emblem.sky { background: var(--brand-sky-soft); border-color: var(--brand-sky-border); color: var(--brand-sky); }
+    .role-emblem.red { background: var(--brand-red-soft); border-color: var(--brand-red-border); color: var(--brand-red); }
+    .role-emblem.emerald { background: var(--brand-emerald-soft); border-color: rgba(5, 150, 105, 0.25); color: var(--brand-emerald); }
+
+    .role-title {
+      font-size: clamp(0.95rem, 1.1vw, 1.08rem);
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.24;
+      margin-bottom: 4px;
+    }
+
+    .role-desc {
+      font-size: clamp(0.81rem, 0.92vw, 0.91rem);
+      line-height: 1.44;
+      color: var(--ink-secondary);
+    }
+
+    .pod-sync-banner {
+      padding: clamp(10px, 1.4vh, 14px) 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: clamp(0.82rem, 0.94vw, 0.92rem);
+      color: var(--ink-secondary);
+    }
+
+    /* ================= SLIDE 8: PAYMENT STRUCTURE & MILESTONES ================= */
+    .payment-bar-shell {
+      padding: clamp(18px, 2.4vh, 24px) 24px;
+    }
+
+    .payment-bar-labels {
+      display: grid;
+      grid-template-columns: 25fr 35fr 40fr;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .payment-bar-track {
+      display: grid;
+      grid-template-columns: 25fr 35fr 40fr;
+      gap: 7px;
+      height: 24px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.08);
+      border: 1px solid rgba(15, 23, 42, 0.1);
+    }
+
+    .pay-seg {
+      border-radius: 999px;
+      height: 100%;
+    }
+
+    .pay-seg-1 { background: var(--ink-primary); }
+    .pay-seg-2 { background: var(--brand-sky-bright); }
+    .pay-seg-3 { background: var(--brand-red); }
+
+    .payment-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(16px, 2vw, 26px);
+    }
+
+    .pay-card {
+      padding: clamp(20px, 2.7vh, 30px);
+      min-height: clamp(248px, 37vh, 355px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pay-card-accent {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+    }
+
+    .pay-card-1 .pay-card-accent { background: var(--ink-primary); }
+    .pay-card-2 .pay-card-accent { background: var(--brand-sky-bright); }
+    .pay-card-3 .pay-card-accent { background: var(--brand-red); }
+
+    .pay-percent {
+      font-size: clamp(2.4rem, 3.8vw, 3.45rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      color: var(--ink-primary);
+    }
+
+    .pay-card-2 .pay-percent { color: var(--brand-sky-bright); }
+    .pay-card-3 .pay-percent { color: var(--brand-red); }
+
+    .pay-title {
+      font-size: clamp(1.08rem, 1.3vw, 1.24rem);
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-top: 10px;
+      margin-bottom: 9px;
+    }
+
+    .pay-desc {
+      font-size: clamp(0.88rem, 1.02vw, 0.98rem);
+      line-height: 1.56;
+      color: var(--ink-secondary);
+    }
+
+    .pay-trigger {
+      padding-top: 14px;
+      border-top: 1px solid rgba(15, 23, 42, 0.1);
+      font-size: clamp(0.8rem, 0.92vw, 0.88rem);
+      color: var(--ink-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .pay-trigger strong {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--ink-primary);
+    }
+
+    /* ================= SLIDE 9: QA, DEPLOYMENT & SUPPORT ================= */
+    .qa-pipeline {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: clamp(10px, 1.1vw, 16px);
+    }
+
+    .qa-step {
+      padding: clamp(16px, 2.2vh, 22px) clamp(14px, 1.2vw, 18px);
+      min-height: clamp(150px, 22vh, 210px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .qa-step-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--brand-emerald);
+    }
+
+    .qa-step-title {
+      font-size: clamp(0.92rem, 1.06vw, 1.04rem);
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.28;
+    }
+
+    .qa-step-desc {
+      font-size: clamp(0.8rem, 0.92vw, 0.88rem);
+      line-height: 1.48;
+      color: var(--ink-secondary);
+    }
+
+    .s9-bottom-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(16px, 2vw, 26px);
+    }
+
+    .s9-panel {
+      padding: clamp(18px, 2.5vh, 26px);
+    }
+
+    .s9-panel-title {
+      font-size: clamp(1rem, 1.16vw, 1.12rem);
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .check-row {
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      font-size: clamp(0.82rem, 0.94vw, 0.9rem);
+      font-weight: 600;
+      color: var(--ink-primary);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .check-mark {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--brand-emerald-soft);
+      color: var(--brand-emerald);
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .support-options {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .support-opt {
+      padding: 13px;
+      border-radius: 11px;
+      background: #f1f5f9;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+    }
+
+    .support-opt-title {
+      font-size: clamp(0.84rem, 0.96vw, 0.94rem);
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-bottom: 5px;
+    }
+
+    .support-opt-desc {
+      font-size: clamp(0.76rem, 0.86vw, 0.84rem);
+      line-height: 1.46;
+      color: var(--ink-secondary);
+    }
+
+    /* ================= SLIDE 10: CLOSING CTA ================= */
+    .s10-card {
+      padding: clamp(26px, 4.4vh, 52px) clamp(28px, 4.5vw, 64px);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(14px, 2vh, 22px);
+      max-width: min(92vw, 1140px);
+      width: 100%;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.92);
+    }
+
+    .s10-logo {
+      height: clamp(44px, 5.2vh, 54px);
+      width: auto;
+      display: block;
+    }
+
+    .s10-headline {
+      font-size: clamp(2.1rem, 3.6vw, 3.35rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.1;
+      color: var(--ink-primary);
+      max-width: 22ch;
+    }
+
+    .s10-headline .accent {
+      color: var(--brand-red);
+    }
+
+    .s10-msg {
+      font-size: clamp(0.98rem, 1.22vw, 1.15rem);
+      line-height: 1.62;
+      color: var(--ink-secondary);
+      max-width: 58ch;
+    }
+
+    .s10-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 14px 28px;
+      border-radius: 12px;
+      background: var(--ink-primary);
+      color: #ffffff;
+      font-size: 0.96rem;
+      font-weight: 700;
+      box-shadow: 0 12px 26px -8px rgba(15, 23, 42, 0.35);
+      transition: transform 0.22s var(--ease-out-expo), background 0.2s ease, box-shadow 0.22s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      background: var(--brand-red);
+      box-shadow: 0 14px 28px -8px rgba(198, 29, 35, 0.34);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 24px;
+      border-radius: 12px;
+      background: #f1f5f9;
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      color: var(--ink-primary);
+      font-size: 0.94rem;
+      font-weight: 600;
+      transition: border-color 0.2s ease, transform 0.22s var(--ease-out-expo);
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      border-color: var(--brand-sky);
+      color: var(--brand-sky);
+    }
+
+    .s10-contact-strip {
+      width: 100%;
+      margin-top: 10px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(15, 23, 42, 0.1);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      text-align: left;
+    }
+
+    .s10-contact-item {
+      padding: 14px 16px;
+      border-radius: 13px;
+      background: #f1f5f9;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+    }
+
+    .s10-contact-lbl {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 5px;
+    }
+
+    .s10-contact-val {
+      font-size: clamp(0.86rem, 0.98vw, 0.95rem);
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.45;
+    }
+
+    /* ================= BOTTOM FLOATING GLASS CONTROLS ================= */
+    .deck-controls {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 45;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(15, 23, 42, 0.09);
+      box-shadow: 0 10px 30px -8px rgba(15, 23, 42, 0.12);
+    }
+
+    .ctrl-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-secondary);
+      transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+    }
+
+    .ctrl-btn:hover:not(:disabled) {
+      background: rgba(15, 23, 42, 0.06);
+      color: var(--ink-primary);
+    }
+
+    .ctrl-btn:disabled {
+      opacity: 0.32;
+      cursor: not-allowed;
+    }
+
+    .ctrl-divider {
+      width: 1px;
+      height: 16px;
+      background: rgba(15, 23, 42, 0.1);
+      margin: 0 2px;
+    }
+
+    .dots-nav {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 0 4px;
+    }
+
+    .dot-btn {
+      position: relative;
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.18);
+      transition: width 0.28s var(--ease-out-expo), background 0.22s ease;
+    }
+
+    .dot-btn:hover {
+      background: rgba(15, 23, 42, 0.45);
+    }
+
+    .dot-btn.active {
+      width: 22px;
+      background: var(--ink-primary);
+    }
+
+    .dot-tooltip {
+      position: absolute;
+      bottom: calc(100% + 12px);
+      left: 50%;
+      transform: translateX(-50%) translateY(4px);
+      padding: 5px 9px;
+      border-radius: 7px;
+      background: var(--ink-primary);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.18);
+    }
+
+    .dot-btn:hover .dot-tooltip {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ================= SLIDE OVERVIEW MODAL ================= */
+    .overview-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      padding: 40px clamp(20px, 5vw, 72px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.25s ease, visibility 0s linear 0.25s;
+      overflow-y: auto;
+    }
+
+    .overview-overlay.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transition: opacity 0.28s ease, visibility 0s linear 0s;
+    }
+
+    .overview-head {
+      max-width: 1140px;
+      width: 100%;
+      margin: 0 auto 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .overview-grid {
+      max-width: 1140px;
+      width: 100%;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .overview-card {
+      padding: 16px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid rgba(15, 23, 42, 0.09);
+      box-shadow: 0 8px 24px -12px rgba(15, 23, 42, 0.09);
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 118px;
+      transition: transform 0.2s var(--ease-out-expo), border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .overview-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--brand-sky);
+      box-shadow: 0 14px 28px -12px rgba(2, 132, 199, 0.2);
+    }
+
+    .overview-card.current {
+      border-color: var(--brand-red);
+      box-shadow: 0 10px 26px -10px rgba(198, 29, 35, 0.18);
+    }
+
+    .overview-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--brand-red);
+    }
+
+    .overview-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.3;
+    }
+
+    .overview-cat {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* ================= RESPONSIVE & ACCESSIBILITY ================= */
+    @media (max-width: 1080px) {
+      .s2-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .s3-track { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .process-grid-7 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .qa-pipeline { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .overview-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 900px) {
+      .slide {
+        align-items: flex-start;
+        overflow-y: auto;
+        padding: 64px 20px 88px;
+      }
+      .s1-grid,
+      .s5-split,
+      .s6-split,
+      .s7-layout,
+      .payment-cards-grid,
+      .s9-bottom-grid,
+      .s10-contact-strip {
+        grid-template-columns: 1fr;
+      }
+      .planning-list,
+      .roles-grid,
+      .support-options,
+      .checklist-grid {
+        grid-template-columns: 1fr;
+      }
+      .process-grid-7 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-height: 670px) and (min-width: 901px) {
+      .slide {
+        align-items: flex-start;
+        overflow-y: auto;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* ================= PRINT / PDF EXPORT ================= */
+    @media print {
+      @page {
+        size: landscape;
+        margin: 0.35in;
+      }
+      html, body {
+        overflow: visible !important;
+        height: auto !important;
+        background: #ffffff !important;
+      }
+      .deck-stage {
+        height: auto !important;
+        overflow: visible !important;
+      }
+      .top-progress-track,
+      .deck-header,
+      .deck-controls,
+      .overview-overlay {
+        display: none !important;
+      }
+      .slide {
+        position: relative !important;
+        inset: auto !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: none !important;
+        pointer-events: auto !important;
+        page-break-after: always;
+        break-after: page;
+        padding: 24px 12px !important;
+        min-height: 92vh;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Progress Hairline -->
+  <div class="top-progress-track" aria-hidden="true">
+    <div class="top-progress-fill" id="topProgressFill"></div>
+  </div>
+
+  <!-- Minimalist Top Header -->
+  <header class="deck-header">
+    <div class="deck-header-left">
+      <div class="header-logo-wrap is-hidden" id="headerLogoWrap">
+        <img
+          src="data:image/png;base64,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"
+          alt="RajTechBD Logo"
+          class="header-logo-img"
+        />
+      </div>
+      <div class="header-context-tag is-visible" id="headerContextTag">RajTech BD Limited • Company Deck</div>
+    </div>
+
+    <div class="deck-header-right">
+      <div class="slide-meta-pill">
+        <span class="slide-meta-section" id="headerSectionName">Introduction</span>
+        <span class="slide-meta-divider" aria-hidden="true"></span>
+        <span class="slide-meta-count" id="headerSlideCount">01 / 10</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Ambient White Glass Backdrop -->
+  <div class="ambient-layer" aria-hidden="true">
+    <div class="ambient-grid"></div>
+    <div class="ambient-orb orb-sky" id="orbSky"></div>
+    <div class="ambient-orb orb-red" id="orbRed"></div>
+    <div class="ambient-orb orb-slate"></div>
+  </div>
+
+  <!-- Main 10-Slide Stage -->
+  <main class="deck-stage" id="deckStage" aria-live="polite">
+
+    <!-- ==================== SLIDE 1: COMPANY INTRODUCTION ==================== -->
+    <section class="slide active" data-slide="1" data-title="Company Introduction" data-section="Introduction" aria-label="Slide 1: Company Introduction">
+      <div class="slide-inner">
+        <div class="s1-grid">
+          <!-- Left Editorial Column -->
+          <div>
+            <img
+              src="data:image/png;base64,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"
+              alt="RajTechBD Official Logo"
+              class="s1-logo stagger stagger-1"
+            />
+            <div class="s1-pill stagger stagger-2">
+              <span class="s1-pill-dot"></span>
+              <span>Software Development Partner • Est. 2018</span>
+            </div>
+            <h1 class="s1-headline stagger stagger-2">
+              Transforming Ideas Into <span class="accent">Scalable</span> Digital Products.
+            </h1>
+            <p class="s1-overview stagger stagger-3">
+              <strong>RajTechBD</strong> is a full-cycle software engineering company helping startups, growing businesses, and enterprises design, build, and launch dependable digital systems.
+            </p>
+            <div class="s1-positioning stagger stagger-4">
+              Your dedicated technology partner—combining clean architecture, thoughtful UI/UX design, and disciplined engineering to turn early concepts into production-ready software.
+            </div>
+            <div class="s1-metrics stagger stagger-5">
+              <div>
+                <div class="s1-metric-val">End-to-End</div>
+                <div class="s1-metric-lbl">Idea to Launch</div>
+              </div>
+              <div>
+                <div class="s1-metric-val">100% IP</div>
+                <div class="s1-metric-lbl">Client Ownership</div>
+              </div>
+              <div>
+                <div class="s1-metric-val">Global</div>
+                <div class="s1-metric-lbl">Delivery Standard</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Layered Glass Visual -->
+          <div class="s1-visual-frame stagger stagger-3">
+            <div class="s1-photo-box">
+              <div class="photo-fallback-pattern">
+                <svg width="360" height="240" viewBox="0 0 360 240" fill="none" aria-hidden="true">
+                  <rect x="24" y="20" width="312" height="196" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+                  <rect x="24" y="20" width="312" height="28" rx="14" fill="#F8FAFC"/>
+                  <circle cx="42" cy="34" r="4" fill="#C61D23" fill-opacity="0.65"/>
+                  <circle cx="55" cy="34" r="4" fill="#F59E0B" fill-opacity="0.65"/>
+                  <circle cx="68" cy="34" r="4" fill="#059669" fill-opacity="0.65"/>
+                  <rect x="40" y="64" width="110" height="12" rx="6" fill="#0F172A" fill-opacity="0.82"/>
+                  <rect x="40" y="84" width="165" height="8" rx="4" fill="#64748B" fill-opacity="0.32"/>
+                  <rect x="40" y="106" width="88" height="58" rx="9" fill="#F8FAFC" stroke="#E2E8F0"/>
+                  <rect x="136" y="106" width="88" height="58" rx="9" fill="#0284C7" fill-opacity="0.06" stroke="#0284C7" stroke-opacity="0.28"/>
+                  <rect x="232" y="106" width="88" height="58" rx="9" fill="#C61D23" fill-opacity="0.05" stroke="#C61D23" stroke-opacity="0.25"/>
+                  <path d="M52 142L72 126L90 134L116 118" stroke="#0F172A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M148 144C165 138 175 122 195 124C205 125 210 116 214 114" stroke="#0284C7" stroke-width="2" stroke-linecap="round"/>
+                  <circle cx="256" cy="135" r="11" stroke="#C61D23" stroke-width="2" stroke-dasharray="4 3"/>
+                  <circle cx="294" cy="135" r="7" fill="#059669" fill-opacity="0.25"/>
+                </svg>
+              </div>
+              <img
+                src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80"
+                alt="Clean software engineering workspace"
+                onerror="this.style.display='none'"
+              />
+            </div>
+            <div class="s1-float-card">
+              <div>
+                <div class="s1-float-title">Architecture-First Engineering</div>
+                <div class="s1-float-sub">Clean codebases • Modular APIs • Predictable delivery</div>
+              </div>
+              <span class="tag-pill emerald">Production Ready</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 2: OUR SERVICES ==================== -->
+    <section class="slide" data-slide="2" data-title="Our Services" data-section="Capabilities" aria-label="Slide 2: Our Services">
+      <div class="slide-inner">
+        <div class="slide-header stagger stagger-1">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span> Our Services</div>
+            <h2 class="slide-title">Core Engineering &amp; Digital Capabilities</h2>
+            <p class="slide-subtitle">Focused, modern software services structured to solve real operational challenges and scale alongside your business.</p>
+          </div>
+          <div class="header-badge">08 Specialized Practices</div>
+        </div>
+
+        <div class="s2-grid stagger stagger-2">
+          <!-- 01 -->
+          <article class="glass-card glass-card-hover service-card">
+            <div>
+              <div class="service-card-top">
+                <span class="service-num">01</span>
+                <span class="service-icon-box" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                </span>
+              </div>
+              <h3 class="service-title">Custom Software Development</h3>
+              <p class="service-desc">Bespoke applications built around your exact operational rules, security needs, and long-term roadmap.</p>
+            </div>
+            <div class="service-foot"><span>Tailored Systems</span><span>→</span></div>
+          </article>
+
+          <!-- 02 -->
+          <article class="glass-card glass-card-hover service-card">
+            <div>
+              <div class="service-card-top">
+                <span class="service-num">02</span>
+                <span class="service-icon-box" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+                </span>
+              </div>
+              <h3 class="service-title">SaaS Product Development</h3>
+              <p class="service-desc">Multi-tenant cloud platforms from MVP to commercial scale with subscription billing and role controls.</p>
+            </div>
+            <div class="service-foot"><span>Multi-Tenant Cloud</span><span>→</span></div>
+          </article>
+
+          <!-- 03 -->
+          <article class="glass-card glass-card-hover service-card">
+            <div>
+              <div class="service-card-top">
+                <span class="service-num">03</span>
+                <span class="service-icon-box" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8"/><path d="M3.6 15h16.8"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg>
+                </span>
+              </div>
+              <h3 class="service-title">Web Application Development</h3>
+              <p class="service-desc">Fast, responsive, modern web interfaces engineered for accessibility, clarity, and smooth user journeys.</p>
+            </div>
+            <div class="service-foot"><span>Modern Web UI</span><span>→</span></div>
+          </article>
+
+          <!-- 04 -->
+          <article class="glass-card glass-card-hover service-card">
+            <div>
+              <div class="service-card-top">
+                <span class="service-num">04</span>
+                <span class="service-icon-box" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3"/><path d="M12 18v3"/><path d="M3 12h3"/><path d="M18 12h3"/><circle cx="12" cy="12" r="4"/></svg>
+                </span>
+              </div>
+              <h3 class="service-title">AI Integration &amp; AI-Powered Solutions</h3>
+              <p class="service-desc">Intelligent assistants, LLM workflows, document extraction, and smart automation embedded cleanly into products.</p>
+            </div>
+            <div class="service-foot"><span>Applied AI</span><span>→</span></div>
+          </article>
+
+          <!-- 05 -->
+          <article class="glass-card glass-card-hover service-card">
+            <div>
+              <div class="service-card-top">
+                <span class="service-num">05</span>
+                <span class="service-icon-box" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/></svg>
+                </span>
+              </div>
+              <h3 class="service-title">Backend &amp; API Development</h3>
+              <p class="service-desc">Resilient server architectures, REST &amp; GraphQL APIs, and structured databases designed for high concurrency.</p>
+            </div>
+            <div class="service-foot"><span>Core Infrastructure</span><span>→</span></div>
+          </article>
+
+          <!-- 06 -->
+          <article class="glass-card glass-card-hover service-card">
+            <div>
+              <div class="service-card-top">
+                <span class="service-num">06</span>
+                <span class="service-icon-box" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                </span>
+              </div>
+              <h3 class="service-title">E-commerce Solutions</h3>
+              <p class="service-desc">Conversion-focused online storefronts, payment gateway integration, and real-time order &amp; inventory sync.</p>
+            </div>
+            <div class="service-foot"><span>Digital Commerce</span><span>→</span></div>
+          </article>
+
+          <!-- 07 -->
+          <article class="glass-card glass-card-hover service-card">
+            <div>
+              <div class="service-card-top">
+                <span class="service-num">07</span>
+                <span class="service-icon-box" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8.2 7.2L11 15.6"/><path d="M15.8 7.2L13 15.6"/><path d="M8.5 6h7"/></svg>
+                </span>
+              </div>
+              <h3 class="service-title">IoT &amp; Digital Twin Solutions</h3>
+              <p class="service-desc">Connected sensor telemetry, live operational dashboards, and virtual digital twins for physical assets.</p>
+            </div>
+            <div class="service-foot"><span>Connected Telemetry</span><span>→</span></div>
+          </article>
+
+          <!-- 08 -->
+          <article class="glass-card glass-card-hover service-card">
+            <div>
+              <div class="service-card-top">
+                <span class="service-num">08</span>
+                <span class="service-icon-box" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 18h.01"/></svg>
+                </span>
+              </div>
+              <h3 class="service-title">Mobile App Development</h3>
+              <p class="service-desc">High-performance native and cross-platform iOS &amp; Android apps built for seamless user experiences and offline resilience.</p>
+            </div>
+            <div class="service-foot"><span>iOS &amp; Android</span><span>→</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 3: FROM IDEA TO PRODUCT ==================== -->
+    <section class="slide" data-slide="3" data-title="From Idea to Product" data-section="Product Journey" aria-label="Slide 3: From Idea to Product">
+      <div class="slide-inner">
+        <div class="slide-header stagger stagger-1">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span> Value Creation</div>
+            <h2 class="slide-title">From Initial Idea to Scalable Product</h2>
+            <p class="slide-subtitle">We guide every engagement through six deliberate stages—turning ambiguous concepts into verified, production-ready software.</p>
+          </div>
+          <div class="header-badge">Concept → Blueprint → Reality</div>
+        </div>
+
+        <div class="s3-track stagger stagger-2">
+          <!-- Stage 1 -->
+          <article class="glass-card glass-card-hover idea-stage">
+            <div>
+              <div class="idea-stage-num"><span>01 / BUSINESS</span><span class="idea-stage-arrow">→</span></div>
+              <div class="idea-schematic" aria-hidden="true">
+                <svg width="114" height="68" viewBox="0 0 80 54" fill="none">
+                  <circle cx="40" cy="27" r="21" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="3 3"/>
+                  <circle cx="40" cy="27" r="13" stroke="#0284C7" stroke-width="1.7"/>
+                  <circle cx="40" cy="27" r="4.5" fill="#C61D23"/>
+                </svg>
+              </div>
+              <h3 class="idea-stage-title">Identify the Business</h3>
+              <p class="idea-stage-desc">Align with your core business model, market opportunities, and measurable growth objectives.</p>
+            </div>
+            <div class="idea-maturity"><span style="width: 18%;"></span></div>
+          </article>
+
+          <!-- Stage 2 -->
+          <article class="glass-card glass-card-hover idea-stage">
+            <div>
+              <div class="idea-stage-num"><span>02 / DEFINE</span><span class="idea-stage-arrow">→</span></div>
+              <div class="idea-schematic" aria-hidden="true">
+                <svg width="122" height="68" viewBox="0 0 88 54" fill="none">
+                  <rect x="30" y="6" width="28" height="12" rx="4" fill="#0F172A" fill-opacity="0.14" stroke="#0F172A" stroke-opacity="0.4"/>
+                  <path d="M44 18v8M20 26h48M20 26v8M44 26v8M68 26v8" stroke="#64748B" stroke-width="1.5"/>
+                  <rect x="8" y="34" width="24" height="12" rx="4" fill="#0284C7" fill-opacity="0.22" stroke="#0284C7" stroke-opacity="0.35"/>
+                  <rect x="32" y="34" width="24" height="12" rx="4" fill="#0284C7" fill-opacity="0.22" stroke="#0284C7" stroke-opacity="0.35"/>
+                  <rect x="56" y="34" width="24" height="12" rx="4" fill="#C61D23" fill-opacity="0.22" stroke="#C61D23" stroke-opacity="0.35"/>
+                </svg>
+              </div>
+              <h3 class="idea-stage-title">Define the Idea</h3>
+              <p class="idea-stage-desc">Shape the core value proposition, user roles, and high-impact MVP feature set.</p>
+            </div>
+            <div class="idea-maturity"><span style="width: 34%;"></span></div>
+          </article>
+
+          <!-- Stage 3 -->
+          <article class="glass-card glass-card-hover idea-stage">
+            <div>
+              <div class="idea-stage-num"><span>03 / PLAN</span><span class="idea-stage-arrow">→</span></div>
+              <div class="idea-schematic" aria-hidden="true">
+                <svg width="122" height="68" viewBox="0 0 88 54" fill="none">
+                  <rect x="8" y="9" width="72" height="8" rx="3" fill="#CBD5E1"/>
+                  <rect x="8" y="9" width="32" height="8" rx="3" fill="#0F172A" fill-opacity="0.85"/>
+                  <rect x="8" y="23" width="72" height="8" rx="3" fill="#CBD5E1"/>
+                  <rect x="24" y="23" width="38" height="8" rx="3" fill="#0284C7"/>
+                  <rect x="8" y="37" width="72" height="8" rx="3" fill="#CBD5E1"/>
+                  <rect x="44" y="37" width="36" height="8" rx="3" fill="#C61D23"/>
+                </svg>
+              </div>
+              <h3 class="idea-stage-title">Plan &amp; Architect</h3>
+              <p class="idea-stage-desc">Select the right tech stack, map system architecture, and lock sprint milestones.</p>
+            </div>
+            <div class="idea-maturity"><span style="width: 52%;"></span></div>
+          </article>
+
+          <!-- Stage 4 -->
+          <article class="glass-card glass-card-hover idea-stage">
+            <div>
+              <div class="idea-stage-num"><span>04 / DESIGN</span><span class="idea-stage-arrow">→</span></div>
+              <div class="idea-schematic" aria-hidden="true">
+                <svg width="122" height="68" viewBox="0 0 88 54" fill="none">
+                  <rect x="10" y="7" width="68" height="40" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.3"/>
+                  <rect x="15" y="13" width="16" height="28" rx="3" fill="#E2E8F0"/>
+                  <rect x="35" y="13" width="38" height="12" rx="3" fill="#0284C7" fill-opacity="0.22"/>
+                  <rect x="35" y="29" width="18" height="12" rx="3" fill="#E2E8F0"/>
+                  <rect x="55" y="29" width="18" height="12" rx="3" fill="#C61D23" fill-opacity="0.22"/>
+                </svg>
+              </div>
+              <h3 class="idea-stage-title">Design Experience</h3>
+              <p class="idea-stage-desc">Create clean wireframes, UI systems, and clickable prototypes validated early.</p>
+            </div>
+            <div class="idea-maturity"><span style="width: 68%;"></span></div>
+          </article>
+
+          <!-- Stage 5 -->
+          <article class="glass-card glass-card-hover idea-stage">
+            <div>
+              <div class="idea-stage-num"><span>05 / BUILD &amp; QA</span><span class="idea-stage-arrow">→</span></div>
+              <div class="idea-schematic" aria-hidden="true">
+                <svg width="122" height="68" viewBox="0 0 88 54" fill="none">
+                  <rect x="10" y="8" width="68" height="38" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.3"/>
+                  <path d="M26 22l-6 5 6 5M36 22l6 5-6 5" stroke="#0F172A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="60" cy="27" r="9.5" fill="#059669" fill-opacity="0.18"/>
+                  <path d="M56 27l3 3 5-5.5" stroke="#047857" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <h3 class="idea-stage-title">Develop &amp; Test</h3>
+              <p class="idea-stage-desc">Build frontend, backend, and APIs iteratively with thorough internal QA testing.</p>
+            </div>
+            <div class="idea-maturity"><span style="width: 86%;"></span></div>
+          </article>
+
+          <!-- Stage 6 -->
+          <article class="glass-card glass-card-hover idea-stage">
+            <div>
+              <div class="idea-stage-num"><span>06 / DEPLOY</span><span class="idea-stage-arrow">✓</span></div>
+              <div class="idea-schematic" aria-hidden="true">
+                <svg width="122" height="68" viewBox="0 0 88 54" fill="none">
+                  <path d="M12 40C24 38 30 30 42 26C54 22 60 12 76 10" stroke="#0284C7" stroke-width="2.4" stroke-linecap="round"/>
+                  <circle cx="76" cy="10" r="4.5" fill="#C61D23"/>
+                  <path d="M12 44h64" stroke="#94A3B8" stroke-width="1.4" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <h3 class="idea-stage-title">Deploy &amp; Scale</h3>
+              <p class="idea-stage-desc">Ship smoothly to production with documentation, handover, and ongoing care.</p>
+            </div>
+            <div class="idea-maturity"><span style="width: 100%;"></span></div>
+          </article>
+        </div>
+
+        <div class="glass-card s3-summary-bar stagger stagger-3">
+          <div class="s3-summary-text">
+            <strong>Structured Momentum:</strong> Every phase ends with clear review checkpoints so clients have complete visibility before moving forward.
+          </div>
+          <div class="stack-pills">
+            <span class="tag-pill sky">Reduced Risk</span>
+            <span class="tag-pill">Transparent Checkpoints</span>
+            <span class="tag-pill emerald">Production Confidence</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 4: COMPLETE WORKING PROCESS ==================== -->
+    <section class="slide" data-slide="4" data-title="Our Complete Working Process" data-section="Lifecycle" aria-label="Slide 4: Our Complete Working Process">
+      <div class="slide-inner">
+        <div class="slide-header stagger stagger-1">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span> End-to-End Lifecycle</div>
+            <h2 class="slide-title">Our 14-Step Working Process</h2>
+            <p class="slide-subtitle">A transparent, step-by-step client workflow governing every project from first conversation to post-launch support.</p>
+          </div>
+          <div class="process-phase-legend">
+            <span class="tag-pill">01–06 Discovery &amp; Agreement</span>
+            <span class="tag-pill sky">07–11 Design, Build &amp; Review</span>
+            <span class="tag-pill emerald">12–14 Launch &amp; Support</span>
+          </div>
+        </div>
+
+        <div class="process-rows stagger stagger-2">
+          <!-- Row 1: Steps 01 - 07 -->
+          <div>
+            <div class="process-row-label">
+              <span>Phase 01–02 • Discovery, Scope &amp; Design Kickoff</span>
+              <span>Steps 01 → 07</span>
+            </div>
+            <div class="process-grid-7">
+              <div role="button" tabindex="0" class="process-node is-selected" data-step="01" data-note="Initial contact via website, email, or referral—capturing project goals and context.">
+                <div class="process-node-head"><span class="process-step-num">01</span><span class="process-connector">→</span></div>
+                <div>
+                  <div class="process-step-name">Client Inquiry</div>
+                  <div class="process-step-hint">Goals &amp; context</div>
+                </div>
+              </div>
+              <div role="button" tabindex="0" class="process-node" data-step="02" data-note="Structured discovery call to understand business needs, users, and desired outcomes.">
+                <div class="process-node-head"><span class="process-step-num">02</span><span class="process-connector">→</span></div>
+                <div>
+                  <div class="process-step-name">Initial Discussion</div>
+                  <div class="process-step-hint">Discovery call</div>
+                </div>
+              </div>
+              <div role="button" tabindex="0" class="process-node" data-step="03" data-note="Deep technical review of workflows, integrations, constraints, and data requirements.">
+                <div class="process-node-head"><span class="process-step-num">03</span><span class="process-connector">→</span></div>
+                <div>
+                  <div class="process-step-name">Requirement Analysis</div>
+                  <div class="process-step-hint">Workflow &amp; stack</div>
+                </div>
+              </div>
+              <div role="button" tabindex="0" class="process-node" data-step="04" data-note="Clear scope document, recommended architecture, timeline, and milestone pricing.">
+                <div class="process-node-head"><span class="process-step-num">04</span><span class="process-connector">→</span></div>
+                <div>
+                  <div class="process-step-name">Proposal &amp; Scope Definition</div>
+                  <div class="process-step-hint">Timeline &amp; pricing</div>
+                </div>
+              </div>
+              <div role="button" tabindex="0" class="process-node phase-red" data-step="05" data-note="Mutual sign-off on deliverables, timelines, confidentiality, and IP ownership terms.">
+                <div class="process-node-head"><span class="process-step-num">05</span><span class="process-connector">→</span></div>
+                <div>
+                  <div class="process-step-name">Project Agreement</div>
+                  <div class="process-step-hint">Terms &amp; IP rights</div>
+                </div>
+              </div>
+              <div role="button" tabindex="0" class="process-node phase-red" data-step="06" data-note="25% initial milestone payment to allocate the dedicated team and initiate sprint zero.">
+                <div class="process-node-head"><span class="process-step-num">06</span><span class="process-connector">→</span></div>
+                <div>
+                  <div class="process-step-name">Advance Payment</div>
+                  <div class="process-step-hint">25% kickoff</div>
+                </div>
+              </div>
+              <div role="button" tabindex="0" class="process-node phase-sky" data-step="07" data-note="Wireframes, visual systems, and clickable prototypes reviewed before coding begins.">
+                <div class="process-node-head"><span class="process-step-num">07</span><span class="process-connector">↓</span></div>
+                <div>
+                  <div class="process-step-name">UI/UX Design</div>
+                  <div class="process-step-hint">Wireframes &amp; UI</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Flow Bridge -->
+          <div class="process-bridge" aria-hidden="true">
+            <div class="process-bridge-line"></div>
+            <div class="process-bridge-pill">Approved Design Moves Into Engineering &amp; Delivery</div>
+            <div class="process-bridge-line"></div>
+          </div>
+
+          <!-- Row 2: Steps 08 - 14 -->
+          <div>
+            <div class="process-row-label">
+              <span>Phase 03–04 • Engineering, Verification &amp; Live Handover</span>
+              <span>Steps 08 → 14</span>
+            </div>
+            <div class="process-grid-7">
+              <div role="button" tabindex="0" class="process-node phase-sky" data-step="08" data-note="Iterative frontend, backend, database, and API implementation across tracked sprints.">
+                <div class="process-node-head"><span class="process-step-num">08</span><span class="process-connector">→</span></div>
+                <div>
+                  <div class="process-step-name">Development</div>
+                  <div class="process-step-hint">Sprint engineering</div>
+                </div>
+              </div>
+              <div role="button" tabindex="0" class="process-node phase-sky" data-step="09" data-note="Internal QA across devices, edge cases, API integrity, and performance benchmarks.">
+                <div class="process-node-head"><span class="process-step-num">09</span><span class="process-connector">→</span></div>
+                <div>
+                  <div class="process-step-name">Internal Testing</div>
+                  <div class="process-step-hint">QA &amp; edge cases</div>
+                </div>
+              </div>
+              <div role="button" tabindex="0" class="process-node phase-sky" data-step="10" data-note="Client staging walkthrough and hands-on acceptance testing against agreed scope.">
+                <div class="process-node-head"><span class="process-step-num">10</span><span class="process-connector">→</span></div>
+                <div>
+                  <div class="process-step-name">Client Review</div>
+                  <div class="process-step-hint">Staging UAT</div>
+                </div>
+              </div>
+              <div role="button" tabindex="0" class="process-node phase-sky" data-step="11" data-note="Structured refinements and polish incorporated promptly within agreed project scope.">
+                <div class="process-node-head"><span class="process-step-num">11</span><span class="process-connector">→</span></div>
+                <div>
+                  <div class="process-step-name">Revisions</div>
+                  <div class="process-step-hint">In-scope polish</div>
+                </div>
+              </div>
+              <div role="button" tabindex="0" class="process-node phase-emerald" data-step="12" data-note="Production release with environment hardening, SSL, and live verification checks.">
+                <div class="process-node-head"><span class="process-step-num">12</span><span class="process-connector">→</span></div>
+                <div>
+                  <div class="process-step-name">Final Deployment</div>
+                  <div class="process-step-hint">Live launch</div>
+                </div>
+              </div>
+              <div role="button" tabindex="0" class="process-node phase-emerald" data-step="13" data-note="Full source code, repository access, technical docs, and admin training transferred.">
+                <div class="process-node-head"><span class="process-step-num">13</span><span class="process-connector">→</span></div>
+                <div>
+                  <div class="process-step-name">Handover</div>
+                  <div class="process-step-hint">Code &amp; docs</div>
+                </div>
+              </div>
+              <div role="button" tabindex="0" class="process-node phase-emerald" data-step="14" data-note="Post-launch warranty, proactive monitoring, and optional continuous maintenance plans.">
+                <div class="process-node-head"><span class="process-step-num">14</span><span class="process-connector">✓</span></div>
+                <div>
+                  <div class="process-step-name">Support</div>
+                  <div class="process-step-hint">Warranty &amp; SLA</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card process-detail-bar stagger stagger-3" id="processDetailBar">
+          <div><strong>Step 01 — Client Inquiry:</strong> <span id="processNoteText">Initial contact via website, email, or referral—capturing project goals and context.</span></div>
+          <span class="tag-pill sky">Click any step to inspect</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 5: REQUIREMENT ANALYSIS & PROJECT PLANNING ==================== -->
+    <section class="slide" data-slide="5" data-title="Requirement Analysis & Planning" data-section="Planning" aria-label="Slide 5: Requirement Analysis and Project Planning">
+      <div class="slide-inner">
+        <div class="slide-header stagger stagger-1">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span> Pre-Development Discipline</div>
+            <h2 class="slide-title">Requirement Analysis &amp; Project Planning</h2>
+            <p class="slide-subtitle">Before writing a single line of production code, we align on goals, scope, architecture, and communication.</p>
+          </div>
+          <div class="header-badge">Clarity Before Code</div>
+        </div>
+
+        <div class="s5-split stagger stagger-2">
+          <!-- Left Framework Grid -->
+          <div class="planning-list">
+            <article class="glass-card glass-card-hover planning-item">
+              <div class="planning-item-num">01 / GOALS &amp; REQUIREMENTS</div>
+              <h3 class="planning-item-title">Business Goals &amp; Requirement Gathering</h3>
+              <p class="planning-item-desc">Structured workshops to map user personas, core workflows, pain points, and measurable success metrics.</p>
+            </article>
+
+            <article class="glass-card glass-card-hover planning-item">
+              <div class="planning-item-num">02 / BOUNDARIES</div>
+              <h3 class="planning-item-title">Technical Scope Definition</h3>
+              <p class="planning-item-desc">Clear feature specifications, integration mapping, and non-functional requirements to prevent scope ambiguity.</p>
+            </article>
+
+            <article class="glass-card glass-card-hover planning-item">
+              <div class="planning-item-num">03 / ARCHITECTURE</div>
+              <h3 class="planning-item-title">Tech Stack &amp; Timeline Estimation</h3>
+              <p class="planning-item-desc">Selecting reliable, maintainable technologies paired with realistic effort estimates and dependency buffers.</p>
+            </article>
+
+            <article class="glass-card glass-card-hover planning-item">
+              <div class="planning-item-num">04 / GOVERNANCE</div>
+              <h3 class="planning-item-title">Milestones &amp; Communication</h3>
+              <p class="planning-item-desc">Sprint milestones, staging review dates, and dedicated Slack/WhatsApp/PM channels set before kickoff.</p>
+            </article>
+          </div>
+
+          <!-- Right Blueprint Artifact Mockup -->
+          <div class="glass-card blueprint-mockup">
+            <div class="mockup-window-bar">
+              <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <span class="tag-pill sky">PROJECT_BLUEPRINT_v1.0</span>
+              <span class="tag-pill emerald">Pre-Build Sign-off</span>
+            </div>
+
+            <div class="mockup-block">
+              <div class="mockup-label">Selected Architecture Stack</div>
+              <div class="stack-pills">
+                <span class="tag-pill">React / Next.js</span>
+                <span class="tag-pill">Node.js / Python</span>
+                <span class="tag-pill">PostgreSQL / Redis</span>
+                <span class="tag-pill">REST / GraphQL</span>
+                <span class="tag-pill">Cloud &amp; Docker</span>
+              </div>
+            </div>
+
+            <div class="mockup-block">
+              <div class="mockup-label">Milestone Roadmap Preview</div>
+              <div class="gantt-row">
+                <span style="font-weight: 600; color: var(--ink-primary);">Phase 01</span>
+                <div class="gantt-track"><div class="gantt-bar" style="left: 2%; width: 28%; background: var(--ink-primary);">Scope &amp; UX</div></div>
+              </div>
+              <div class="gantt-row">
+                <span style="font-weight: 600; color: var(--ink-primary);">Phase 02</span>
+                <div class="gantt-track"><div class="gantt-bar" style="left: 26%; width: 44%; background: var(--brand-sky);">Core Engineering</div></div>
+              </div>
+              <div class="gantt-row">
+                <span style="font-weight: 600; color: var(--ink-primary);">Phase 03</span>
+                <div class="gantt-track"><div class="gantt-bar" style="left: 66%; width: 32%; background: var(--brand-red);">QA &amp; Launch</div></div>
+              </div>
+            </div>
+
+            <div class="mockup-block">
+              <div class="mockup-label">Established Communication Cadence</div>
+              <div class="stack-pills">
+                <span class="tag-pill">Dedicated Coordinator</span>
+                <span class="tag-pill">Weekly Sprint Demo</span>
+                <span class="tag-pill">Shared Issue Board</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 6: UI/UX DESIGN & DEVELOPMENT ==================== -->
+    <section class="slide" data-slide="6" data-title="UI/UX Design & Development" data-section="Craft & Build" aria-label="Slide 6: UI/UX Design and Development">
+      <div class="slide-inner">
+        <div class="slide-header stagger stagger-1">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span> Design &amp; Engineering</div>
+            <h2 class="slide-title">UI/UX Design &amp; Iterative Development</h2>
+            <p class="slide-subtitle">Seamless progression from wireframes and prototypes to modular frontend, backend, database, and API engineering.</p>
+          </div>
+          <div class="header-badge">Iterative Sprint Delivery</div>
+        </div>
+
+        <div class="s6-split stagger stagger-2">
+          <!-- Left: Dual Track Workflow -->
+          <div class="s6-tracks">
+            <div class="glass-card s6-track-card">
+              <div class="s6-track-head">
+                <span class="s6-track-title">01. Product Design Track</span>
+                <span class="tag-pill red">Human-Centered</span>
+              </div>
+              <div class="s6-chips">
+                <div class="s6-chip"><span class="s6-chip-dot red"></span>User Flows &amp; Wireframes</div>
+                <div class="s6-chip"><span class="s6-chip-dot red"></span>Interactive Prototypes</div>
+                <div class="s6-chip"><span class="s6-chip-dot red"></span>Component Design System</div>
+                <div class="s6-chip"><span class="s6-chip-dot red"></span>Responsive UX Review</div>
+              </div>
+            </div>
+
+            <div class="glass-card s6-track-card">
+              <div class="s6-track-head">
+                <span class="s6-track-title">02. Full-Stack Engineering Track</span>
+                <span class="tag-pill sky">Modular &amp; Scalable</span>
+              </div>
+              <div class="s6-chips">
+                <div class="s6-chip"><span class="s6-chip-dot"></span>Frontend Development</div>
+                <div class="s6-chip"><span class="s6-chip-dot"></span>Backend Architecture</div>
+                <div class="s6-chip"><span class="s6-chip-dot"></span>Database Schema Design</div>
+                <div class="s6-chip"><span class="s6-chip-dot"></span>API &amp; Third-Party Sync</div>
+              </div>
+            </div>
+
+            <div class="glass-card s6-track-card" style="padding: clamp(14px, 2vh, 20px) clamp(18px, 1.6vw, 24px);">
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+                <div>
+                  <div style="font-size: clamp(0.94rem, 1.08vw, 1.04rem); font-weight: 700; color: var(--ink-primary);">03. Iterative Development Loop</div>
+                  <div style="font-size: clamp(0.82rem, 0.92vw, 0.9rem); color: var(--ink-secondary); margin-top: 4px; line-height: 1.45;">Continuous staging builds, milestone demos, and feedback integration every sprint.</div>
+                </div>
+                <span class="tag-pill emerald">Continuous CI</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Modern Web App UI Mockup + Workspace Visual -->
+          <div class="app-showcase-wrap">
+            <div class="app-ui-frame">
+              <div class="app-ui-topbar">
+                <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <div class="app-ui-url">app.clientplatform.io / overview</div>
+                <span class="tag-pill emerald" style="padding: 3px 9px; font-size: 10px;">API 200 OK</span>
+              </div>
+
+              <div class="app-ui-body">
+                <aside class="app-ui-sidebar" aria-hidden="true">
+                  <div class="ui-nav-item active">● Dashboard</div>
+                  <div class="ui-nav-item">◦ Workflows</div>
+                  <div class="ui-nav-item">◦ API Nodes</div>
+                  <div class="ui-nav-item">◦ Analytics</div>
+                  <div class="ui-nav-item">◦ Settings</div>
+                  <div style="margin-top: auto; padding-top: 10px; border-top: 1px solid rgba(15,23,42,0.09); font-family: var(--font-mono); font-size: 10px; font-weight: 600; color: var(--ink-muted);">
+                    DB: PostgreSQL<br />v2.4.0 Staging
+                  </div>
+                </aside>
+
+                <div class="app-ui-main">
+                  <div class="ui-kpi-row">
+                    <div class="ui-kpi-box">
+                      <div class="ui-kpi-lbl">Throughput</div>
+                      <div class="ui-kpi-val">99.98%</div>
+                    </div>
+                    <div class="ui-kpi-box">
+                      <div class="ui-kpi-lbl">Avg Latency</div>
+                      <div class="ui-kpi-val" style="color: var(--brand-sky-bright);">42 ms</div>
+                    </div>
+                    <div class="ui-kpi-box">
+                      <div class="ui-kpi-lbl">Sprint Velocity</div>
+                      <div class="ui-kpi-val" style="color: var(--brand-emerald);">On Track</div>
+                    </div>
+                  </div>
+
+                  <div class="ui-chart-box">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                      <span style="font-size: 12px; font-weight: 700; color: var(--ink-primary);">System Performance &amp; API Traffic</span>
+                      <span style="font-family: var(--font-mono); font-size: 10.5px; font-weight: 600; color: var(--ink-muted);">Live Telemetry</span>
+                    </div>
+                    <svg width="100%" height="114" viewBox="0 0 360 92" fill="none" preserveAspectRatio="none" aria-hidden="true">
+                      <defs>
+                        <linearGradient id="uiAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stop-color="#0284C7" stop-opacity="0.26"/>
+                          <stop offset="100%" stop-color="#0284C7" stop-opacity="0"/>
+                        </linearGradient>
+                      </defs>
+                      <path d="M0 78 L360 78" stroke="#CBD5E1" stroke-dasharray="3 3"/>
+                      <path d="M0 46 L360 46" stroke="#CBD5E1" stroke-dasharray="3 3"/>
+                      <path d="M0 68 C45 64, 70 40, 115 44 C160 48, 185 24, 230 28 C275 32, 305 14, 360 12 L360 88 L0 88 Z" fill="url(#uiAreaGrad)"/>
+                      <path d="M0 68 C45 64, 70 40, 115 44 C160 48, 185 24, 230 28 C275 32, 305 14, 360 12" stroke="#0284C7" stroke-width="2.5" stroke-linecap="round"/>
+                      <circle cx="230" cy="28" r="4" fill="#C61D23"/>
+                      <circle cx="360" cy="12" r="4" fill="#0284C7"/>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="s6-photo-strip">
+              <div class="s6-mini-thumb">
+                <div class="photo-fallback-pattern" style="padding: 6px;">
+                  <svg width="104" height="44" viewBox="0 0 96 40" fill="none" aria-hidden="true">
+                    <rect x="4" y="4" width="88" height="32" rx="5" fill="#FFFFFF" stroke="#94A3B8"/>
+                    <path d="M18 15l-5 5 5 5M28 15l5 5-5 5" stroke="#0F172A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <rect x="44" y="14" width="38" height="4" rx="2" fill="#0284C7" fill-opacity="0.55"/>
+                    <rect x="44" y="22" width="26" height="4" rx="2" fill="#C61D23" fill-opacity="0.45"/>
+                  </svg>
+                </div>
+                <img
+                  src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80"
+                  alt="Software development environment"
+                  onerror="this.style.display='none'"
+                />
+              </div>
+              <div>
+                <div style="font-size: 0.9rem; font-weight: 700; color: var(--ink-primary);">Clean Code &amp; Component Parity</div>
+                <div style="font-size: 0.82rem; color: var(--ink-secondary); margin-top: 3px; line-height: 1.42;">Design tokens translate directly into maintainable frontend code and documented backend endpoints.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 7: TEAM & COLLABORATION ==================== -->
+    <section class="slide" data-slide="7" data-title="Team & Collaboration" data-section="Our Team" aria-label="Slide 7: Team and Collaboration">
+      <div class="slide-inner">
+        <div class="slide-header stagger stagger-1">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span> Multidisciplinary Pod</div>
+            <h2 class="slide-title">Team Structure &amp; Collaboration</h2>
+            <p class="slide-subtitle">Dedicated specialists working together in a unified sprint rhythm—combining clear accountability with transparent communication.</p>
+          </div>
+          <div class="header-badge">06 Core Roles • Unified Delivery</div>
+        </div>
+
+        <div class="s7-layout stagger stagger-2">
+          <!-- Left: Culture & Generic Collaboration Visual -->
+          <div class="glass-card s7-culture-card">
+            <div class="s7-photo-wrap">
+              <div class="photo-fallback-pattern">
+                <svg width="260" height="120" viewBox="0 0 260 120" fill="none" aria-hidden="true">
+                  <rect x="18" y="14" width="224" height="92" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1"/>
+                  <path d="M68 60H192" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="3 3"/>
+                  <path d="M130 30V90" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="3 3"/>
+                  <circle cx="68" cy="60" r="18" fill="#0284C7" fill-opacity="0.1" stroke="#0284C7" stroke-width="1.5"/>
+                  <circle cx="130" cy="60" r="22" fill="#C61D23" fill-opacity="0.1" stroke="#C61D23" stroke-width="1.6"/>
+                  <circle cx="192" cy="60" r="18" fill="#059669" fill-opacity="0.1" stroke="#059669" stroke-width="1.5"/>
+                  <circle cx="130" cy="30" r="9" fill="#0F172A" fill-opacity="0.08" stroke="#0F172A" stroke-opacity="0.3"/>
+                  <circle cx="130" cy="90" r="9" fill="#0F172A" fill-opacity="0.08" stroke="#0F172A" stroke-opacity="0.3"/>
+                  <circle cx="130" cy="60" r="5" fill="#C61D23"/>
+                </svg>
+              </div>
+              <img
+                src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1000&q=80"
+                alt="Cross-functional software engineering team collaborating"
+                onerror="this.style.display='none'"
+              />
+            </div>
+
+            <div>
+              <div style="font-size: 0.92rem; font-weight: 700; color: var(--ink-primary); margin-bottom: 10px;">How Our Team Operates</div>
+              <div class="culture-pillars">
+                <div class="culture-pillar">
+                  <div class="culture-pillar-title">Collaboration</div>
+                  <div class="culture-pillar-sub">Design, build &amp; QA aligned daily—zero handoff silos.</div>
+                </div>
+                <div class="culture-pillar">
+                  <div class="culture-pillar-title">Accountability</div>
+                  <div class="culture-pillar-sub">Clear role ownership from kickoff through deployment.</div>
+                </div>
+                <div class="culture-pillar">
+                  <div class="culture-pillar-title">Communication</div>
+                  <div class="culture-pillar-sub">Direct updates, sprint demos &amp; clear documentation.</div>
+                </div>
+                <div class="culture-pillar">
+                  <div class="culture-pillar-title">Quality Focus</div>
+                  <div class="culture-pillar-sub">Peer code reviews &amp; testing embedded at every step.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: 6 Role-Based Cards -->
+          <div class="roles-pod-wrap">
+            <div class="roles-grid">
+              <!-- Role 1 -->
+              <article class="glass-card glass-card-hover role-card">
+                <div class="role-emblem red" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                </div>
+                <div>
+                  <h3 class="role-title">Project Manager / Coordinator</h3>
+                  <p class="role-desc">Owns timelines, sprint planning, milestone tracking, and primary client communication.</p>
+                </div>
+              </article>
+
+              <!-- Role 2 -->
+              <article class="glass-card glass-card-hover role-card">
+                <div class="role-emblem sky" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                </div>
+                <div>
+                  <h3 class="role-title">UI/UX Designer</h3>
+                  <p class="role-desc">Shapes intuitive user flows, wireframes, interactive prototypes, and scalable UI systems.</p>
+                </div>
+              </article>
+
+              <!-- Role 3 -->
+              <article class="glass-card glass-card-hover role-card">
+                <div class="role-emblem" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                </div>
+                <div>
+                  <h3 class="role-title">Frontend Developer</h3>
+                  <p class="role-desc">Crafts responsive, accessible, fast-loading client interfaces with clean state management.</p>
+                </div>
+              </article>
+
+              <!-- Role 4 -->
+              <article class="glass-card glass-card-hover role-card">
+                <div class="role-emblem" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="7" rx="2"/><rect x="2" y="13" width="20" height="7" rx="2"/><line x1="6" y1="7.5" x2="6.01" y2="7.5"/><line x1="6" y1="16.5" x2="6.01" y2="16.5"/></svg>
+                </div>
+                <div>
+                  <h3 class="role-title">Backend Developer</h3>
+                  <p class="role-desc">Engineers secure business logic, relational databases, and high-throughput API endpoints.</p>
+                </div>
+              </article>
+
+              <!-- Role 5 -->
+              <article class="glass-card glass-card-hover role-card">
+                <div class="role-emblem sky" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                </div>
+                <div>
+                  <h3 class="role-title">AI &amp; Integration Engineer</h3>
+                  <p class="role-desc">Connects LLM workflows, intelligent automation, webhooks, and external platform services.</p>
+                </div>
+              </article>
+
+              <!-- Role 6 -->
+              <article class="glass-card glass-card-hover role-card">
+                <div class="role-emblem emerald" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+                </div>
+                <div>
+                  <h3 class="role-title">QA Engineer</h3>
+                  <p class="role-desc">Validates functionality, regression stability, responsiveness, and pre-release readiness.</p>
+                </div>
+              </article>
+            </div>
+
+            <div class="glass-card pod-sync-banner">
+              <div><strong style="color: var(--ink-primary);">Synchronized Sprint Cadence:</strong> Direct coordinator alignment backed by full-stack engineering depth.</div>
+              <span class="tag-pill sky">Daily Sync • Peer Review</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 8: PAYMENT STRUCTURE & MILESTONES ==================== -->
+    <section class="slide" data-slide="8" data-title="Payment Structure & Milestones" data-section="Commercial Terms" aria-label="Slide 8: Payment Structure and Project Milestones">
+      <div class="slide-inner">
+        <div class="slide-header stagger stagger-1">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span> Transparent Terms</div>
+            <h2 class="slide-title">Payment Structure &amp; Project Milestones</h2>
+            <p class="slide-subtitle">A clear, three-stage milestone schedule aligned with verifiable progress from project kickoff through final delivery.</p>
+          </div>
+          <div class="header-badge">25% • 35% • 40% Milestone Split</div>
+        </div>
+
+        <!-- Proportional Milestone Bar -->
+        <div class="glass-card payment-bar-shell stagger stagger-2">
+          <div class="payment-bar-labels">
+            <span style="color: var(--ink-primary);">Stage 01 — 25% Initial</span>
+            <span style="color: var(--brand-sky);">Stage 02 — 35% Mid-Project</span>
+            <span style="color: var(--brand-red);">Stage 03 — 40% Final Handover</span>
+          </div>
+          <div class="payment-bar-track" aria-hidden="true">
+            <div class="pay-seg pay-seg-1"></div>
+            <div class="pay-seg pay-seg-2"></div>
+            <div class="pay-seg pay-seg-3"></div>
+          </div>
+        </div>
+
+        <!-- 3 Glass Payment Cards -->
+        <div class="payment-cards-grid stagger stagger-3">
+          <!-- 25% -->
+          <article class="glass-card glass-card-hover pay-card pay-card-1">
+            <div class="pay-card-accent"></div>
+            <div>
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                <span class="tag-pill">Milestone 01</span>
+                <span style="font-family: var(--font-mono); font-size: 11px; color: var(--ink-muted);">Kickoff</span>
+              </div>
+              <div class="pay-percent">25%</div>
+              <h3 class="pay-title">Initial Payment</h3>
+              <p class="pay-desc">Required before the project officially starts, following agreement on the scope and proposal.</p>
+            </div>
+            <div class="pay-trigger">
+              <strong>Trigger Checkpoint</strong>
+              <span>Proposal &amp; agreement signed → Team allocation &amp; design kickoff</span>
+            </div>
+          </article>
+
+          <!-- 35% -->
+          <article class="glass-card glass-card-hover pay-card pay-card-2">
+            <div class="pay-card-accent"></div>
+            <div>
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                <span class="tag-pill sky">Milestone 02</span>
+                <span style="font-family: var(--font-mono); font-size: 11px; color: var(--ink-muted);">Build Phase</span>
+              </div>
+              <div class="pay-percent">35%</div>
+              <h3 class="pay-title">Mid-Project Payment</h3>
+              <p class="pay-desc">Paid during the development phase after agreed milestones or progress checkpoints.</p>
+            </div>
+            <div class="pay-trigger">
+              <strong>Trigger Checkpoint</strong>
+              <span>Core development milestone demo &amp; progress checkpoint reviewed</span>
+            </div>
+          </article>
+
+          <!-- 40% -->
+          <article class="glass-card glass-card-hover pay-card pay-card-3">
+            <div class="pay-card-accent"></div>
+            <div>
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                <span class="tag-pill red">Milestone 03</span>
+                <span style="font-family: var(--font-mono); font-size: 11px; color: var(--ink-muted);">Completion</span>
+              </div>
+              <div class="pay-percent">40%</div>
+              <h3 class="pay-title">Final Payment</h3>
+              <p class="pay-desc">Paid upon completion, final review, and before final handover or delivery, according to the agreed terms.</p>
+            </div>
+            <div class="pay-trigger">
+              <strong>Trigger Checkpoint</strong>
+              <span>Final QA &amp; client review approved → Production deployment &amp; full handover</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 9: QA, DEPLOYMENT & SUPPORT ==================== -->
+    <section class="slide" data-slide="9" data-title="QA, Deployment & Support" data-section="Delivery & Care" aria-label="Slide 9: Quality Assurance, Deployment and Support">
+      <div class="slide-inner">
+        <div class="slide-header stagger stagger-1">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span> Release Excellence</div>
+            <h2 class="slide-title">Quality Assurance, Deployment &amp; Support</h2>
+            <p class="slide-subtitle">A structured delivery gate ensuring stability, client sign-off, clean handover, and reliable post-launch support.</p>
+          </div>
+          <div class="header-badge">Testing → Launch → Care</div>
+        </div>
+
+        <!-- 6-Stage Delivery Pipeline -->
+        <div class="qa-pipeline stagger stagger-2">
+          <article class="glass-card glass-card-hover qa-step">
+            <div class="qa-step-head"><span>01 / QA</span><span>→</span></div>
+            <h3 class="qa-step-title">Internal Testing &amp; QA</h3>
+            <p class="qa-step-desc">Functional, cross-browser, responsive, and edge-case validation.</p>
+          </article>
+
+          <article class="glass-card glass-card-hover qa-step">
+            <div class="qa-step-head"><span>02 / TUNE</span><span>→</span></div>
+            <h3 class="qa-step-title">Bug Fixing &amp; Optimization</h3>
+            <p class="qa-step-desc">Issue resolution, speed optimization, and security hygiene checks.</p>
+          </article>
+
+          <article class="glass-card glass-card-hover qa-step">
+            <div class="qa-step-head"><span>03 / UAT</span><span>→</span></div>
+            <h3 class="qa-step-title">Client Feedback &amp; Revisions</h3>
+            <p class="qa-step-desc">Staging review and refinements completed within the agreed scope.</p>
+          </article>
+
+          <article class="glass-card glass-card-hover qa-step">
+            <div class="qa-step-head"><span>04 / LIVE</span><span>→</span></div>
+            <h3 class="qa-step-title">Production Deployment</h3>
+            <p class="qa-step-desc">Configured servers, SSL setup, and smooth production launch.</p>
+          </article>
+
+          <article class="glass-card glass-card-hover qa-step">
+            <div class="qa-step-head"><span>05 / DOCS</span><span>→</span></div>
+            <h3 class="qa-step-title">Documentation &amp; Handover</h3>
+            <p class="qa-step-desc">Clean code repository transfer, credentials, and operational guides.</p>
+          </article>
+
+          <article class="glass-card glass-card-hover qa-step">
+            <div class="qa-step-head"><span>06 / CARE</span><span>✓</span></div>
+            <h3 class="qa-step-title">Post-Launch Support</h3>
+            <p class="qa-step-desc">Warranty support, uptime monitoring, and ongoing maintenance.</p>
+          </article>
+        </div>
+
+        <!-- Bottom 2-Column Readiness & Options -->
+        <div class="s9-bottom-grid stagger stagger-3">
+          <div class="glass-card s9-panel">
+            <div class="s9-panel-title">
+              <span>Release &amp; Handover Standards</span>
+              <span class="tag-pill emerald">Verified Gate</span>
+            </div>
+            <div class="checklist-grid">
+              <div class="check-row"><span class="check-mark">✓</span>Cross-Device QA Verified</div>
+              <div class="check-row"><span class="check-mark">✓</span>Performance &amp; Speed Tuned</div>
+              <div class="check-row"><span class="check-mark">✓</span>100% Source Code Handover</div>
+              <div class="check-row"><span class="check-mark">✓</span>Admin &amp; Technical Docs</div>
+            </div>
+          </div>
+
+          <div class="glass-card s9-panel">
+            <div class="s9-panel-title">
+              <span>Post-Launch Support Options</span>
+              <span class="tag-pill sky">Flexible Care</span>
+            </div>
+            <div class="support-options">
+              <div class="support-opt">
+                <div class="support-opt-title">Launch Warranty</div>
+                <div class="support-opt-desc">Post-release bug-fix coverage for smooth early adoption.</div>
+              </div>
+              <div class="support-opt">
+                <div class="support-opt-title">Maintenance &amp; SLA</div>
+                <div class="support-opt-desc">Proactive backups, security updates, and uptime checks.</div>
+              </div>
+              <div class="support-opt">
+                <div class="support-opt-title">Feature Evolution</div>
+                <div class="support-opt-desc">Ongoing enhancements as your product and users grow.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 10: LET'S BUILD SOMETHING TOGETHER ==================== -->
+    <section class="slide" data-slide="10" data-title="Let's Build Something Together" data-section="Next Steps" aria-label="Slide 10: Let's Build Something Together">
+      <div class="slide-inner">
+        <div class="glass-card s10-card">
+          <img
+            src="data:image/png;base64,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"
+            alt="RajTechBD Logo"
+            class="s10-logo stagger stagger-1"
+          />
+
+          <div class="eyebrow stagger stagger-1" style="margin-bottom: 0;">
+            <span class="eyebrow-dot"></span> Let's Build Something Together
+          </div>
+
+          <h2 class="s10-headline stagger stagger-2">
+            Your Idea. Our Engineering. <span class="accent">A Product Built to Scale.</span>
+          </h2>
+
+          <p class="s10-msg stagger stagger-3">
+            Ready to launch a new software product, modernize operations, or integrate AI into your workflow? Share your vision with our engineering team and receive a clear roadmap and proposal.
+          </p>
+
+          <div class="s10-actions stagger stagger-4">
+            <a href="mailto:info@rajtechbd.com?subject=New%20Software%20Project%20Inquiry%20%E2%80%94%20RajTechBD" class="btn-primary">
+              <span>Discuss Your Next Project</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a href="https://rajtechbd.com" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+              <span>Visit rajtechbd.com</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <div class="s10-contact-strip stagger stagger-5">
+            <div class="s10-contact-item">
+              <div class="s10-contact-lbl">Website</div>
+              <div class="s10-contact-val">
+                <a href="https://rajtechbd.com" target="_blank" rel="noopener noreferrer" style="color: var(--brand-sky);">https://rajtechbd.com</a>
+              </div>
+            </div>
+            <div class="s10-contact-item">
+              <div class="s10-contact-lbl">Email &amp; WhatsApp</div>
+              <div class="s10-contact-val">
+                <a href="mailto:info@rajtechbd.com">info@rajtechbd.com</a><br />
+                <a href="https://wa.me/8801758522846" target="_blank" rel="noopener noreferrer" style="font-weight: 600; color: var(--ink-secondary);">+880 1758-522846</a>
+              </div>
+            </div>
+            <div class="s10-contact-item">
+              <div class="s10-contact-lbl">Headquarters</div>
+              <div class="s10-contact-val" style="font-weight: 600; color: var(--ink-secondary);">
+                House Kha-92/1, Kuril, Vatara,<br />Dhaka-1229, Bangladesh
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Floating Bottom Glass Controls -->
+  <nav class="deck-controls" aria-label="Presentation Navigation">
+    <button type="button" class="ctrl-btn" id="prevBtn" aria-label="Previous slide" title="Previous (Left Arrow)">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+
+    <div class="dots-nav" id="dotsNav" role="tablist" aria-label="Slide selector"></div>
+
+    <button type="button" class="ctrl-btn" id="nextBtn" aria-label="Next slide" title="Next (Right Arrow)">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+
+    <div class="ctrl-divider" aria-hidden="true"></div>
+
+    <button type="button" class="ctrl-btn" id="overviewBtn" aria-label="Slide overview" title="Slide Overview (G)">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+    </button>
+
+    <button type="button" class="ctrl-btn" id="fullscreenBtn" aria-label="Toggle fullscreen" title="Fullscreen (F)">
+      <svg id="fsEnterIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+      <svg id="fsExitIcon" style="display:none;" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+    </button>
+  </nav>
+
+  <!-- Slide Overview Grid Modal -->
+  <div class="overview-overlay" id="overviewOverlay" role="dialog" aria-modal="true" aria-label="All slides overview">
+    <div class="overview-head">
+      <div>
+        <div class="eyebrow" style="margin-bottom: 4px;"><span class="eyebrow-dot"></span> Presentation Index</div>
+        <h2 style="font-size: 1.4rem; font-weight: 800; letter-spacing: -0.02em; color: var(--ink-primary);">RajTechBD — 10-Slide Overview</h2>
+      </div>
+      <button type="button" class="btn-secondary" id="closeOverviewBtn" style="padding: 9px 16px; font-size: 0.82rem;">Close (Esc)</button>
+    </div>
+    <div class="overview-grid" id="overviewGrid"></div>
+  </div>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const total = slides.length;
+      let currentIndex = 0;
+      let wheelLock = false;
+
+      const topProgressFill = document.getElementById('topProgressFill');
+      const headerLogoWrap = document.getElementById('headerLogoWrap');
+      const headerContextTag = document.getElementById('headerContextTag');
+      const headerSectionName = document.getElementById('headerSectionName');
+      const headerSlideCount = document.getElementById('headerSlideCount');
+      const dotsNav = document.getElementById('dotsNav');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const overviewBtn = document.getElementById('overviewBtn');
+      const overviewOverlay = document.getElementById('overviewOverlay');
+      const overviewGrid = document.getElementById('overviewGrid');
+      const closeOverviewBtn = document.getElementById('closeOverviewBtn');
+      const fullscreenBtn = document.getElementById('fullscreenBtn');
+      const fsEnterIcon = document.getElementById('fsEnterIcon');
+      const fsExitIcon = document.getElementById('fsExitIcon');
+      const orbSky = document.getElementById('orbSky');
+      const orbRed = document.getElementById('orbRed');
+
+      // Build dot indicators & overview cards dynamically
+      const dots = [];
+      const overviewCards = [];
+
+      slides.forEach((slide, idx) => {
+        const title = slide.getAttribute('data-title') || `Slide ${idx + 1}`;
+        const section = slide.getAttribute('data-section') || '';
+        const numStr = String(idx + 1).padStart(2, '0');
+
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'dot-btn' + (idx === 0 ? ' active' : '');
+        dot.setAttribute('role', 'tab');
+        dot.setAttribute('aria-label', `Go to slide ${idx + 1}: ${title}`);
+        dot.innerHTML = `<span class="dot-tooltip">${numStr} · ${title}</span>`;
+        dot.addEventListener('click', () => goTo(idx));
+        dotsNav.appendChild(dot);
+        dots.push(dot);
+
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'overview-card' + (idx === 0 ? ' current' : '');
+        card.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; width:100%;">
+            <span class="overview-num">${numStr}</span>
+            <span class="overview-cat">${section}</span>
+          </div>
+          <div class="overview-title">${title}</div>
+        `;
+        card.addEventListener('click', () => {
+          goTo(idx);
+          toggleOverview(false);
+        });
+        overviewGrid.appendChild(card);
+        overviewCards.push(card);
+      });
+
+      function goTo(index, updateHash = true) {
+        const target = Math.max(0, Math.min(total - 1, index));
+        if (target === currentIndex && slides[target].classList.contains('active')) {
+          syncChrome(target);
+          return;
+        }
+
+        slides.forEach((s, i) => {
+          s.classList.toggle('active', i === target);
+          if (i === target) s.scrollTop = 0;
+        });
+
+        currentIndex = target;
+        syncChrome(target);
+
+        if (updateHash) {
+          try {
+            history.replaceState(null, '', `#slide-${target + 1}`);
+          } catch (e) {}
+        }
+      }
+
+      function syncChrome(index) {
+        const activeSlide = slides[index];
+        const num = index + 1;
+        const numStr = String(num).padStart(2, '0');
+        const section = activeSlide.getAttribute('data-section') || '';
+
+        topProgressFill.style.width = `${(num / total) * 100}%`;
+        headerSectionName.textContent = section;
+        headerSlideCount.textContent = `${numStr} / ${total}`;
+
+        // Show compact header logo on slides 2..9; hide on cover (1) & closing (10) where hero logo appears
+        const showTopLogo = index !== 0 && index !== total - 1;
+        headerLogoWrap.classList.toggle('is-hidden', !showTopLogo);
+        headerContextTag.classList.toggle('is-visible', !showTopLogo);
+
+        prevBtn.disabled = index === 0;
+        nextBtn.disabled = index === total - 1;
+
+        dots.forEach((d, i) => {
+          d.classList.toggle('active', i === index);
+          d.setAttribute('aria-selected', i === index ? 'true' : 'false');
+        });
+
+        overviewCards.forEach((c, i) => {
+          c.classList.toggle('current', i === index);
+        });
+
+        // Subtle parallax shift for ambient glass orbs
+        const shiftX = (index % 3 - 1) * 28;
+        const shiftY = (index % 2 === 0 ? 1 : -1) * 20;
+        orbSky.style.transform = `translate3d(${shiftX}px, ${shiftY}px, 0)`;
+        orbRed.style.transform = `translate3d(${-shiftX}px, ${-shiftY}px, 0)`;
+      }
+
+      function nextSlide() {
+        if (currentIndex < total - 1) goTo(currentIndex + 1);
+      }
+
+      function prevSlide() {
+        if (currentIndex > 0) goTo(currentIndex - 1);
+      }
+
+      function toggleOverview(forceState) {
+        const nextOpen = typeof forceState === 'boolean'
+          ? forceState
+          : !overviewOverlay.classList.contains('open');
+        overviewOverlay.classList.toggle('open', nextOpen);
+      }
+
+      function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+          const el = document.documentElement;
+          const req = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
+          if (req) req.call(el).catch(() => {});
+        } else {
+          const exit = document.exitFullscreen || document.webkitExitFullscreen || document.msExitFullscreen;
+          if (exit) exit.call(document).catch(() => {});
+        }
+      }
+
+      function syncFullscreenIcon() {
+        const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+        fsEnterIcon.style.display = isFs ? 'none' : 'block';
+        fsExitIcon.style.display = isFs ? 'block' : 'none';
+      }
+
+      // Interactive 14-step process inspector on Slide 4
+      const processNodes = document.querySelectorAll('.process-node');
+      const processDetailBar = document.getElementById('processDetailBar');
+      function selectProcessNode(node) {
+        processNodes.forEach((n) => n.classList.remove('is-selected'));
+        node.classList.add('is-selected');
+        const step = node.getAttribute('data-step');
+        const name = node.querySelector('.process-step-name').textContent;
+        const note = node.getAttribute('data-note');
+        processDetailBar.querySelector('div').innerHTML =
+          `<strong>Step ${step} — ${name}:</strong> <span>${note}</span>`;
+      }
+      processNodes.forEach((node) => {
+        node.addEventListener('click', () => selectProcessNode(node));
+        node.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            e.stopPropagation();
+            selectProcessNode(node);
+          }
+        });
+      });
+
+      // Button listeners
+      prevBtn.addEventListener('click', prevSlide);
+      nextBtn.addEventListener('click', nextSlide);
+      overviewBtn.addEventListener('click', () => toggleOverview());
+      closeOverviewBtn.addEventListener('click', () => toggleOverview(false));
+      fullscreenBtn.addEventListener('click', toggleFullscreen);
+      document.addEventListener('fullscreenchange', syncFullscreenIcon);
+      document.addEventListener('webkitfullscreenchange', syncFullscreenIcon);
+
+      overviewOverlay.addEventListener('click', (e) => {
+        if (e.target === overviewOverlay) toggleOverview(false);
+      });
+
+      // Keyboard navigation
+      document.addEventListener('keydown', (e) => {
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+
+        if (overviewOverlay.classList.contains('open')) {
+          if (e.key === 'Escape' || e.key.toLowerCase() === 'g') {
+            e.preventDefault();
+            toggleOverview(false);
+          }
+          return;
+        }
+
+        switch (e.key) {
+          case 'ArrowRight':
+          case 'ArrowDown':
+          case 'PageDown':
+          case ' ':
+            e.preventDefault();
+            nextSlide();
+            break;
+          case 'ArrowLeft':
+          case 'ArrowUp':
+          case 'PageUp':
+            e.preventDefault();
+            prevSlide();
+            break;
+          case 'Home':
+            e.preventDefault();
+            goTo(0);
+            break;
+          case 'End':
+            e.preventDefault();
+            goTo(total - 1);
+            break;
+          case 'f':
+          case 'F':
+            e.preventDefault();
+            toggleFullscreen();
+            break;
+          case 'g':
+          case 'G':
+            e.preventDefault();
+            toggleOverview(true);
+            break;
+          default:
+            if (/^[1-9]$/.test(e.key)) {
+              goTo(parseInt(e.key, 10) - 1);
+            } else if (e.key === '0') {
+              goTo(9);
+            }
+        }
+      });
+
+      // Smooth wheel / scroll slide navigation (respects inner scroll if active on small screens)
+      window.addEventListener('wheel', (e) => {
+        if (overviewOverlay.classList.contains('open')) return;
+        if (wheelLock || Math.abs(e.deltaY) < 28) return;
+
+        const active = slides[currentIndex];
+        const canScrollInside = active.scrollHeight > active.clientHeight + 4;
+        if (canScrollInside) {
+          const atTop = active.scrollTop <= 2;
+          const atBottom = active.scrollTop + active.clientHeight >= active.scrollHeight - 2;
+          if ((e.deltaY < 0 && !atTop) || (e.deltaY > 0 && !atBottom)) return;
+        }
+
+        wheelLock = true;
+        if (e.deltaY > 0) nextSlide();
+        else prevSlide();
+
+        setTimeout(() => { wheelLock = false; }, 680);
+      }, { passive: true });
+
+      // Touch swipe navigation for tablets/mobile
+      let touchStartX = 0;
+      let touchStartY = 0;
+      document.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+
+      document.addEventListener('touchend', (e) => {
+        if (overviewOverlay.classList.contains('open')) return;
+        if (e.changedTouches.length !== 1) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          if (dx < 0) nextSlide();
+          else prevSlide();
+        }
+      }, { passive: true });
+
+      // Initialize from URL hash if present
+      function initFromHash(instant = false) {
+        const match = window.location.hash.match(/^#slide-(\d+)$/);
+        if (match) {
+          const idx = parseInt(match[1], 10) - 1;
+          if (idx >= 0 && idx < total) {
+            if (instant) document.documentElement.classList.add('no-slide-anim');
+            goTo(idx, false);
+            if (instant) {
+              requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                  document.documentElement.classList.remove('no-slide-anim');
+                });
+              });
+            }
+            return;
+          }
+        }
+        syncChrome(0);
+      }
+
+      window.addEventListener('hashchange', () => initFromHash(false));
+      initFromHash(true);
+    })();
+  </script>
+</body>
+</html>

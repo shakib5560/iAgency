@@ -7,9 +7,8 @@
 
 get_header();
 
-$theme_uri    = get_template_directory_uri();
-$contact_page = get_page_by_path( 'contact' );
-$contact_url  = $contact_page ? esc_url( get_permalink( $contact_page->ID ) ) : esc_url( home_url( '/contact/' ) );
+$theme_uri   = get_template_directory_uri();
+$contact_url = function_exists( 'rajtechbd_get_page_url' ) ? rajtechbd_get_page_url( 'contact' ) : esc_url( home_url( '/contact/' ) );
 
 // Check if page is edited with or previewed in Elementor
 if ( rajtechbd_is_elementor_active() ) :
@@ -93,6 +92,8 @@ else :
             <div class="rounded-xl overflow-hidden border border-[#E2E8F0] shadow-sm h-80 bg-slate-900">
               <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=80" 
                    alt="Multi-Warehouse ERP Deployment" 
+                   loading="lazy"
+                   decoding="async"
                    class="w-full h-full object-cover">
             </div>
           </div>
@@ -106,6 +107,8 @@ else :
             <div class="rounded-xl overflow-hidden border border-[#E2E8F0] shadow-sm h-80 bg-slate-900">
               <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80" 
                    alt="FinTech &amp; Corporate Finance Automation" 
+                   loading="lazy"
+                   decoding="async"
                    class="w-full h-full object-cover">
             </div>
           </div>
@@ -175,6 +178,8 @@ else :
             <div class="rounded-xl overflow-hidden border border-[#E2E8F0] shadow-sm h-80 bg-slate-900">
               <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80" 
                    alt="EdTech Academy Platform" 
+                   loading="lazy"
+                   decoding="async"
                    class="w-full h-full object-cover">
             </div>
           </div>
@@ -188,6 +193,8 @@ else :
             <div class="rounded-xl overflow-hidden border border-[#E2E8F0] shadow-sm h-80 bg-slate-900">
               <img src="https://images.unsplash.com/photo-1556742049-0a67c5574f73?auto=format&fit=crop&w=1200&q=80" 
                    alt="Headless Store and Mobile App" 
+                   loading="lazy"
+                   decoding="async"
                    class="w-full h-full object-cover">
             </div>
           </div>

@@ -4,7 +4,7 @@ Theme URI: https://rajtechbd.com/
 Author: RajTech BD Engineering Team
 Author URI: https://rajtechbd.com/
 Description: A high-performance, minimalist corporate WordPress theme for software engineering, custom ERP platforms, sales development, and SEO. Includes full Gutenberg block editor optimization, responsive navbar, multi-page templates (About, Services, Case Studies, FAQ, Contact), and native zero-bloat architecture.
-Version: 1.0.0
+Version: 1.2.1
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
@@ -14,45 +14,8 @@ Text Domain: rajtechbd
 Tags: block-patterns, custom-menu, featured-images, full-width-template, theme-options, threaded-comments, translation-ready, wide-blocks
 */
 
-/* Core WordPress CSS Variables & Resets */
-:root {
-  --raj-navy: #0B1528;
-  --raj-navy-card: #132238;
-  --raj-navy-border: #1E3352;
-  --raj-slate-dark: #0F172A;
-  --raj-slate-body: #475569;
-  --raj-slate-muted: #94A3B8;
-  --raj-light-bg: #F8FAFC;
-  --raj-border: #E2E8F0;
-  --raj-amber: #F59E0B;
-  --raj-amber-hover: #D97706;
-  --raj-sky: #0284C7;
-  --raj-sky-light: #38BDF8;
-  --raj-font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  --raj-font-mono: 'JetBrains Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-}
-
-/* Base resets & typography */
-html {
-  font-family: var(--raj-font-sans);
-  scroll-behavior: smooth;
-  color: var(--raj-slate-dark);
-  background-color: #ffffff;
-  -webkit-font-smoothing: antialiased;
-}
-
-body {
-  margin: 0;
-  padding: 0;
-  font-family: var(--raj-font-sans);
-  color: #0F172A;
-  background-color: #ffffff;
-  line-height: 1.6;
-}
-
-.font-mono-tag {
-  font-family: var(--raj-font-mono);
-}
+/* Base typography & variables are loaded once via assets/css/theme.css.
+ * Below are WordPress Gutenberg Block & FAQ Accordion styles. */
 
 /* ================= WordPress Block Editor (Gutenberg) Compatibility ================= */
 .alignwide {
@@ -199,66 +162,6 @@ body {
   color: var(--raj-slate-dark);
 }
 
-/* ================= Minimalist Animations & Custom Theme Helpers ================= */
-.reveal {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
-}
-
-.reveal.active {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.delay-100 { transition-delay: 100ms; }
-.delay-200 { transition-delay: 200ms; }
-.delay-300 { transition-delay: 300ms; }
-.delay-400 { transition-delay: 400ms; }
-
-.hover-lift {
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
-}
-
-.hover-lift:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 16px 32px -8px rgba(15, 23, 42, 0.12);
-}
-
-.dark-card-hover {
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.dark-card-hover:hover {
-  transform: translateY(-4px);
-  border-color: #38BDF8;
-  box-shadow: 0 16px 36px -10px rgba(56, 189, 248, 0.18);
-}
-
-.bg-grid-pattern {
-  background-size: 40px 40px;
-  background-image: 
-    linear-gradient(to right, rgba(226, 232, 240, 0.6) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(226, 232, 240, 0.6) 1px, transparent 1px);
-}
-
-.bg-grid-pattern-dark {
-  background-size: 40px 40px;
-  background-image: 
-    linear-gradient(to right, rgba(30, 51, 82, 0.45) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(30, 51, 82, 0.45) 1px, transparent 1px);
-}
-
-@keyframes pulseGlow {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.4; transform: scale(1.15); }
-}
-
-.pulse-dot {
-  animation: pulseGlow 2.2s infinite ease-in-out;
-}
-
 /* FAQ Accordion Styling */
 .faq-item {
   border: 1px solid #E2E8F0;
@@ -321,4 +224,88 @@ body {
   max-height: 1000px;
   padding: 0 1.5rem 1.5rem 1.5rem;
   transition: max-height 0.45s cubic-bezier(0.9, 0, 0.8, 0.2), padding 0.25s ease;
+}
+
+/* Career Open Positions Accordion */
+.job-faq-item.active {
+  border-color: #0284C7;
+  box-shadow: 0 4px 12px -2px rgba(2, 132, 199, 0.08);
+}
+
+.job-faq-header:hover h3 {
+  color: #0284C7;
+}
+
+.job-faq-header:focus-visible {
+  outline: 2px solid #0284C7;
+  outline-offset: -2px;
+  border-radius: 0.75rem;
+}
+
+.job-faq-item.active .job-faq-icon {
+  transform: rotate(180deg);
+  background-color: #0284C7;
+  color: #ffffff;
+}
+
+.job-faq-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s ease;
+}
+
+.job-faq-item.active .job-faq-body {
+  grid-template-rows: 1fr;
+}
+
+.job-faq-body-inner {
+  overflow: hidden;
+}
+
+.job-description-content > *:first-child {
+  margin-top: 0;
+}
+
+.job-description-content > *:last-child {
+  margin-bottom: 0;
+}
+
+.job-description-content h2,
+.job-description-content h3,
+.job-description-content h4 {
+  color: #0F172A;
+  font-weight: 700;
+  margin-top: 1.1rem;
+  margin-bottom: 0.45rem;
+}
+
+.job-description-content p {
+  margin-bottom: 0.75rem;
+}
+
+.job-description-content ul {
+  list-style-type: disc;
+  padding-left: 1.25rem;
+  margin: 0.5rem 0 0.85rem;
+}
+
+.job-description-content ol {
+  list-style-type: decimal;
+  padding-left: 1.25rem;
+  margin: 0.5rem 0 0.85rem;
+}
+
+.job-description-content li {
+  margin-bottom: 0.35rem;
+}
+
+.job-description-content strong,
+.job-description-content b {
+  color: #0F172A;
+  font-weight: 700;
+}
+
+.job-description-content a {
+  color: #0284C7;
+  text-decoration: underline;
 }

@@ -270,6 +270,7 @@ function rajtechbd_purge_cache_on_job_change( $post_id ) {
 
     // 7. Clear the job openings transient so the next uncached request re-queries.
     delete_transient( 'rajtechbd_job_openings_data' );
+    delete_transient( 'rajtechbd_job_openings_data_v2' );
 }
 
 // Fire on save/update (covers publish, draft, status changes).
@@ -290,7 +291,7 @@ add_action( 'untrashed_post', 'rajtechbd_purge_cache_on_job_change', 20 );
  */
 function rajtechbd_get_job_openings() {
     // Attempt to serve from transient (bypassed after any job_opening change).
-    $cached = get_transient( 'rajtechbd_job_openings_data' );
+    $cached = get_transient( 'rajtechbd_job_openings_data_v2' );
     if ( false !== $cached ) {
         return $cached;
     }
@@ -308,6 +309,22 @@ function rajtechbd_get_job_openings() {
 
     if ( ! empty( $posts ) ) {
         foreach ( $posts as $p ) {
+            $raw_content = isset( $p->post_content ) ? trim( (string) $p->post_content ) : '';
+            $description = '';
+            if ( '' !== $raw_content ) {
+                if ( function_exists( 'do_blocks' ) ) {
+                    $raw_content = do_blocks( $raw_content );
+                }
+                $clean_html = function_exists( 'wp_kses_post' ) ? wp_kses_post( $raw_content ) : $raw_content;
+                if ( function_exists( 'wptexturize' ) ) {
+                    $clean_html = wptexturize( $clean_html );
+                }
+                if ( function_exists( 'wpautop' ) ) {
+                    $clean_html = wpautop( $clean_html );
+                }
+                $description = trim( (string) $clean_html );
+            }
+
             $openings[] = array(
                 'id'          => $p->ID,
                 'title'       => get_the_title( $p ),
@@ -316,13 +333,14 @@ function rajtechbd_get_job_openings() {
                 'location'    => get_post_meta( $p->ID, '_job_location', true ) ? get_post_meta( $p->ID, '_job_location', true ) : 'Kuril, Dhaka',
                 'tech'        => get_post_meta( $p->ID, '_job_tech', true ) ? get_post_meta( $p->ID, '_job_tech', true ) : '',
                 'badge_color' => get_post_meta( $p->ID, '_badge_color', true ) ? get_post_meta( $p->ID, '_badge_color', true ) : 'sky',
+                'description' => $description,
             );
         }
     }
 
     // Cache result for 60 seconds — deleted automatically via delete_transient()
     // in rajtechbd_purge_cache_on_job_change() whenever a job post changes.
-    set_transient( 'rajtechbd_job_openings_data', $openings, 60 );
+    set_transient( 'rajtechbd_job_openings_data_v2', $openings, 60 );
 
     return $openings;
 }
@@ -333,7 +351,7 @@ function rajtechbd_get_job_openings() {
  *     admin to navigate to LiteSpeed Cache → Purge All manually.
  */
 function rajtechbd_onetime_cache_bust() {
-    if ( get_option( 'rajtechbd_cache_busted_v1' ) ) {
+    if ( get_option( 'rajtechbd_cache_busted_v2' ) ) {
         return;
     }
     // Trigger purge across all known caching plugins.
@@ -351,7 +369,8 @@ function rajtechbd_onetime_cache_bust() {
         rocket_clean_domain();
     }
     delete_transient( 'rajtechbd_job_openings_data' );
-    update_option( 'rajtechbd_cache_busted_v1', true );
+    delete_transient( 'rajtechbd_job_openings_data_v2' );
+    update_option( 'rajtechbd_cache_busted_v2', true );
 }
 add_action( 'admin_init', 'rajtechbd_onetime_cache_bust' );
 

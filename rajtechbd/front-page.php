@@ -7,17 +7,12 @@
 
 get_header();
 
-$theme_uri         = get_template_directory_uri();
-$contact_page      = get_page_by_path( 'contact' );
-$contact_url       = $contact_page ? esc_url( get_permalink( $contact_page->ID ) ) : esc_url( home_url( '/contact/' ) );
-$services_page     = get_page_by_path( 'services' );
-$services_url      = $services_page ? esc_url( get_permalink( $services_page->ID ) ) : esc_url( home_url( '/services/' ) );
-$portfolio_page    = get_page_by_path( 'portfolio' );
-$portfolio_url     = $portfolio_page ? esc_url( get_permalink( $portfolio_page->ID ) ) : esc_url( home_url( '/portfolio/' ) );
-$blog_page         = get_page_by_path( 'blog' );
-$blog_url          = $blog_page ? esc_url( get_permalink( $blog_page->ID ) ) : esc_url( home_url( '/blog/' ) );
-$about_page        = get_page_by_path( 'about' );
-$about_url         = $about_page ? esc_url( get_permalink( $about_page->ID ) ) : esc_url( home_url( '/about/' ) );
+$theme_uri     = get_template_directory_uri();
+$contact_url   = function_exists( 'rajtechbd_get_page_url' ) ? rajtechbd_get_page_url( 'contact' ) : esc_url( home_url( '/contact/' ) );
+$services_url  = function_exists( 'rajtechbd_get_page_url' ) ? rajtechbd_get_page_url( 'services' ) : esc_url( home_url( '/services/' ) );
+$portfolio_url = function_exists( 'rajtechbd_get_page_url' ) ? rajtechbd_get_page_url( 'portfolio' ) : esc_url( home_url( '/portfolio/' ) );
+$blog_url      = function_exists( 'rajtechbd_get_page_url' ) ? rajtechbd_get_page_url( 'blog' ) : esc_url( home_url( '/blog/' ) );
+$about_url     = function_exists( 'rajtechbd_get_page_url' ) ? rajtechbd_get_page_url( 'about' ) : esc_url( home_url( '/about/' ) );
 
 // Check if page is edited with or previewed in Elementor
 if ( rajtechbd_is_elementor_active() ) :
@@ -91,6 +86,8 @@ else :
           <div class="group rounded-lg overflow-hidden border border-[#E2E8F0] shadow-sm h-52 bg-slate-900 relative">
             <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80" 
                  alt="RajTech BD Enterprise Software Engineering Lab" 
+                 decoding="async"
+                 fetchpriority="high"
                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
             <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent flex items-end p-3.5">
               <span class="text-white text-xs font-semibold flex items-center gap-1.5">
@@ -117,6 +114,7 @@ else :
           <div class="group rounded-lg overflow-hidden border border-[#E2E8F0] shadow-sm h-52 bg-slate-100 relative">
             <img src="<?php echo $theme_uri; ?>/assets/images/rajtechbd-hub.jpeg" 
                  alt="RajTech BD Modern Innovation Hub in Dhaka" 
+                 decoding="async"
                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
             <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent flex items-end p-3">
               <span class="text-white text-xs font-semibold">Kuril Technology Hub</span>
@@ -179,6 +177,8 @@ else :
           <div class="group rounded-lg overflow-hidden border border-[#E2E8F0] h-64 md:h-auto shadow-sm relative">
             <img src="<?php echo $theme_uri; ?>/assets/images/rajtechbd-meeting.png" 
                  alt="RajTech BD Executive Strategy & Architecture Meeting" 
+                 loading="lazy"
+                 decoding="async"
                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
             <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent flex items-end p-4">
               <span class="text-white text-xs font-semibold">Executive Architecture &amp; Strategy Room</span>
@@ -200,6 +200,8 @@ else :
           <div class="group rounded-lg overflow-hidden border border-[#E2E8F0] h-64 md:h-auto shadow-sm relative bg-slate-900">
             <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=80" 
                  alt="Autonomous AI Systems & Neural Pipelines" 
+                 loading="lazy"
+                 decoding="async"
                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
             <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent flex items-end p-4">
               <span class="text-white text-xs font-semibold">Autonomous AI Systems &amp; Neural Pipelines</span>
@@ -217,6 +219,8 @@ else :
           <div class="group rounded-lg overflow-hidden border border-[#E2E8F0] h-64 md:h-auto shadow-sm relative">
             <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80" 
                  alt="FinTech Analytics & Realtime Reporting" 
+                 loading="lazy"
+                 decoding="async"
                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
             <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent flex items-end p-4">
               <span class="text-white text-xs font-semibold">FinTech &amp; Real-Time Analytics Engine</span>
@@ -238,6 +242,8 @@ else :
           <div class="group rounded-lg overflow-hidden border border-[#E2E8F0] h-64 md:h-auto shadow-sm relative">
             <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80" 
                  alt="Collaborative EdTech Learning Platform" 
+                 loading="lazy"
+                 decoding="async"
                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
             <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent flex items-end p-4">
               <span class="text-white text-xs font-semibold">EdTech &amp; Continuous Learning Systems</span>
@@ -726,9 +732,11 @@ else :
       <!-- Dynamic Portfolio Query -->
       <?php
       $top_portfolio_query = new WP_Query( array(
-          'post_type'      => 'portfolio',
-          'posts_per_page' => 3,
-          'post_status'    => 'publish',
+          'post_type'              => 'portfolio',
+          'posts_per_page'         => 3,
+          'post_status'            => 'publish',
+          'no_found_rows'          => true,
+          'update_post_term_cache' => false,
       ) );
 
       if ( $top_portfolio_query->have_posts() ) :
@@ -749,7 +757,7 @@ else :
                   <div>
                     <?php if ( has_post_thumbnail() ) : ?>
                       <a href="<?php the_permalink(); ?>" class="block h-52 overflow-hidden bg-slate-900 relative group">
-                        <?php the_post_thumbnail( 'medium_large', array( 'class' => 'w-full h-full object-cover group-hover:scale-105 transition-transform duration-500' ) ); ?>
+                        <?php the_post_thumbnail( 'medium_large', array( 'class' => 'w-full h-full object-cover group-hover:scale-105 transition-transform duration-500', 'loading' => 'lazy', 'decoding' => 'async' ) ); ?>
                         <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent flex items-end p-4">
                           <span class="text-white text-xs font-mono-tag font-bold">
                             <?php echo esc_html( $client ? $client : 'Enterprise Client' ); ?>
@@ -803,7 +811,7 @@ else :
             <article class="bg-[#F8FAFC] rounded-2xl overflow-hidden border border-[#E2E8F0] hover-lift flex flex-col justify-between">
               <div>
                 <div class="h-52 bg-slate-900 overflow-hidden relative">
-                  <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80" alt="ERP & Inventory" class="w-full h-full object-cover">
+                  <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80" alt="ERP & Inventory" loading="lazy" decoding="async" class="w-full h-full object-cover">
                   <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end p-4 text-white text-xs font-mono-tag">Apex Retail Group</div>
                 </div>
                 <div class="p-6">
@@ -824,7 +832,7 @@ else :
             <article class="bg-[#F8FAFC] rounded-2xl overflow-hidden border border-[#E2E8F0] hover-lift flex flex-col justify-between">
               <div>
                 <div class="h-52 bg-slate-900 overflow-hidden relative">
-                  <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=800&q=80" alt="AI Agent Pipeline" class="w-full h-full object-cover">
+                  <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=800&q=80" alt="AI Agent Pipeline" loading="lazy" decoding="async" class="w-full h-full object-cover">
                   <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end p-4 text-white text-xs font-mono-tag">FinScale Global</div>
                 </div>
                 <div class="p-6">
@@ -845,7 +853,7 @@ else :
             <article class="bg-[#F8FAFC] rounded-2xl overflow-hidden border border-[#E2E8F0] hover-lift flex flex-col justify-between">
               <div>
                 <div class="h-52 bg-slate-900 overflow-hidden relative">
-                  <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80" alt="Academy LMS" class="w-full h-full object-cover">
+                  <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80" alt="Academy LMS" loading="lazy" decoding="async" class="w-full h-full object-cover">
                   <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end p-4 text-white text-xs font-mono-tag">FutureTech Institute</div>
                 </div>
                 <div class="p-6">
@@ -891,6 +899,8 @@ else :
       <div class="rounded-2xl overflow-hidden border border-[#E2E8F0] shadow-md mt-6 mb-12 bg-slate-900 relative h-[480px] sm:h-[560px] lg:h-[620px] reveal">
         <img src="https://rajtechbd.com/wp-content/uploads/2026/11/Gemini_Generated_Image_qvam3mqvam3mqvam12-1.jpeg" 
              alt="RajTech BD Limited Core Leadership & Principal Engineering Team" 
+             loading="lazy"
+             decoding="async"
              class="w-full h-full object-cover"
              style="object-position: center 10%;"
              onerror="this.onerror=null;this.src='<?php echo esc_url( $theme_uri . '/assets/images/rajtechbd-team.jpeg' ); ?>';">
@@ -951,6 +961,8 @@ else :
           <div class="h-60 overflow-hidden relative">
             <img src="https://rajtechbd.com/wp-content/uploads/2026/11/Modern-Office-Selfie-with-Coding-Workspace1.png" 
                  alt="System Architecture & Strategy - Modern Office Coding Workspace" 
+                 loading="lazy"
+                 decoding="async"
                  class="w-full h-full object-cover"
                  onerror="this.onerror=null;this.src='<?php echo esc_url( $theme_uri . '/assets/images/rajtechbd-meeting.png' ); ?>';">
             <div class="absolute top-3 left-3 bg-[#0B1528]/80 backdrop-blur-md px-3 py-1 rounded text-white text-xs font-mono-tag">
@@ -971,6 +983,8 @@ else :
           <div class="h-60 overflow-hidden relative">
             <img src="https://rajtechbd.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-09-at-5.15.31-AM.jpeg" 
                  alt="Full-Stack & AI Engineering Team" 
+                 loading="lazy"
+                 decoding="async"
                  class="w-full h-full object-cover"
                  onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80';">
             <div class="absolute top-3 left-3 bg-[#0B1528]/80 backdrop-blur-md px-3 py-1 rounded text-white text-xs font-mono-tag">
@@ -1036,6 +1050,7 @@ else :
           'posts_per_page'      => 3,
           'post_status'         => 'publish',
           'ignore_sticky_posts' => true,
+          'no_found_rows'       => true,
       ) );
 
       if ( $top_blog_query->have_posts() ) :
@@ -1053,7 +1068,7 @@ else :
                   <div>
                     <?php if ( has_post_thumbnail() ) : ?>
                       <a href="<?php the_permalink(); ?>" class="block h-48 overflow-hidden bg-slate-900 group">
-                        <?php the_post_thumbnail( 'medium_large', array( 'class' => 'w-full h-full object-cover group-hover:scale-105 transition-transform duration-500' ) ); ?>
+                        <?php the_post_thumbnail( 'medium_large', array( 'class' => 'w-full h-full object-cover group-hover:scale-105 transition-transform duration-500', 'loading' => 'lazy', 'decoding' => 'async' ) ); ?>
                       </a>
                     <?php else : ?>
                       <div class="h-48 bg-[#0B1528] flex items-center justify-center text-white/30 font-mono-tag text-xs p-6 text-center">
@@ -1139,6 +1154,8 @@ else :
           <div class="rounded-lg overflow-hidden border border-[#E2E8F0] shadow-sm h-64 relative group">
             <img src="<?php echo $theme_uri; ?>/assets/images/rajtechbd-meeting.png" 
                  alt="RajTech BD Agile Review" 
+                 loading="lazy"
+                 decoding="async"
                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
             <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent flex items-end p-4">
               <span class="text-white text-xs font-semibold">Live Sprint Architecture Review</span>

@@ -7,9 +7,8 @@
 
 get_header();
 
-$theme_uri    = get_template_directory_uri();
-$contact_page = get_page_by_path( 'contact' );
-$contact_url  = $contact_page ? esc_url( get_permalink( $contact_page->ID ) ) : esc_url( home_url( '/contact/' ) );
+$theme_uri   = get_template_directory_uri();
+$contact_url = function_exists( 'rajtechbd_get_page_url' ) ? rajtechbd_get_page_url( 'contact' ) : esc_url( home_url( '/contact/' ) );
 
 // Check if page is edited with or previewed in Elementor
 if ( rajtechbd_is_elementor_active() ) :
@@ -326,6 +325,8 @@ else :
       <div class="rounded-2xl overflow-hidden border border-[#E2E8F0] shadow-lg mb-12 bg-slate-900 relative h-[420px] sm:h-[500px] reveal">
         <img src="https://rajtechbd.com/wp-content/uploads/2026/11/Gemini_Generated_Image_qvam3mqvam3mqvam12-1.jpeg" 
              alt="RajTech BD Limited Core Engineering Team, Engineer Level One, and Interns" 
+             loading="lazy"
+             decoding="async"
              class="w-full h-full object-cover"
              style="object-position: center 10%;"
              onerror="this.onerror=null;this.src='<?php echo esc_url( $theme_uri . '/assets/images/rajtechbd-team.jpeg' ); ?>';">
@@ -464,11 +465,15 @@ else :
           <div class="rounded-lg overflow-hidden border border-[#E2E8F0] shadow-sm h-52">
             <img src="<?php echo $theme_uri; ?>/assets/images/rajtechbd-hub.jpeg" 
                  alt="RajTech BD Modern Innovation Hub in Dhaka" 
+                 loading="lazy"
+                 decoding="async"
                  class="w-full h-full object-cover">
           </div>
           <div class="rounded-lg overflow-hidden border border-[#E2E8F0] shadow-sm h-52">
             <img src="<?php echo $theme_uri; ?>/assets/images/rajtechbd-meeting.png" 
                  alt="Executive Strategy & Architecture Meeting" 
+                 loading="lazy"
+                 decoding="async"
                  class="w-full h-full object-cover">
           </div>
         </div>

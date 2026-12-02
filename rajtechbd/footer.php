@@ -36,6 +36,8 @@ $career_url       = esc_url( home_url( '/career/' ) );
           <a href="<?php echo $home_url; ?>" class="inline-block mb-4" aria-label="RajTech BD Limited Homepage">
             <img src="https://rajtechbd.com/wp-content/uploads/2024/07/white-logo.png" 
                  alt="RajTech BD Limited" 
+                 loading="lazy"
+                 decoding="async"
                  class="h-10 sm:h-11 w-auto max-w-[280px] object-contain"
                  onerror="this.onerror=null;this.src='<?php echo esc_url( $theme_uri . '/assets/images/rajtechbd-logo-white.svg' ); ?>';">
           </a>
@@ -90,6 +92,7 @@ $career_url       = esc_url( home_url( '/career/' ) );
             <li><a href="<?php echo $faq_url; ?>" class="hover:text-white transition-colors">FAQ &amp; Knowledge Base</a></li>
             <li><a href="<?php echo $payment_url; ?>" class="hover:text-white transition-colors">Payment Methods &amp; System</a></li>
             <li><a href="<?php echo $career_url; ?>" class="hover:text-white transition-colors">Careers &amp; Opportunities</a></li>
+            <li><button type="button" data-open-meeting-modal class="hover:text-white transition-colors bg-transparent border-0 p-0 text-left text-inherit cursor-pointer font-inherit">Book a Meeting</button></li>
             <li><a href="<?php echo $contact_url; ?>" class="hover:text-white transition-colors">Contact Office</a></li>
             <li><a href="<?php echo $privacy_url; ?>" class="hover:text-white transition-colors">Privacy Policy</a></li>
             <li><a href="<?php echo $terms_url; ?>" class="hover:text-white transition-colors">Terms &amp; Conditions</a></li>

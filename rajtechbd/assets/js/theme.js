@@ -128,18 +128,67 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   });
 
-  // 5. Sticky Header Border Enhance on Scroll
+  // 4b. Career Job Openings Accordion
+  const jobFaqItems = document.querySelectorAll('.job-faq-item');
+  jobFaqItems.forEach(item => {
+    const header = item.querySelector('.job-faq-header');
+    const body = item.querySelector('.job-faq-body');
+    if (!header) return;
+
+    const toggleJobItem = () => {
+      const willOpen = !item.classList.contains('active');
+      const container = item.closest('.job-faq-container');
+      if (container) {
+        container.querySelectorAll('.job-faq-item').forEach(other => {
+          if (other !== item) {
+            other.classList.remove('active');
+            const otherHead = other.querySelector('.job-faq-header');
+            const otherBody = other.querySelector('.job-faq-body');
+            if (otherHead) otherHead.setAttribute('aria-expanded', 'false');
+            if (otherBody) otherBody.setAttribute('aria-hidden', 'true');
+          }
+        });
+      }
+
+      item.classList.toggle('active', willOpen);
+      header.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      if (body) {
+        body.setAttribute('aria-hidden', willOpen ? 'false' : 'true');
+      }
+    };
+
+    header.addEventListener('click', event => {
+      if (event.target.closest('button, a')) return;
+      toggleJobItem();
+    });
+
+    header.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        if (event.target.closest('button, a')) return;
+        event.preventDefault();
+        toggleJobItem();
+      }
+    });
+  });
+
+  // 5. Sticky Header Border Enhance on Scroll (only updates DOM when threshold crosses)
   const mainHeader = document.querySelector('header');
   if (mainHeader) {
-    window.addEventListener('scroll', () => {
-      if (window.scrollY > 20) {
+    let isHeaderScrolled = null;
+    const syncHeaderState = () => {
+      const scrolled = window.scrollY > 20;
+      if (scrolled === isHeaderScrolled) return;
+      isHeaderScrolled = scrolled;
+      if (scrolled) {
         mainHeader.classList.add('shadow-xs', 'bg-white/98');
         mainHeader.classList.remove('bg-white/95');
       } else {
         mainHeader.classList.remove('shadow-xs', 'bg-white/98');
         mainHeader.classList.add('bg-white/95');
       }
-    }, { passive: true });
+    };
+    window.addEventListener('scroll', syncHeaderState, { passive: true });
+    syncHeaderState();
   }
 
   // 6. Navigation Progress Integration

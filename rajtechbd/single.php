@@ -7,10 +7,9 @@
 
 get_header();
 
-$theme_uri    = get_template_directory_uri();
-$contact_page = get_page_by_path( 'contact' );
-$contact_url  = $contact_page ? esc_url( get_permalink( $contact_page->ID ) ) : esc_url( home_url( '/contact/' ) );
-$blog_url     = get_permalink( get_option( 'page_for_posts' ) );
+$theme_uri   = get_template_directory_uri();
+$contact_url = function_exists( 'rajtechbd_get_page_url' ) ? rajtechbd_get_page_url( 'contact' ) : esc_url( home_url( '/contact/' ) );
+$blog_url    = get_permalink( get_option( 'page_for_posts' ) );
 if ( ! $blog_url ) {
     $blog_url = home_url( '/blog/' );
 }
@@ -151,6 +150,7 @@ if ( ! $blog_url ) {
                 'category__in'   => $category_ids,
                 'post__not_in'   => array( $post->ID ),
                 'posts_per_page' => 2,
+                'no_found_rows'  => true,
             );
             $related_query = new WP_Query( $related_args );
             if ( $related_query->have_posts() ) :
