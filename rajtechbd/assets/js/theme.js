@@ -171,24 +171,71 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 
-  // 5. Sticky Header Border Enhance on Scroll (only updates DOM when threshold crosses)
-  const mainHeader = document.querySelector('header');
+  // 5. Scroll-Responsive 3D Glassmorphism Navbar (rAF-throttled + hysteresis)
+  const mainHeader = document.getElementById('rajtech-main-navbar') || document.querySelector('header');
+  const topBar = document.getElementById('rajtech-top-bar');
+
   if (mainHeader) {
+    const ENTER_THRESHOLD = 52;
+    const EXIT_THRESHOLD = 24;
     let isHeaderScrolled = null;
-    const syncHeaderState = () => {
-      const scrolled = window.scrollY > 20;
-      if (scrolled === isHeaderScrolled) return;
-      isHeaderScrolled = scrolled;
-      if (scrolled) {
-        mainHeader.classList.add('shadow-xs', 'bg-white/98');
-        mainHeader.classList.remove('bg-white/95');
-      } else {
-        mainHeader.classList.remove('shadow-xs', 'bg-white/98');
-        mainHeader.classList.add('bg-white/95');
+    let lastTopBarHeight = -1;
+    let scrollTicking = false;
+    let resizeTicking = false;
+
+    const syncTopBarMetrics = () => {
+      if (!topBar) return;
+      const measuredHeight = topBar.offsetHeight;
+      if (measuredHeight !== lastTopBarHeight) {
+        lastTopBarHeight = measuredHeight;
+        document.documentElement.style.setProperty('--rajtech-topbar-h', measuredHeight + 'px');
       }
     };
-    window.addEventListener('scroll', syncHeaderState, { passive: true });
-    syncHeaderState();
+
+    const updateNavbarState = () => {
+      scrollTicking = false;
+      const y = window.scrollY || window.pageYOffset || 0;
+
+      let nextScrolled;
+      if (isHeaderScrolled === null) {
+        nextScrolled = y >= ENTER_THRESHOLD;
+      } else if (isHeaderScrolled) {
+        nextScrolled = y > EXIT_THRESHOLD;
+      } else {
+        nextScrolled = y >= ENTER_THRESHOLD;
+      }
+
+      if (nextScrolled === isHeaderScrolled) return;
+      isHeaderScrolled = nextScrolled;
+
+      mainHeader.classList.toggle('is-scrolled', nextScrolled);
+      if (topBar) {
+        topBar.classList.toggle('is-hidden', nextScrolled);
+      }
+    };
+
+    const onScroll = () => {
+      if (!scrollTicking) {
+        scrollTicking = true;
+        window.requestAnimationFrame(updateNavbarState);
+      }
+    };
+
+    const onResize = () => {
+      if (!resizeTicking) {
+        resizeTicking = true;
+        window.requestAnimationFrame(() => {
+          resizeTicking = false;
+          syncTopBarMetrics();
+        });
+      }
+    };
+
+    syncTopBarMetrics();
+    updateNavbarState();
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onResize, { passive: true });
   }
 
   // 6. Navigation Progress Integration

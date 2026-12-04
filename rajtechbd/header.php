@@ -28,7 +28,7 @@ $is_main_landing = is_front_page() || is_home();
   </script>
   <?php wp_head(); ?>
 </head>
-<body <?php body_class( 'bg-white text-[#0F172A] antialiased selection:bg-[#F59E0B] selection:text-[#0F172A]' ); ?>>
+<body <?php body_class( 'bg-white text-[#0F172A] antialiased selection:bg-[#C4112F] selection:text-white' ); ?>>
 <?php wp_body_open(); ?>
 
   <!-- ================= YOUTUBE-STYLE TOP NAVIGATION PROGRESS BAR ================= -->
@@ -281,7 +281,7 @@ $is_main_landing = is_front_page() || is_home();
 <?php endif; ?>
 
   <!-- ================= 0. ENTERPRISE TOP MICRO-HEADER BAR ================= -->
-  <div class="hidden lg:block bg-[#0B1528] text-white text-[12px] font-medium border-b border-[#1E3352]/70 py-2.5">
+  <div id="rajtech-top-bar" class="rajtech-top-bar hidden lg:block bg-[#0B1528] text-white text-[12px] font-medium border-b border-[#1E3352]/70 py-2.5">
     <div class="max-w-[1280px] mx-auto px-6 flex items-center justify-between">
       
       <!-- Left: Location & Realtime SLA indicator -->
@@ -315,9 +315,9 @@ $is_main_landing = is_front_page() || is_home();
     </div>
   </div>
 
-  <!-- ================= 1. PROFESSIONAL STICKY MAIN NAVBAR ================= -->
-  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-[#F1F5F9] transition-all duration-300 shadow-xs">
-    <div class="max-w-[1280px] mx-auto px-6 h-20 flex items-center justify-between">
+  <!-- ================= 1. PROFESSIONAL SCROLL-RESPONSIVE MAIN NAVBAR ================= -->
+  <header id="rajtech-main-navbar" class="rajtech-main-navbar">
+    <div class="rajtech-navbar-inner max-w-[1280px] mx-auto px-6 h-20 flex items-center justify-between">
       
       <!-- Attached Brand Logo -->
       <div class="flex items-center">
@@ -363,7 +363,7 @@ $is_main_landing = is_front_page() || is_home();
         </a>
 
         <!-- Schedule Consultation CTA (Hidden on mobile navbar as requested, visible on tab & desktop) -->
-        <a id="rajtechbd-navbar-schedule-btn" href="<?php echo $contact_url; ?>" data-open-meeting-modal class="hidden md:inline-flex items-center justify-center px-5 py-2.5 rounded-[6px] bg-[#F59E0B] text-[#0F172A] font-bold text-sm tracking-wide hover:bg-[#d97706] hover-lift transition-all shadow-xs">
+        <a id="rajtechbd-navbar-schedule-btn" href="<?php echo $contact_url; ?>" data-open-meeting-modal class="hidden md:inline-flex items-center justify-center px-5 py-2.5 rounded-[6px] bg-[#C4112F] text-white font-bold text-sm tracking-wide hover:bg-[#A30E27] hover-lift transition-all shadow-xs">
           Schedule Consultation
         </a>
 
@@ -377,6 +377,9 @@ $is_main_landing = is_front_page() || is_home();
 
     </div>
   </header>
+
+  <!-- Document flow spacer to prevent layout shift with fixed header -->
+  <div id="rajtech-header-spacer" class="rajtech-header-spacer" aria-hidden="true"></div>
 
   <!-- Mobile Menu Overlay -->
   <div id="mobile-menu-overlay" class="hidden fixed inset-0 bg-slate-950/60 z-50 backdrop-blur-xs transition-opacity duration-300"></div>
@@ -418,7 +421,7 @@ $is_main_landing = is_front_page() || is_home();
 
     <!-- Mobile Drawer Footer CTA & Contact -->
     <div class="pt-6 border-t border-[#F1F5F9] space-y-3">
-      <a id="rajtechbd-mobile-schedule-btn" href="<?php echo $contact_url; ?>" data-open-meeting-modal class="w-full inline-flex items-center justify-center px-5 py-3 rounded-[6px] bg-[#F59E0B] text-[#0F172A] font-bold text-sm tracking-wide hover:bg-[#d97706] transition-all">
+      <a id="rajtechbd-mobile-schedule-btn" href="<?php echo $contact_url; ?>" data-open-meeting-modal class="w-full inline-flex items-center justify-center px-5 py-3 rounded-[6px] bg-[#C4112F] text-white font-bold text-sm tracking-wide hover:bg-[#A30E27] transition-all">
         Schedule Consultation
       </a>
       <a href="https://wa.me/8801758522846" target="_blank" rel="noopener" class="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-[6px] bg-[#F0FDF4] border border-[#86EFAC] text-[#15803D] font-bold text-xs tracking-wide">
