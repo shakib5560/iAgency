@@ -3,8 +3,10 @@
  * Zero-bloat, high-performance vanilla JavaScript
  */
 
-document.addEventListener('DOMContentLoaded', function () {
+(function () {
   'use strict';
+
+  function initRajTechTheme() {
 
   // 1. Minimalist Scroll Reveal Observer
   const revealElements = document.querySelectorAll('.reveal');
@@ -180,15 +182,22 @@ document.addEventListener('DOMContentLoaded', function () {
     const EXIT_THRESHOLD = 24;
     let isHeaderScrolled = null;
     let lastTopBarHeight = -1;
+    let lastNavBarHeight = -1;
     let scrollTicking = false;
     let resizeTicking = false;
 
     const syncTopBarMetrics = () => {
-      if (!topBar) return;
-      const measuredHeight = topBar.offsetHeight;
-      if (measuredHeight !== lastTopBarHeight) {
-        lastTopBarHeight = measuredHeight;
-        document.documentElement.style.setProperty('--rajtech-topbar-h', measuredHeight + 'px');
+      if (topBar) {
+        const measuredTopBarHeight = topBar.offsetHeight;
+        if (measuredTopBarHeight !== lastTopBarHeight) {
+          lastTopBarHeight = measuredTopBarHeight;
+          document.documentElement.style.setProperty('--rajtech-topbar-h', measuredTopBarHeight + 'px');
+        }
+      }
+      const measuredNavHeight = mainHeader.offsetHeight;
+      if (measuredNavHeight > 0 && measuredNavHeight !== lastNavBarHeight) {
+        lastNavBarHeight = measuredNavHeight;
+        document.documentElement.style.setProperty('--rajtech-navbar-h', measuredNavHeight + 'px');
       }
     };
 
@@ -243,4 +252,11 @@ document.addEventListener('DOMContentLoaded', function () {
     // If arriving on page, ensure top progress completes cleanly
     window.RajTechNavProgress.finish();
   }
-});
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initRajTechTheme, { once: true });
+  } else {
+    initRajTechTheme();
+  }
+})();

@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly
 }
 
-define( 'RAJTECHBD_VERSION', '1.2.1' );
+define( 'RAJTECHBD_VERSION', '1.2.2' );
 define( 'RAJTECHBD_DIR', get_template_directory() );
 define( 'RAJTECHBD_URI', get_template_directory_uri() );
 
@@ -75,9 +75,9 @@ function rajtechbd_setup() {
             'color' => '#0F172A',
         ),
         array(
-            'name'  => esc_html__( 'RajTech Amber Accent', 'rajtechbd' ),
+            'name'  => esc_html__( 'RajTech Brand Accent', 'rajtechbd' ),
             'slug'  => 'raj-amber',
-            'color' => '#F59E0B',
+            'color' => '#C4112F',
         ),
         array(
             'name'  => esc_html__( 'RajTech Sky Accent', 'rajtechbd' ),
@@ -606,6 +606,11 @@ function rajtechbd_create_starter_pages() {
             'content'  => '<!-- Handled by page-career.php -->',
             'slug'     => 'career',
         ),
+        'Our Working Process' => array(
+            'template' => 'page-working-process.php',
+            'content'  => '<!-- Handled by page-working-process.php -->',
+            'slug'     => 'our-working-process',
+        ),
     );
 
     $page_ids = array();
@@ -768,23 +773,28 @@ function rajtechbd_create_starter_pages() {
 }
 
 /**
- * Ensure core custom-template pages (Payment System & Career) exist once without querying every frontend request.
+ * Ensure core custom-template pages (Payment System, Career & Working Process) exist once without querying every frontend request.
  */
 function rajtechbd_ensure_core_pages( $force = false ) {
-    if ( ! $force && get_option( 'rajtechbd_core_pages_ensured_v1' ) ) {
+    if ( ! $force && get_option( 'rajtechbd_core_pages_ensured_v2' ) ) {
         return;
     }
 
     $required_pages = array(
-        'payment-system' => array(
+        'payment-system'      => array(
             'title'    => 'Payment System',
             'template' => 'page-payment-system.php',
             'content'  => '<!-- Handled by page-payment-system.php -->',
         ),
-        'career'         => array(
+        'career'              => array(
             'title'    => 'Career',
             'template' => 'page-career.php',
             'content'  => '<!-- Handled by page-career.php -->',
+        ),
+        'our-working-process' => array(
+            'title'    => 'Our Working Process',
+            'template' => 'page-working-process.php',
+            'content'  => '<!-- Handled by page-working-process.php -->',
         ),
     );
 
@@ -810,7 +820,7 @@ function rajtechbd_ensure_core_pages( $force = false ) {
         }
     }
 
-    update_option( 'rajtechbd_core_pages_ensured_v1', true );
+    update_option( 'rajtechbd_core_pages_ensured_v2', true );
     rajtechbd_flush_page_url_cache();
 }
 add_action( 'admin_init', 'rajtechbd_ensure_core_pages' );
@@ -819,11 +829,16 @@ add_action( 'after_switch_theme', function () {
 } );
 
 /**
- * Universal Route Fallback: If requested URL path is /payment-system/, /career/, or /contact/ and 404 is triggered, load appropriate template
+ * Universal Route Fallback: If requested URL path is /payment-system/, /career/, /contact/, or /our-working-process/ and 404 is triggered, load appropriate template
  */
 function rajtechbd_payment_system_template_redirect( $template ) {
     if ( is_404() ) {
-        $req_uri = isset( $_SERVER['REQUEST_URI'] ) ? trim( (string) wp_parse_url( sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ), PHP_URL_PATH ), '/' ) : '';
+        $req_uri   = isset( $_SERVER['REQUEST_URI'] ) ? trim( (string) wp_parse_url( sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ), PHP_URL_PATH ), '/' ) : '';
+        $home_path = trim( (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH ), '/' );
+        if ( '' !== $home_path && 0 === strpos( $req_uri, $home_path ) ) {
+            $req_uri = trim( substr( $req_uri, strlen( $home_path ) ), '/' );
+        }
+
         if ( 'payment-system' === $req_uri || 'payment' === $req_uri ) {
             global $wp_query;
             if ( is_object( $wp_query ) ) {
@@ -854,6 +869,16 @@ function rajtechbd_payment_system_template_redirect( $template ) {
             if ( $custom_template ) {
                 return $custom_template;
             }
+        } elseif ( in_array( $req_uri, array( 'our-working-process', 'working-process', 'company-presentation', 'rajtechbd-company-presentation.html' ), true ) ) {
+            global $wp_query;
+            if ( is_object( $wp_query ) ) {
+                $wp_query->is_404 = false;
+            }
+            status_header( 200 );
+            $custom_template = locate_template( array( 'page-working-process.php' ) );
+            if ( $custom_template ) {
+                return $custom_template;
+            }
         }
     }
     return $template;
@@ -879,6 +904,13 @@ if ( file_exists( RAJTECHBD_DIR . '/inc/career-applications.php' ) ) {
  */
 if ( file_exists( RAJTECHBD_DIR . '/inc/discovery-inquiries.php' ) ) {
     require_once RAJTECHBD_DIR . '/inc/discovery-inquiries.php';
+}
+
+/**
+ * Admin Bulk & Single Record Deletion System (Discovery Inquiries & Job Applications)
+ */
+if ( file_exists( RAJTECHBD_DIR . '/inc/admin-bulk-manager.php' ) ) {
+    require_once RAJTECHBD_DIR . '/inc/admin-bulk-manager.php';
 }
 
 /**
