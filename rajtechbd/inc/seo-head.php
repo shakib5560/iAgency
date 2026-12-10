@@ -454,7 +454,7 @@ function rajtechbd_output_structured_data() {
             'version'             => '0.2.0',
             'description'         => 'Django-inspired domain apps, NestJS-inspired DI and common AOP layers, Prisma ORM, and a full CRUD CLI — built on FastAPI.',
             'url'                 => 'https://nestapi-org.github.io/',
-            'image'               => 'https://raw.githubusercontent.com/shakib5560/NestAPI/main/nestapi.svg',
+            'image'               => 'https://rajtechbd.com/wp-content/uploads/2026/12/Teal-Arrow-and-Crimson-Beast-Emblem1.png',
             'codeRepository'      => 'https://github.com/shakib5560/NestAPI',
             'programmingLanguage' => 'Python 3.11+',
             'license'             => 'https://github.com/shakib5560/NestAPI/blob/main/LICENSE',
@@ -462,7 +462,7 @@ function rajtechbd_output_structured_data() {
                 '@type'    => 'Person',
                 'name'     => 'Shamiul Shakib',
                 'url'      => 'https://shamiulshakib.me/',
-                'jobTitle' => 'Software Engineer L2 (Python, AI)',
+                'jobTitle' => 'Software Engineer L2 (Full Stack & AI Systems)',
                 'worksFor' => array(
                     '@type' => 'Organization',
                     'name'  => 'RajTech BD Limited',

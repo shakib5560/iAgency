@@ -17,8 +17,8 @@ $nestapi_site_url   = 'https://nestapi-org.github.io/';
 $nestapi_docs_url   = 'https://nestapi-org.github.io/docs/getting-started';
 $nestapi_github_url = 'https://github.com/shakib5560/NestAPI';
 $nestapi_pypi_url   = 'https://pypi.org/project/nestapi-framework/';
-$nestapi_logo_url   = 'https://raw.githubusercontent.com/shakib5560/NestAPI/main/nestapi.svg';
-$nestapi_logo_local = $theme_uri . '/assets/images/nestapi-logo.svg';
+$nestapi_logo_url   = 'https://rajtechbd.com/wp-content/uploads/2026/12/Teal-Arrow-and-Crimson-Beast-Emblem1.png';
+$nestapi_logo_local = $theme_uri . '/assets/images/nestapi-logo.png';
 $contributor_url    = 'https://shamiulshakib.me/';
 
 // Check if page is edited with or previewed in Elementor
@@ -85,7 +85,7 @@ else :
                    decoding="async"
                    fetchpriority="high"
                    class="nestapi-hero-logo object-contain"
-                   style="aspect-ratio: 1138 / 838;"
+                   style="aspect-ratio: 3 / 2;"
                    onerror="this.onerror=null;this.src='<?php echo esc_url( $nestapi_logo_local ); ?>';">
             </div>
             <div>
@@ -159,7 +159,7 @@ else :
                      height="14"
                      decoding="async"
                      class="nestapi-inline-logo shrink-0 object-contain"
-                     style="aspect-ratio: 1138 / 838;"
+                     style="aspect-ratio: 3 / 2;"
                      onerror="this.onerror=null;this.src='<?php echo esc_url( $nestapi_logo_local ); ?>';">
                 <span class="font-mono-tag text-xs font-bold text-white">src/app.py</span>
               </div>
@@ -728,7 +728,7 @@ app = <span class="nt-cls">NestAPI</span>(title=<span class="nt-str">"NestAPI"</
                        loading="lazy"
                        decoding="async"
                        class="nestapi-inline-logo shrink-0 object-contain"
-                       style="aspect-ratio: 1138 / 838;"
+                       style="aspect-ratio: 3 / 2;"
                        onerror="this.onerror=null;this.src='<?php echo esc_url( $nestapi_logo_local ); ?>';">
                   <span>NestAPI</span>
                 </span>
@@ -963,7 +963,7 @@ app = <span class="nt-cls">NestAPI</span>(title=<span class="nt-str">"NestAPI"</
                  loading="lazy"
                  decoding="async"
                  class="nestapi-cta-logo shrink-0 object-contain"
-                 style="aspect-ratio: 1138 / 838;"
+                 style="aspect-ratio: 3 / 2;"
                  onerror="this.onerror=null;this.src='<?php echo esc_url( $nestapi_logo_local ); ?>';">
             <span>NESTAPI V0.2.0 &bull; MIT LICENSE</span>
           </div>
