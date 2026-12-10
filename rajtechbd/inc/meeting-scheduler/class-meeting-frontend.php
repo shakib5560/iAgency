@@ -85,6 +85,24 @@ class RajTechBD_Meeting_Frontend {
             true
         );
 
+        wp_localize_script(
+            'rajtechbd-meeting-booking',
+            'rajtechbdMeetingConfig',
+            self::get_frontend_config( $settings )
+        );
+    }
+
+    /**
+     * Build the localized frontend configuration array for the booking modal script.
+     *
+     * @param array|null $settings Optional pre-fetched meeting settings.
+     * @return array
+     */
+    public static function get_frontend_config( $settings = null ) {
+        if ( null === $settings ) {
+            $settings = RajTechBD_Meeting_Settings::get_all();
+        }
+
         $fallback_status = isset( $_GET['meeting_booking'] ) ? sanitize_key( wp_unslash( $_GET['meeting_booking'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
         $fallback_msg    = isset( $_GET['meeting_msg'] ) ? sanitize_text_field( wp_unslash( $_GET['meeting_msg'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
         $fallback_ref    = isset( $_GET['meeting_ref'] ) ? sanitize_text_field( wp_unslash( $_GET['meeting_ref'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
@@ -92,7 +110,7 @@ class RajTechBD_Meeting_Frontend {
         $is_landing_page = ( function_exists( 'is_front_page' ) && is_front_page() )
             || ( function_exists( 'is_home' ) && is_home() )
             || ( function_exists( 'is_page' ) && is_page( array( 'home', 'front-page' ) ) );
-        $popup_scope     = isset( $settings['popup_scope'] ) ? (string) $settings['popup_scope'] : 'all_pages';
+        $popup_scope     = isset( $settings['popup_scope'] ) ? (string) $settings['popup_scope'] : 'disabled';
         $should_auto     = false;
 
         if ( ! empty( $settings['popup_enabled'] ) && 'disabled' !== $popup_scope ) {
@@ -103,46 +121,42 @@ class RajTechBD_Meeting_Frontend {
             }
         }
 
-        wp_localize_script(
-            'rajtechbd-meeting-booking',
-            'rajtechbdMeetingConfig',
-            array(
-                'restBase'        => esc_url_raw( rest_url( 'rajtechbd/v1/meetings' ) ),
-                'ajaxUrl'         => esc_url_raw( admin_url( 'admin-ajax.php' ) ),
-                'nonce'           => wp_create_nonce( 'rajtechbd_meeting_booking' ),
-                'modalEnabled'    => true,
-                'popupEnabled'    => $should_auto,
-                'popupScope'      => $popup_scope,
-                'isLandingPage'   => $is_landing_page,
-                'popupDelayMs'    => max( 0, (int) $settings['popup_delay_seconds'] ) * 1000,
-                'fallbackStatus'  => $fallback_status,
-                'fallbackMsg'     => $fallback_msg,
-                'fallbackRef'     => $fallback_ref,
-                'siteName'        => get_bloginfo( 'name' ) ? get_bloginfo( 'name' ) : 'RajTech BD Limited',
-                'siteUrl'         => home_url( '/' ),
-                'strings'         => array(
-                    'loading'           => __( 'Checking real-time availability...', 'rajtechbd' ),
-                    'noSlotsForDay'     => __( 'No open time slots remain for this date. Please select another day.', 'rajtechbd' ),
-                    'allDaysFull'       => __( 'All upcoming slots in the next 7 days are currently booked. Please reach out via our Contact page or WhatsApp.', 'rajtechbd' ),
-                    'emailRequired'     => __( 'Please enter your email address.', 'rajtechbd' ),
-                    'emailInvalid'      => __( 'Please enter a valid email address (e.g., name@company.com).', 'rajtechbd' ),
-                    'phoneRequired'     => __( 'Please enter your contact number.', 'rajtechbd' ),
-                    'phoneInvalid'      => __( 'Please enter a valid contact number (at least 7 digits).', 'rajtechbd' ),
-                    'dateRequired'      => __( 'Please select an available date.', 'rajtechbd' ),
-                    'timeRequired'      => __( 'Please select an available time slot.', 'rajtechbd' ),
-                    'subjectRequired'   => __( 'Please describe the meeting subject or agenda (minimum 3 characters).', 'rajtechbd' ),
-                    'subjectMax'        => __( 'Meeting subject must be 250 characters or fewer.', 'rajtechbd' ),
-                    'submitting'        => __( 'Scheduling...', 'rajtechbd' ),
-                    'submitLabel'       => __( 'Schedule Meeting', 'rajtechbd' ),
-                    'networkError'      => __( 'Unable to reach the scheduling server. Please check your connection and try again.', 'rajtechbd' ),
-                    'availableFor'      => __( 'Available times for', 'rajtechbd' ),
-                    'sessionMinutes'    => __( 'min session', 'rajtechbd' ),
-                    'downloadPng'       => __( 'Download PNG', 'rajtechbd' ),
-                    'downloadPdf'       => __( 'Download PDF', 'rajtechbd' ),
-                    'downloading'       => __( 'Preparing...', 'rajtechbd' ),
-                    'meetingLinkNote'   => __( 'We\'ll send your Google Meet or Microsoft Teams link via email 15 minutes before the meeting starts.', 'rajtechbd' ),
-                ),
-            )
+        return array(
+            'restBase'        => esc_url_raw( rest_url( 'rajtechbd/v1/meetings' ) ),
+            'ajaxUrl'         => esc_url_raw( admin_url( 'admin-ajax.php' ) ),
+            'nonce'           => wp_create_nonce( 'rajtechbd_meeting_booking' ),
+            'modalEnabled'    => true,
+            'popupEnabled'    => $should_auto,
+            'popupScope'      => $popup_scope,
+            'isLandingPage'   => $is_landing_page,
+            'popupDelayMs'    => max( 0, (int) $settings['popup_delay_seconds'] ) * 1000,
+            'fallbackStatus'  => $fallback_status,
+            'fallbackMsg'     => $fallback_msg,
+            'fallbackRef'     => $fallback_ref,
+            'siteName'        => get_bloginfo( 'name' ) ? get_bloginfo( 'name' ) : 'RajTech BD Limited',
+            'siteUrl'         => home_url( '/' ),
+            'strings'         => array(
+                'loading'           => __( 'Checking real-time availability...', 'rajtechbd' ),
+                'noSlotsForDay'     => __( 'No open time slots remain for this date. Please select another day.', 'rajtechbd' ),
+                'allDaysFull'       => __( 'All upcoming slots in the next 7 days are currently booked. Please reach out via our Contact page or WhatsApp.', 'rajtechbd' ),
+                'emailRequired'     => __( 'Please enter your email address.', 'rajtechbd' ),
+                'emailInvalid'      => __( 'Please enter a valid email address (e.g., name@company.com).', 'rajtechbd' ),
+                'phoneRequired'     => __( 'Please enter your contact number.', 'rajtechbd' ),
+                'phoneInvalid'      => __( 'Please enter a valid contact number (at least 7 digits).', 'rajtechbd' ),
+                'dateRequired'      => __( 'Please select an available date.', 'rajtechbd' ),
+                'timeRequired'      => __( 'Please select an available time slot.', 'rajtechbd' ),
+                'subjectRequired'   => __( 'Please describe the meeting subject or agenda (minimum 3 characters).', 'rajtechbd' ),
+                'subjectMax'        => __( 'Meeting subject must be 250 characters or fewer.', 'rajtechbd' ),
+                'submitting'        => __( 'Scheduling...', 'rajtechbd' ),
+                'submitLabel'       => __( 'Schedule Meeting', 'rajtechbd' ),
+                'networkError'      => __( 'Unable to reach the scheduling server. Please check your connection and try again.', 'rajtechbd' ),
+                'availableFor'      => __( 'Available times for', 'rajtechbd' ),
+                'sessionMinutes'    => __( 'min session', 'rajtechbd' ),
+                'downloadPng'       => __( 'Download PNG', 'rajtechbd' ),
+                'downloadPdf'       => __( 'Download PDF', 'rajtechbd' ),
+                'downloading'       => __( 'Preparing...', 'rajtechbd' ),
+                'meetingLinkNote'   => __( 'We\'ll send your Google Meet or Microsoft Teams link via email 15 minutes before the meeting starts.', 'rajtechbd' ),
+            ),
         );
     }
 

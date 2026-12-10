@@ -3,8 +3,8 @@ Theme Name: RajTech BD
 Theme URI: https://rajtechbd.com/
 Author: RajTech BD Engineering Team
 Author URI: https://rajtechbd.com/
-Description: A high-performance, minimalist corporate WordPress theme for software engineering, custom ERP platforms, sales development, and SEO. Includes full Gutenberg block editor optimization, responsive navbar, multi-page templates (About, Services, Case Studies, FAQ, Contact), and native zero-bloat architecture.
-Version: 1.2.1
+Description: A high-performance, Google-caliber white-canvas architectural WordPress theme for software engineering, custom ERP platforms, sales development, AI systems, and SEO. Built with zero-bloat static production CSS, razor-sharp 2px geometry, liquid-fill scroll choreography, and full Gutenberg & Elementor compatibility.
+Version: 2.0.4
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
@@ -15,7 +15,7 @@ Tags: block-patterns, custom-menu, featured-images, full-width-template, theme-o
 */
 
 /* Base typography & variables are loaded once via assets/css/theme.css.
- * Below are WordPress Gutenberg Block & FAQ Accordion styles. */
+ * Below are WordPress Gutenberg Block & Precision Accordion styles. */
 
 /* ================= WordPress Block Editor (Gutenberg) Compatibility ================= */
 .alignwide {
@@ -53,94 +53,95 @@ Tags: block-patterns, custom-menu, featured-images, full-width-template, theme-o
 /* Block Content Typography inside .entry-content */
 .entry-content {
   font-size: 1.0625rem;
-  line-height: 1.75;
-  color: #334155;
+  line-height: 1.8;
+  color: #323232;
 }
 
-.entry-content h1, 
-.entry-content h2, 
-.entry-content h3, 
-.entry-content h4, 
-.entry-content h5, 
+.entry-content h1,
+.entry-content h2,
+.entry-content h3,
+.entry-content h4,
+.entry-content h5,
 .entry-content h6 {
-  color: #0F172A;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  margin-top: 2rem;
-  margin-bottom: 1rem;
-  line-height: 1.25;
+  color: #080707;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  margin-top: 2.25rem;
+  margin-bottom: 0.9rem;
+  line-height: 1.2;
 }
 
 .entry-content h1 { font-size: 2.25rem; }
-.entry-content h2 { font-size: 1.875rem; border-bottom: 1px solid #F1F5F9; padding-bottom: 0.5rem; }
-.entry-content h3 { font-size: 1.5rem; }
-.entry-content h4 { font-size: 1.25rem; }
+.entry-content h2 { font-size: 1.75rem; border-bottom: 1px solid #E4E4E7; padding-bottom: 0.6rem; }
+.entry-content h3 { font-size: 1.375rem; }
+.entry-content h4 { font-size: 1.15rem; }
 
 .entry-content p {
   margin-bottom: 1.5rem;
 }
 
 .entry-content a {
-  color: var(--raj-sky);
+  color: #C4112F;
   text-decoration: underline;
   text-underline-offset: 3px;
-  transition: color 0.2s ease;
+  transition: color 0.18s ease;
 }
 
 .entry-content a:hover {
-  color: #0369a1;
+  color: #9E0D25;
 }
 
-.entry-content ul, 
+.entry-content ul,
 .entry-content ol {
   margin-bottom: 1.5rem;
-  padding-left: 1.75rem;
+  padding-left: 1.5rem;
 }
 
 .entry-content ul { list-style-type: disc; }
 .entry-content ol { list-style-type: decimal; }
 
 .entry-content li {
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.55rem;
 }
 
 .entry-content blockquote {
-  border-left: 4px solid var(--raj-amber);
-  background-color: var(--raj-light-bg);
+  border-left: 2px solid #C4112F;
+  background-color: #FAFAFA;
   padding: 1.25rem 1.5rem;
   margin: 1.75rem 0;
-  border-radius: 0 0.5rem 0.5rem 0;
+  border-radius: 0 2px 2px 0;
   font-style: italic;
-  color: #1E293B;
+  color: #080707;
 }
 
-.entry-content pre, 
+.entry-content pre,
 .entry-content code {
   font-family: var(--raj-font-mono);
-  font-size: 0.9em;
+  font-size: 0.88em;
 }
 
 .entry-content pre {
-  background-color: #0B1528;
-  color: #E2E8F0;
+  background-color: #080707;
+  color: #F4F4F5;
   padding: 1.25rem;
-  border-radius: 0.5rem;
+  border-radius: 2px;
   overflow-x: auto;
   margin-bottom: 1.5rem;
-  border: 1px solid #1E3352;
+  border: 1px solid #27272A;
 }
 
 .entry-content :not(pre) > code {
-  background-color: #F1F5F9;
-  color: #0F172A;
-  padding: 0.2rem 0.4rem;
-  border-radius: 0.25rem;
+  background-color: #F4F4F5;
+  color: #080707;
+  padding: 0.18rem 0.4rem;
+  border-radius: 2px;
+  border: 1px solid #E4E4E7;
 }
 
 .entry-content img {
   max-width: 100%;
   height: auto;
-  border-radius: 0.5rem;
+  border-radius: 2px;
 }
 
 .entry-content table {
@@ -149,109 +150,144 @@ Tags: block-patterns, custom-menu, featured-images, full-width-template, theme-o
   margin-bottom: 1.5rem;
 }
 
-.entry-content th, 
+.entry-content th,
 .entry-content td {
   padding: 0.75rem 1rem;
-  border: 1px solid var(--raj-border);
+  border: 1px solid #E4E4E7;
   text-align: left;
 }
 
 .entry-content th {
-  background-color: var(--raj-light-bg);
-  font-weight: 600;
-  color: var(--raj-slate-dark);
+  background-color: #FAFAFA;
+  font-weight: 700;
+  color: #080707;
 }
 
-/* FAQ Accordion Styling */
+/* ================= PRECISION FAQ ACCORDION (SMOOTH HEIGHT + SVG +/-) ================= */
 .faq-item {
-  border: 1px solid #E2E8F0;
-  border-radius: 0.5rem;
-  background-color: #ffffff;
+  border: 1px solid #E4E4E7;
+  border-radius: 2px;
+  background-color: #FFFFFF;
   overflow: hidden;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color 0.2s ease;
 }
 
 .faq-item.active {
-  border-color: #0284C7;
-  box-shadow: 0 4px 12px -2px rgba(2, 132, 199, 0.08);
+  border-color: #080707;
+  border-left: 2px solid #C4112F;
 }
 
 .faq-header {
+  width: 100%;
   padding: 1.25rem 1.5rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 1rem;
   cursor: pointer;
   user-select: none;
   font-weight: 700;
-  color: #0F172A;
-  transition: color 0.2s ease;
+  font-size: 1rem;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  color: #080707;
+  transition: color 0.18s ease, background-color 0.18s ease;
 }
 
 .faq-header:hover {
-  color: #0284C7;
+  color: #C4112F;
+  background-color: #FAFAFA;
+}
+
+.faq-header:focus-visible {
+  outline: 2px solid #C4112F;
+  outline-offset: -2px;
 }
 
 .faq-icon {
-  width: 1.5rem;
-  height: 1.5rem;
-  display: flex;
+  width: 1.75rem;
+  height: 1.75rem;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 9999px;
-  background-color: #F1F5F9;
-  transition: transform 0.3s ease, background-color 0.2s ease;
-  font-size: 0.875rem;
+  border-radius: 2px;
+  border: 1px solid #E4E4E7;
+  background-color: #FAFAFA;
+  color: #080707;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
   flex-shrink: 0;
 }
 
+.faq-icon .faq-plus-v {
+  transform-origin: center;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+}
+
 .faq-item.active .faq-icon {
-  transform: rotate(180deg);
-  background-color: #0284C7;
-  color: #ffffff;
+  background-color: #C4112F;
+  border-color: #C4112F;
+  color: #FFFFFF;
+}
+
+.faq-item.active .faq-icon .faq-plus-v {
+  transform: scaleY(0);
+  opacity: 0;
 }
 
 .faq-body {
-  max-height: 0;
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  color: #323232;
+  line-height: 1.75;
+}
+
+.faq-body-inner {
   overflow: hidden;
-  transition: max-height 0.35s cubic-bezier(0, 1, 0, 1), padding 0.35s ease;
   padding: 0 1.5rem;
-  color: #475569;
-  line-height: 1.7;
+  transition: padding-bottom 0.3s ease;
 }
 
 .faq-item.active .faq-body {
-  max-height: 1000px;
-  padding: 0 1.5rem 1.5rem 1.5rem;
-  transition: max-height 0.45s cubic-bezier(0.9, 0, 0.8, 0.2), padding 0.25s ease;
+  grid-template-rows: 1fr;
 }
 
-/* Career Open Positions Accordion */
+.faq-item.active .faq-body-inner {
+  padding-bottom: 1.35rem;
+}
+
+/* ================= CAREER OPEN POSITIONS ACCORDION ================= */
 .job-faq-item.active {
-  border-color: #0284C7;
-  box-shadow: 0 4px 12px -2px rgba(2, 132, 199, 0.08);
+  border-color: #080707;
+  border-left: 2px solid #C4112F;
 }
 
 .job-faq-header:hover h3 {
-  color: #0284C7;
+  color: #C4112F;
 }
 
 .job-faq-header:focus-visible {
-  outline: 2px solid #0284C7;
+  outline: 2px solid #C4112F;
   outline-offset: -2px;
-  border-radius: 0.75rem;
+  border-radius: 2px;
 }
 
 .job-faq-item.active .job-faq-icon {
-  transform: rotate(180deg);
-  background-color: #0284C7;
-  color: #ffffff;
+  background-color: #C4112F;
+  border-color: #C4112F;
+  color: #FFFFFF;
+}
+
+.job-faq-item.active .job-faq-icon .faq-plus-v {
+  transform: scaleY(0);
+  opacity: 0;
 }
 
 .job-faq-body {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 0.3s ease;
+  transition: grid-template-rows 0.34s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .job-faq-item.active .job-faq-body {
@@ -273,7 +309,7 @@ Tags: block-patterns, custom-menu, featured-images, full-width-template, theme-o
 .job-description-content h2,
 .job-description-content h3,
 .job-description-content h4 {
-  color: #0F172A;
+  color: #080707;
   font-weight: 700;
   margin-top: 1.1rem;
   margin-bottom: 0.45rem;
@@ -301,11 +337,11 @@ Tags: block-patterns, custom-menu, featured-images, full-width-template, theme-o
 
 .job-description-content strong,
 .job-description-content b {
-  color: #0F172A;
+  color: #080707;
   font-weight: 700;
 }
 
 .job-description-content a {
-  color: #0284C7;
+  color: #C4112F;
   text-decoration: underline;
 }

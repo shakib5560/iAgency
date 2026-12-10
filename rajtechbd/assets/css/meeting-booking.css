@@ -17,7 +17,7 @@
   pointer-events: none;
   transition: opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.2s;
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  color: #0F172A;
+  color: #080707;
   box-sizing: border-box;
 }
 
@@ -39,7 +39,7 @@
   position: fixed;
   inset: 0;
   z-index: 1;
-  background: radial-gradient(circle at center, rgba(15, 23, 42, 0.44) 0%, rgba(11, 21, 40, 0.62) 100%);
+  background: radial-gradient(circle at center, rgba(8, 7, 7, 0.48) 0%, rgba(8, 7, 7, 0.66) 100%);
 }
 
 /* Four-Corner Tension Cable Layer */
@@ -59,7 +59,7 @@
 }
 
 .rajtechbd-mtg-cable-shadow {
-  stroke: rgba(11, 21, 40, 0.32);
+  stroke: rgba(8, 7, 7, 0.32);
   stroke-width: 1.8px;
   stroke-linecap: square;
   vector-effect: non-scaling-stroke;
@@ -73,7 +73,7 @@
 }
 
 .rajtechbd-mtg-cable-pin {
-  fill: #334155;
+  fill: #323232;
   stroke: rgba(226, 232, 240, 0.85);
   stroke-width: 1px;
   shape-rendering: crispEdges;
@@ -90,8 +90,8 @@
   display: flex;
   flex-direction: column;
   background-color: #FFFFFF;
-  border: 1px solid #CBD5E1;
-  border-top: 2px solid #0284C7;
+  border: 1px solid #D4D4D8;
+  border-top: 2px solid #C4112F;
   border-radius: 2px;
   box-shadow: 0 28px 56px -14px rgba(15, 23, 42, 0.24), 0 8px 20px -6px rgba(15, 23, 42, 0.1);
   overflow: hidden;
@@ -126,7 +126,7 @@
   justify-content: space-between;
   gap: 14px;
   padding: 15px 24px 13px;
-  border-bottom: 1px solid #E2E8F0;
+  border-bottom: 1px solid #E4E4E7;
   background-color: #FFFFFF;
   flex-shrink: 0;
 }
@@ -145,7 +145,7 @@
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #0284C7;
+  color: #C4112F;
 }
 
 .rajtechbd-mtg-tz-badge {
@@ -153,12 +153,12 @@
   align-items: center;
   padding: 2px 7px;
   border-radius: 1px;
-  background-color: #F8FAFC;
-  border: 1px solid #CBD5E1;
+  background-color: #FAFAFA;
+  border: 1px solid #D4D4D8;
   font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
   font-size: 10.5px;
   font-weight: 600;
-  color: #334155;
+  color: #323232;
 }
 
 .rajtechbd-mtg-title {
@@ -167,14 +167,14 @@
   font-weight: 800;
   letter-spacing: -0.025em;
   line-height: 1.2;
-  color: #0F172A;
+  color: #080707;
 }
 
 .rajtechbd-mtg-subtitle {
   margin: 3px 0 0;
   font-size: 13px;
   line-height: 1.4;
-  color: #475569;
+  color: #323232;
 }
 
 .rajtechbd-mtg-direct-contact {
@@ -184,34 +184,34 @@
   gap: 7px;
   margin-top: 8px;
   padding: 4px 9px;
-  border: 1px solid #CBD5E1;
-  border-left: 2px solid #0284C7;
+  border: 1px solid #D4D4D8;
+  border-left: 2px solid #C4112F;
   border-radius: 2px;
-  background-color: #F8FAFC;
+  background-color: #FAFAFA;
   font-size: 11.5px;
   line-height: 1.3;
 }
 
 .rajtechbd-mtg-direct-label {
-  color: #475569;
+  color: #323232;
   font-weight: 600;
 }
 
 .rajtechbd-mtg-direct-link {
   font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
   font-weight: 700;
-  color: #0F172A;
+  color: #080707;
   text-decoration: none;
   border-radius: 1px;
 }
 
 .rajtechbd-mtg-direct-link:hover {
-  color: #0284C7;
+  color: #C4112F;
   text-decoration: underline;
 }
 
 .rajtechbd-mtg-direct-sep {
-  color: #CBD5E1;
+  color: #D4D4D8;
 }
 
 .rajtechbd-mtg-direct-wa {
@@ -232,23 +232,23 @@
   justify-content: center;
   width: 32px;
   height: 32px;
-  border: 1px solid #CBD5E1;
+  border: 1px solid #D4D4D8;
   border-radius: 2px;
   background-color: #FFFFFF;
-  color: #475569;
+  color: #323232;
   cursor: pointer;
   flex-shrink: 0;
   transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
 .rajtechbd-mtg-close:hover {
-  background-color: #F8FAFC;
-  color: #0F172A;
-  border-color: #0F172A;
+  background-color: #FAFAFA;
+  color: #080707;
+  border-color: #080707;
 }
 
 .rajtechbd-mtg-close:focus-visible {
-  outline: 2px solid #0284C7;
+  outline: 2px solid #C4112F;
   outline-offset: 2px;
 }
 
@@ -259,7 +259,7 @@
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
-  scrollbar-color: #CBD5E1 transparent;
+  scrollbar-color: #D4D4D8 transparent;
 }
 
 .rajtechbd-mtg-form {
@@ -305,10 +305,10 @@
 }
 
 .rajtechbd-mtg-alert.is-info {
-  background-color: #F8FAFC;
-  border-color: #CBD5E1;
-  border-left-color: #0284C7;
-  color: #0369A1;
+  background-color: #FAFAFA;
+  border-color: #D4D4D8;
+  border-left-color: #C4112F;
+  color: #9E0D25;
 }
 
 .rajtechbd-mtg-alert.is-success {
@@ -341,7 +341,7 @@
 .rajtechbd-mtg-label {
   font-size: 12.5px;
   font-weight: 700;
-  color: #0F172A;
+  color: #080707;
   letter-spacing: 0.01em;
 }
 
@@ -352,7 +352,7 @@
 .rajtechbd-mtg-hint {
   font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
   font-size: 11px;
-  color: #64748B;
+  color: #71717A;
   font-weight: 500;
 }
 
@@ -360,10 +360,10 @@
 .rajtechbd-mtg-input,
 .rajtechbd-mtg-textarea {
   width: 100%;
-  border: 1px solid #CBD5E1;
+  border: 1px solid #D4D4D8;
   border-radius: 2px;
   background-color: #FFFFFF;
-  color: #0F172A;
+  color: #080707;
   font-family: inherit;
   font-size: 13.5px;
   line-height: 1.45;
@@ -378,15 +378,15 @@
 
 .rajtechbd-mtg-input::placeholder,
 .rajtechbd-mtg-textarea::placeholder {
-  color: #94A3B8;
+  color: #71717A;
 }
 
 .rajtechbd-mtg-input:focus,
 .rajtechbd-mtg-textarea:focus {
   outline: none;
-  border-color: #0284C7;
+  border-color: #C4112F;
   background-color: #FFFFFF;
-  box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.14);
+  box-shadow: 0 0 0 2px rgba(196, 17, 47, 0.14);
 }
 
 .rajtechbd-mtg-input.has-error,
@@ -419,9 +419,9 @@
   align-items: center;
   justify-content: center;
   padding: 8px 4px;
-  border: 1px solid #CBD5E1;
+  border: 1px solid #D4D4D8;
   border-radius: 2px;
-  background-color: #F8FAFC;
+  background-color: #FAFAFA;
   cursor: pointer;
   user-select: none;
   text-align: center;
@@ -438,26 +438,26 @@
 }
 
 .rajtechbd-mtg-day:hover:not(.is-disabled):not(.is-selected) {
-  border-color: #0284C7;
+  border-color: #C4112F;
   background-color: #FFFFFF;
 }
 
 .rajtechbd-mtg-day:focus-within {
-  outline: 2px solid #0284C7;
+  outline: 2px solid #C4112F;
   outline-offset: 2px;
 }
 
 .rajtechbd-mtg-day.is-selected {
-  background-color: #0F172A;
-  border-color: #0F172A;
+  background-color: #080707;
+  border-color: #080707;
   color: #FFFFFF;
-  box-shadow: inset 0 -2px 0 #0284C7;
+  box-shadow: inset 0 -2px 0 #C4112F;
 }
 
 .rajtechbd-mtg-day.is-disabled {
-  background-color: #F8FAFC;
-  border-color: #E2E8F0;
-  color: #94A3B8;
+  background-color: #FAFAFA;
+  border-color: #E4E4E7;
+  color: #71717A;
   opacity: 0.52;
   cursor: not-allowed;
 }
@@ -469,7 +469,7 @@
   text-transform: uppercase;
   letter-spacing: 0.06em;
   line-height: 1.1;
-  color: #64748B;
+  color: #71717A;
 }
 
 .rajtechbd-day-num {
@@ -477,14 +477,14 @@
   font-weight: 800;
   line-height: 1.2;
   margin: 2px 0 1px;
-  color: #0F172A;
+  color: #080707;
 }
 
 .rajtechbd-day-mo {
   font-size: 10.5px;
   font-weight: 600;
   line-height: 1.1;
-  color: #64748B;
+  color: #71717A;
 }
 
 .rajtechbd-mtg-day.is-selected .rajtechbd-day-wk,
@@ -496,7 +496,7 @@
 .rajtechbd-mtg-day.is-disabled .rajtechbd-day-wk,
 .rajtechbd-mtg-day.is-disabled .rajtechbd-day-num,
 .rajtechbd-mtg-day.is-disabled .rajtechbd-day-mo {
-  color: #94A3B8;
+  color: #71717A;
 }
 
 .rajtechbd-mtg-day.is-disabled .rajtechbd-day-num {
@@ -512,7 +512,7 @@
   overflow-y: auto;
   padding: 2px;
   scrollbar-width: thin;
-  scrollbar-color: #CBD5E1 transparent;
+  scrollbar-color: #D4D4D8 transparent;
 }
 
 .rajtechbd-mtg-slot {
@@ -521,10 +521,10 @@
   align-items: center;
   justify-content: center;
   padding: 7px 6px;
-  border: 1px solid #CBD5E1;
+  border: 1px solid #D4D4D8;
   border-radius: 2px;
   background-color: #FFFFFF;
-  color: #0F172A;
+  color: #080707;
   font-size: 12px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -542,29 +542,29 @@
 }
 
 .rajtechbd-mtg-slot:hover:not(.is-selected) {
-  border-color: #0284C7;
-  background-color: #F0F9FF;
-  color: #0369A1;
+  border-color: #C4112F;
+  background-color: #FDF2F4;
+  color: #9E0D25;
 }
 
 .rajtechbd-mtg-slot:focus-within {
-  outline: 2px solid #0284C7;
+  outline: 2px solid #C4112F;
   outline-offset: 1px;
 }
 
 .rajtechbd-mtg-slot.is-selected {
-  background-color: #0284C7;
-  border-color: #0284C7;
+  background-color: #C4112F;
+  border-color: #C4112F;
   color: #FFFFFF;
 }
 
 .rajtechbd-mtg-empty {
   grid-column: 1 / -1;
   padding: 14px;
-  border: 1px dashed #CBD5E1;
+  border: 1px dashed #D4D4D8;
   border-radius: 2px;
-  background-color: #F8FAFC;
-  color: #475569;
+  background-color: #FAFAFA;
+  color: #323232;
   font-size: 13px;
   text-align: center;
 }
@@ -577,10 +577,10 @@
 }
 
 .rajtechbd-mtg-topic-chip {
-  border: 1px solid #CBD5E1;
+  border: 1px solid #D4D4D8;
   border-radius: 2px;
-  background-color: #F8FAFC;
-  color: #334155;
+  background-color: #FAFAFA;
+  color: #323232;
   font-family: inherit;
   font-size: 11px;
   font-weight: 600;
@@ -590,14 +590,14 @@
 }
 
 .rajtechbd-mtg-topic-chip:hover {
-  border-color: #0284C7;
-  color: #0284C7;
-  background-color: #F0F9FF;
+  border-color: #C4112F;
+  color: #C4112F;
+  background-color: #FDF2F4;
 }
 
 .rajtechbd-mtg-topic-chip.is-active {
-  border-color: #0F172A;
-  background-color: #0F172A;
+  border-color: #080707;
+  background-color: #080707;
   color: #FFFFFF;
 }
 
@@ -609,14 +609,14 @@
   gap: 14px;
   padding-top: 12px;
   margin-top: 0;
-  border-top: 1px solid #E2E8F0;
+  border-top: 1px solid #E4E4E7;
 }
 
 .rajtechbd-mtg-selection-summary {
   font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
   font-size: 12px;
   font-weight: 600;
-  color: #334155;
+  color: #323232;
   line-height: 1.45;
 }
 
@@ -626,9 +626,9 @@
   justify-content: center;
   gap: 8px;
   padding: 10px 20px;
-  border: 1px solid #0F172A;
+  border: 1px solid #080707;
   border-radius: 2px;
-  background-color: #0F172A;
+  background-color: #080707;
   color: #FFFFFF;
   font-family: inherit;
   font-size: 13.5px;
@@ -640,8 +640,8 @@
 }
 
 .rajtechbd-mtg-submit:hover:not(:disabled) {
-  background-color: #0284C7;
-  border-color: #0284C7;
+  background-color: #C4112F;
+  border-color: #C4112F;
 }
 
 .rajtechbd-mtg-submit:disabled {
@@ -650,7 +650,7 @@
 }
 
 .rajtechbd-mtg-submit:focus-visible {
-  outline: 2px solid #0284C7;
+  outline: 2px solid #C4112F;
   outline-offset: 2px;
 }
 
@@ -682,22 +682,22 @@
   font-size: 19px;
   font-weight: 800;
   letter-spacing: -0.02em;
-  color: #0F172A;
+  color: #080707;
 }
 
 .rajtechbd-mtg-success-desc {
   margin: 0 0 12px;
   font-size: 13px;
-  color: #475569;
+  color: #323232;
   line-height: 1.45;
 }
 
 .rajtechbd-mtg-confirm-card {
   margin: 0 0 12px;
   padding: 11px 14px;
-  border: 1px solid #CBD5E1;
+  border: 1px solid #D4D4D8;
   border-radius: 2px;
-  background-color: #F8FAFC;
+  background-color: #FAFAFA;
   text-align: left;
   display: flex;
   flex-direction: column;
@@ -709,7 +709,7 @@
   justify-content: space-between;
   gap: 12px;
   font-size: 12.5px;
-  border-bottom: 1px solid #E2E8F0;
+  border-bottom: 1px solid #E4E4E7;
   padding-bottom: 6px;
 }
 
@@ -721,14 +721,14 @@
 .rajtechbd-mtg-confirm-card dt {
   margin: 0;
   font-weight: 600;
-  color: #64748B;
+  color: #71717A;
   flex-shrink: 0;
 }
 
 .rajtechbd-mtg-confirm-card dd {
   margin: 0;
   font-weight: 700;
-  color: #0F172A;
+  color: #080707;
   text-align: right;
   word-break: break-word;
 }
@@ -741,10 +741,10 @@
   margin: 0 0 12px;
   padding: 8px 12px;
   border-radius: 2px;
-  background-color: #F8FAFC;
-  border: 1px solid #CBD5E1;
-  border-left: 3px solid #0284C7;
-  color: #334155;
+  background-color: #FAFAFA;
+  border: 1px solid #D4D4D8;
+  border-left: 3px solid #C4112F;
+  color: #323232;
   font-size: 12px;
   font-weight: 500;
   line-height: 1.4;
@@ -753,7 +753,7 @@
 
 .rajtechbd-mtg-link-note svg {
   flex-shrink: 0;
-  color: #0284C7;
+  color: #C4112F;
 }
 
 .rajtechbd-mtg-download-row {
@@ -771,10 +771,10 @@
   justify-content: center;
   gap: 7px;
   padding: 8px 14px;
-  border: 1px solid #CBD5E1;
+  border: 1px solid #D4D4D8;
   border-radius: 2px;
-  background-color: #F8FAFC;
-  color: #0F172A;
+  background-color: #FAFAFA;
+  color: #080707;
   font-family: inherit;
   font-size: 13px;
   font-weight: 600;
@@ -783,9 +783,9 @@
 }
 
 .rajtechbd-mtg-download-btn:hover {
-  background-color: #F0F9FF;
-  border-color: #0284C7;
-  color: #0369A1;
+  background-color: #FDF2F4;
+  border-color: #C4112F;
+  color: #9E0D25;
 }
 
 .rajtechbd-mtg-download-btn:disabled {
@@ -794,7 +794,7 @@
 }
 
 .rajtechbd-mtg-download-btn:focus-visible {
-  outline: 2px solid #0284C7;
+  outline: 2px solid #C4112F;
   outline-offset: 2px;
 }
 
@@ -808,10 +808,10 @@
 
 .rajtechbd-mtg-secondary-btn {
   padding: 11px 18px;
-  border: 1px solid #CBD5E1;
+  border: 1px solid #D4D4D8;
   border-radius: 2px;
   background-color: #FFFFFF;
-  color: #0F172A;
+  color: #080707;
   font-family: inherit;
   font-size: 13.5px;
   font-weight: 600;
@@ -820,8 +820,8 @@
 }
 
 .rajtechbd-mtg-secondary-btn:hover {
-  background-color: #F8FAFC;
-  border-color: #0F172A;
+  background-color: #FAFAFA;
+  border-color: #080707;
 }
 
 /* Reusable Shortcode Trigger Button */
@@ -840,34 +840,34 @@
 }
 
 .rajtechbd-mtg-trigger-primary {
-  background-color: #0F172A;
-  border: 1px solid #0F172A;
+  background-color: #080707;
+  border: 1px solid #080707;
   color: #FFFFFF;
 }
 
 .rajtechbd-mtg-trigger-primary:hover {
-  background-color: #1E293B;
+  background-color: #27272A;
 }
 
 .rajtechbd-mtg-trigger-secondary {
-  background-color: #F59E0B;
-  border: 1px solid #F59E0B;
-  color: #0F172A;
+  background-color: #C4112F;
+  border: 1px solid #C4112F;
+  color: #FFFFFF;
 }
 
 .rajtechbd-mtg-trigger-secondary:hover {
-  background-color: #D97706;
+  background-color: #9E0D25;
 }
 
 .rajtechbd-mtg-trigger-outline {
   background-color: #FFFFFF;
-  border: 1px solid #CBD5E1;
-  color: #0F172A;
+  border: 1px solid #D4D4D8;
+  color: #080707;
 }
 
 .rajtechbd-mtg-trigger-outline:hover {
-  border-color: #0284C7;
-  color: #0284C7;
+  border-color: #C4112F;
+  color: #C4112F;
 }
 
 /* Mobile & Tablet Responsive */

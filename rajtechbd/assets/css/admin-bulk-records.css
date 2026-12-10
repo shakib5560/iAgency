@@ -1,0 +1,113 @@
+/**
+ * RajTech BD — WordPress Admin Bulk Deletion Toolbar & Action Styles
+ * Matches native WordPress admin aesthetics for Discovery Inquiries & Job Applications.
+ */
+
+.rajtechbd-cpt-bulk-bar {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 0 8px;
+  padding: 4px 10px;
+  background: #F8FAFC;
+  border: 1px solid #CBD5E1;
+  border-radius: 4px;
+  vertical-align: middle;
+}
+
+.rajtechbd-cpt-select-all-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #1E293B;
+  cursor: pointer;
+  margin: 0;
+}
+
+.rajtechbd-cpt-selected-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  background: #E2E8F0;
+  color: #0F172A;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.rajtechbd-cpt-selected-pill.has-selection {
+  background: #DBEAFE;
+  color: #1E40AF;
+}
+
+.rajtechbd-cpt-btn-danger {
+  background: #B91C1C !important;
+  border-color: #991B1B !important;
+  color: #FFFFFF !important;
+  font-weight: 600 !important;
+}
+
+.rajtechbd-cpt-btn-danger:hover:not(:disabled) {
+  background: #991B1B !important;
+  border-color: #7F1D1D !important;
+  color: #FFFFFF !important;
+}
+
+.rajtechbd-cpt-btn-danger:disabled,
+.rajtechbd-cpt-btn-danger-outline:disabled {
+  opacity: 0.45 !important;
+  cursor: not-allowed !important;
+}
+
+.rajtechbd-cpt-btn-danger-outline {
+  background: #FFFFFF !important;
+  border-color: #FECACA !important;
+  color: #B91C1C !important;
+  font-weight: 600 !important;
+}
+
+.rajtechbd-cpt-btn-danger-outline:hover:not(:disabled) {
+  background: #FEF2F2 !important;
+  border-color: #EF4444 !important;
+  color: #991B1B !important;
+}
+
+.rajtechbd-cpt-row-actions-col {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.rajtechbd-cpt-row-delete {
+  color: #B91C1C !important;
+  border-color: #FECACA !important;
+  background: #FFFFFF !important;
+}
+
+.rajtechbd-cpt-row-delete:hover:not(:disabled) {
+  background: #FEF2F2 !important;
+  border-color: #EF4444 !important;
+  color: #991B1B !important;
+}
+
+.rajtechbd-cpt-row-removing {
+  opacity: 0.4;
+  background-color: #FEF2F2 !important;
+  transition: opacity 0.2s ease;
+}
+
+.rajtechbd-cpt-ajax-notice {
+  margin: 12px 0 6px !important;
+}
+
+@media screen and (max-width: 782px) {
+  .rajtechbd-cpt-bulk-bar {
+    display: flex;
+    width: 100%;
+    margin: 8px 0 4px 0;
+  }
+}

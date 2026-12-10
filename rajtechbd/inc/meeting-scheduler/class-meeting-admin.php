@@ -233,6 +233,35 @@ class RajTechBD_Meeting_Admin {
                     <span><i class="rajtechbd-dot dot-off"></i> <?php esc_html_e( 'Off Day', 'rajtechbd' ); ?></span>
                 </div>
 
+                <!-- Feedback Toast -->
+                <div id="rajtechbd-admin-toast" class="rajtechbd-admin-toast" hidden role="status" aria-live="polite"></div>
+
+                <!-- Bulk Action Bar (Calendar Upcoming / Day Views) -->
+                <div class="rajtechbd-bulk-bar" id="rajtechbd-cal-bulk-bar">
+                    <div class="rajtechbd-bulk-left">
+                        <label class="rajtechbd-inline-check rajtechbd-bulk-select-all">
+                            <input type="checkbox" id="rajtechbd-cal-select-all">
+                            <span><?php esc_html_e( 'Select All', 'rajtechbd' ); ?></span>
+                        </label>
+                        <span class="rajtechbd-selected-pill" id="rajtechbd-cal-selected-count">0 <?php esc_html_e( 'selected', 'rajtechbd' ); ?></span>
+                        <button type="button" class="button rajtechbd-btn-warn" id="rajtechbd-cal-bulk-cancel" disabled>
+                            <?php esc_html_e( 'Bulk Cancel Selected', 'rajtechbd' ); ?>
+                        </button>
+                        <button type="button" class="button rajtechbd-btn-danger" id="rajtechbd-cal-bulk-delete" disabled>
+                            <?php esc_html_e( 'Bulk Delete Selected', 'rajtechbd' ); ?>
+                        </button>
+                    </div>
+                    <div class="rajtechbd-bulk-right">
+                        <label class="rajtechbd-inline-check rajtechbd-notify-toggle">
+                            <input type="checkbox" id="rajtechbd-cal-bulk-notify">
+                            <span><?php esc_html_e( 'Email visitors on cancel', 'rajtechbd' ); ?></span>
+                        </label>
+                        <button type="button" class="button rajtechbd-btn-warn" id="rajtechbd-cal-cancel-all-upcoming" <?php disabled( (int) $counts['upcoming'] <= 0 ); ?>>
+                            <?php esc_html_e( 'Cancel All Upcoming', 'rajtechbd' ); ?>
+                        </button>
+                    </div>
+                </div>
+
                 <div id="rajtechbd-admin-calendar-root" class="rajtechbd-cal-workspace">
                     <div class="rajtechbd-loading-state"><?php esc_html_e( 'Loading schedule...', 'rajtechbd' ); ?></div>
                 </div>
@@ -291,6 +320,35 @@ class RajTechBD_Meeting_Admin {
                         <button type="button" id="rajtechbd-filter-reset" class="button"><?php esc_html_e( 'Reset', 'rajtechbd' ); ?></button>
                     </div>
                 </form>
+
+                <!-- Feedback Toast -->
+                <div id="rajtechbd-admin-toast" class="rajtechbd-admin-toast" hidden role="status" aria-live="polite"></div>
+
+                <!-- Bulk Action Bar (All Bookings Table) -->
+                <div class="rajtechbd-bulk-bar" id="rajtechbd-list-bulk-bar">
+                    <div class="rajtechbd-bulk-left">
+                        <label class="rajtechbd-inline-check rajtechbd-bulk-select-all">
+                            <input type="checkbox" id="rajtechbd-list-select-all">
+                            <span><?php esc_html_e( 'Select All', 'rajtechbd' ); ?></span>
+                        </label>
+                        <span class="rajtechbd-selected-pill" id="rajtechbd-list-selected-count">0 <?php esc_html_e( 'selected', 'rajtechbd' ); ?></span>
+                        <button type="button" class="button rajtechbd-btn-warn" id="rajtechbd-list-bulk-cancel" disabled>
+                            <?php esc_html_e( 'Bulk Cancel Selected', 'rajtechbd' ); ?>
+                        </button>
+                        <button type="button" class="button rajtechbd-btn-danger" id="rajtechbd-list-bulk-delete" disabled>
+                            <?php esc_html_e( 'Bulk Delete Selected', 'rajtechbd' ); ?>
+                        </button>
+                    </div>
+                    <div class="rajtechbd-bulk-right">
+                        <label class="rajtechbd-inline-check rajtechbd-notify-toggle">
+                            <input type="checkbox" id="rajtechbd-list-bulk-notify">
+                            <span><?php esc_html_e( 'Email visitors on cancel', 'rajtechbd' ); ?></span>
+                        </label>
+                        <button type="button" class="button rajtechbd-btn-warn" id="rajtechbd-list-cancel-all-upcoming" <?php disabled( (int) $counts['upcoming'] <= 0 ); ?>>
+                            <?php esc_html_e( 'Cancel All Upcoming', 'rajtechbd' ); ?>
+                        </button>
+                    </div>
+                </div>
 
                 <div id="rajtechbd-admin-bookings-root">
                     <div class="rajtechbd-loading-state"><?php esc_html_e( 'Loading bookings...', 'rajtechbd' ); ?></div>
@@ -383,14 +441,14 @@ class RajTechBD_Meeting_Admin {
                             <div class="rajtechbd-field">
                                 <label for="mtg_popup_scope"><?php esc_html_e( 'Automatic Popup Behavior', 'rajtechbd' ); ?></label>
                                 <select id="mtg_popup_scope" name="settings[popup_scope]">
-                                    <option value="all_pages" <?php selected( isset( $settings['popup_scope'] ) ? $settings['popup_scope'] : 'all_pages', 'all_pages' ); ?>>
-                                        <?php esc_html_e( 'All Website Pages — Auto-show once per browsing session (Recommended)', 'rajtechbd' ); ?>
+                                    <option value="disabled" <?php selected( isset( $settings['popup_scope'] ) ? $settings['popup_scope'] : 'disabled', 'disabled' ); ?>>
+                                        <?php esc_html_e( 'Disable Auto-Popup — Open only when clicking Schedule Consultation / Book a Meeting (Recommended)', 'rajtechbd' ); ?>
                                     </option>
-                                    <option value="landing_page" <?php selected( isset( $settings['popup_scope'] ) ? $settings['popup_scope'] : 'all_pages', 'landing_page' ); ?>>
+                                    <option value="all_pages" <?php selected( isset( $settings['popup_scope'] ) ? $settings['popup_scope'] : 'disabled', 'all_pages' ); ?>>
+                                        <?php esc_html_e( 'All Website Pages — Auto-show once per browsing session', 'rajtechbd' ); ?>
+                                    </option>
+                                    <option value="landing_page" <?php selected( isset( $settings['popup_scope'] ) ? $settings['popup_scope'] : 'disabled', 'landing_page' ); ?>>
                                         <?php esc_html_e( 'Landing Page (Homepage) Only — Auto-show after delay', 'rajtechbd' ); ?>
-                                    </option>
-                                    <option value="disabled" <?php selected( isset( $settings['popup_scope'] ) ? $settings['popup_scope'] : 'all_pages', 'disabled' ); ?>>
-                                        <?php esc_html_e( 'Disable Auto-Popup — Open only when clicking Schedule Consultation / Book a Meeting', 'rajtechbd' ); ?>
                                     </option>
                                 </select>
                             </div>

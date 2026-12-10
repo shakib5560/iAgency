@@ -6,7 +6,7 @@
       <stop offset="100%" stop-color="#0284C7"/>
     </linearGradient>
     <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="0%" stop-color="#C4112F"/>
       <stop offset="100%" stop-color="#38BDF8"/>
     </linearGradient>
   </defs>

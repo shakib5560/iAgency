@@ -180,6 +180,7 @@
     if (drawer && !drawer.classList.contains('hidden')) {
       drawer.classList.add('hidden');
       if (overlay) overlay.classList.add('hidden');
+      document.body.style.overflow = '';
     }
   }
 
@@ -1417,7 +1418,7 @@
     // Global reusable triggers anywhere on the site.
     document.addEventListener('click', function (e) {
       if (cfg.modalEnabled === false) return;
-      var trigger = e.target.closest('[data-open-meeting-modal], [data-rajtechbd-booking-trigger], .rajtechbd-open-booking, a[href="#book-meeting"], a[href="#schedule-meeting"], a[href="#rajtechbd-booking-modal"]');
+      var trigger = e.target.closest('[data-open-meeting-modal], [data-rajtechbd-booking-trigger], .rajtechbd-open-booking, a[href="#book-meeting"], a[href="#schedule-meeting"], a[href="#schedule-consultation"], a[href="#book-consultation"], a[href="#rajtechbd-booking-modal"]');
       if (!trigger) return;
       if (trigger.id === 'rajtechbd-navbar-schedule-btn' || trigger.id === 'rajtechbd-mobile-schedule-btn') return;
       e.preventDefault();

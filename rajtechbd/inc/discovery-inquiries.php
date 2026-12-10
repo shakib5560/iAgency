@@ -126,6 +126,7 @@ function rajtechbd_discovery_inquiry_columns( $columns ) {
         'service_interest'   => __( 'Capability Needed', 'rajtechbd' ),
         'inquiry_status'     => __( 'Pipeline Status', 'rajtechbd' ),
         'date'               => __( 'Received Date', 'rajtechbd' ),
+        'rajtechbd_actions'  => __( 'Actions', 'rajtechbd' ),
     );
     return $new_columns;
 }
@@ -163,6 +164,20 @@ function rajtechbd_discovery_inquiry_custom_column( $column, $post_id ) {
             elseif ( $status === 'Closed' ) { $bg = '#f1f5f9'; $color = '#64748b'; }
 
             echo '<span style="background:' . $bg . '; color:' . $color . '; padding:3px 8px; border-radius:4px; font-weight:bold; font-size:11px; text-transform:uppercase;">' . esc_html( $status ) . '</span>';
+            break;
+
+        case 'rajtechbd_actions':
+            $edit_url = get_edit_post_link( $post_id );
+            $label    = get_post_meta( $post_id, '_client_name', true );
+            if ( ! $label ) {
+                $label = get_the_title( $post_id );
+            }
+            echo '<div class="rajtechbd-cpt-row-actions-col">';
+            if ( $edit_url ) {
+                echo '<a href="' . esc_url( $edit_url ) . '" class="button button-small">' . esc_html__( 'View', 'rajtechbd' ) . '</a>';
+            }
+            echo '<button type="button" class="button button-small rajtechbd-cpt-row-delete" data-id="' . esc_attr( (string) $post_id ) . '" data-label="' . esc_attr( $label ) . '">' . esc_html__( 'Delete', 'rajtechbd' ) . '</button>';
+            echo '</div>';
             break;
     }
 }

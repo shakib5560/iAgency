@@ -1,45 +1,254 @@
 /**
- * RajTech BD - Modern Corporate Theme Styles
- * (Google Fonts are enqueued once via wp_enqueue_style in functions.php)
+ * RajTech BD Limited — Google-Caliber White-Canvas Architectural Design System
+ * Pure white canvas (#FFFFFF), Logo Obsidian (#080707), Logo Charcoal (#323232),
+ * Logo Crimson (#C4112F), razor-sharp 2px architectural geometry,
+ * GPU-composited top navigation progress bar, and liquid-fill scroll choreography.
  */
 
-/* Reset and Core Variables */
+/* ================= DESIGN TOKENS ================= */
 :root {
-  --raj-navy: #0B1528;
-  --raj-navy-card: #132238;
-  --raj-navy-border: #1E3352;
-  --raj-slate-dark: #0F172A;
-  --raj-slate-body: #475569;
-  --raj-slate-muted: #94A3B8;
-  --raj-light-bg: #F8FAFC;
-  --raj-border: #E2E8F0;
+  /* Core White-Canvas & Logo-Derived Palette */
+  --raj-canvas: #FFFFFF;
+  --raj-surface: #FAFAFA;
+  --raj-surface-alt: #F4F4F5;
+  --raj-border: #E4E4E7;
+  --raj-border-strong: #D4D4D8;
+  --raj-ink: #080707;
+  --raj-body: #323232;
+  --raj-muted: #71717A;
+  --raj-crimson: #C4112F;
+  --raj-crimson-hover: #9E0D25;
+  --raj-crimson-tint: rgba(196, 17, 47, 0.05);
+  --raj-radius: 2px;
+
+  /* Legacy Variable Aliases (Elementor / Block Compatibility) */
+  --raj-navy: #080707;
+  --raj-navy-card: #121111;
+  --raj-navy-border: #27272A;
+  --raj-slate-dark: #080707;
+  --raj-slate-body: #323232;
+  --raj-slate-muted: #71717A;
+  --raj-light-bg: #FAFAFA;
   --raj-amber: #C4112F;
-  --raj-amber-hover: #A30E27;
-  --raj-sky: #0284C7;
-  --raj-sky-light: #38BDF8;
+  --raj-amber-hover: #9E0D25;
+  --raj-sky: #C4112F;
+  --raj-sky-light: #C4112F;
+
+  /* Typography */
   --raj-font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   --raj-font-mono: 'JetBrains Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Header Metrics & Motion Curves */
+  --rajtech-topbar-h: 0px;
+  --rajtech-navbar-h: 76px;
+  --rajtech-adminbar-h: 0px;
+  --rajtech-ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --rajtech-ease-liquid: cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --rajtech-topbar-h: 37px;
+  }
 }
 
 body {
   font-family: var(--raj-font-sans);
-  color: var(--raj-slate-dark);
-  background-color: #ffffff;
+  color: var(--raj-ink);
+  background-color: var(--raj-canvas);
   margin: 0;
   padding: 0;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 .font-mono-tag {
   font-family: var(--raj-font-mono);
 }
 
-/* Animations */
+/* ================= SUBTLE ANIMATED HERO AMBIENT BACKGROUND ================= */
+.hero-ambient-section {
+  isolation: isolate;
+}
+
+.hero-ambient-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  contain: layout paint style;
+}
+
+/* Soft pure-white bottom feather so mesh dissolves seamlessly into the section hairline */
+.hero-ambient-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0) 65%, rgba(255, 255, 255, 0.94) 100%);
+  pointer-events: none;
+}
+
+.hero-mesh-orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* 1. Very light cool blue plume */
+.hero-mesh-orb--blue {
+  top: -22%;
+  left: -10%;
+  width: clamp(380px, 54vw, 780px);
+  height: clamp(340px, 46vw, 680px);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(147, 197, 253, 0.24) 0%,
+    rgba(191, 219, 254, 0.12) 42%,
+    rgba(255, 255, 255, 0) 72%
+  );
+  filter: blur(36px);
+  animation: heroMeshDriftBlue 24s ease-in-out infinite alternate;
+}
+
+/* 2. Soft violet plume */
+.hero-mesh-orb--violet {
+  top: -14%;
+  right: -8%;
+  width: clamp(360px, 50vw, 740px);
+  height: clamp(320px, 44vw, 640px);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(196, 181, 253, 0.22) 0%,
+    rgba(221, 214, 254, 0.10) 44%,
+    rgba(255, 255, 255, 0) 72%
+  );
+  filter: blur(40px);
+  animation: heroMeshDriftViolet 28s ease-in-out infinite alternate;
+}
+
+/* 3. Pale cyan plume */
+.hero-mesh-orb--cyan {
+  bottom: -26%;
+  left: 24%;
+  width: clamp(340px, 48vw, 700px);
+  height: clamp(280px, 38vw, 560px);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(165, 243, 252, 0.24) 0%,
+    rgba(207, 250, 254, 0.11) 45%,
+    rgba(255, 255, 255, 0) 72%
+  );
+  filter: blur(38px);
+  animation: heroMeshDriftCyan 26s ease-in-out infinite alternate;
+}
+
+/* Soft ambient radial light halo framing the main hero heading */
+.hero-ambient-light {
+  position: absolute;
+  top: 4%;
+  left: 6%;
+  width: clamp(320px, 56vw, 800px);
+  height: clamp(260px, 44vw, 580px);
+  background: radial-gradient(
+    ellipse at 40% 45%,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(239, 246, 255, 0.34) 40%,
+    rgba(245, 243, 255, 0.14) 64%,
+    rgba(255, 255, 255, 0) 80%
+  );
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: heroAmbientPulse 18s ease-in-out infinite alternate;
+}
+
+/* Fine architectural matte grain overlay (lightweight inline SVG noise tile) */
+.hero-grain-overlay {
+  position: absolute;
+  inset: 0;
+  opacity: 0.03;
+  background-repeat: repeat;
+  background-size: 180px 180px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+@keyframes heroMeshDriftBlue {
+  0% {
+    transform: translate3d(0%, 0%, 0) scale(1);
+    opacity: 0.86;
+  }
+  50% {
+    transform: translate3d(5%, 4%, 0) scale(1.06);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(9%, -3%, 0) scale(0.98);
+    opacity: 0.82;
+  }
+}
+
+@keyframes heroMeshDriftViolet {
+  0% {
+    transform: translate3d(0%, 0%, 0) scale(1);
+    opacity: 0.84;
+  }
+  50% {
+    transform: translate3d(-6%, 5%, 0) scale(1.05);
+    opacity: 0.98;
+  }
+  100% {
+    transform: translate3d(-3%, -4%, 0) scale(0.97);
+    opacity: 0.8;
+  }
+}
+
+@keyframes heroMeshDriftCyan {
+  0% {
+    transform: translate3d(0%, 0%, 0) scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translate3d(-5%, -6%, 0) scale(1.07);
+    opacity: 0.96;
+  }
+  100% {
+    transform: translate3d(6%, -2%, 0) scale(0.99);
+    opacity: 0.78;
+  }
+}
+
+@keyframes heroAmbientPulse {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.82;
+  }
+  100% {
+    transform: translate3d(2%, 2%, 0) scale(1.04);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero-mesh-orb--blue,
+  .hero-mesh-orb--violet,
+  .hero-mesh-orb--cyan {
+    filter: blur(28px);
+    opacity: 0.75;
+  }
+
+  .hero-grain-overlay {
+    opacity: 0.024;
+  }
+}
+
+/* ================= SCROLL REVEAL (BELOW THE FOLD ONLY) ================= */
 .reveal {
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateY(18px);
+  transition: opacity 0.6s var(--rajtech-ease-spring), transform 0.6s var(--rajtech-ease-spring);
   will-change: opacity, transform;
 }
 
@@ -48,96 +257,264 @@ body {
   transform: translateY(0);
 }
 
-.delay-100 { transition-delay: 100ms; }
-.delay-200 { transition-delay: 200ms; }
-.delay-300 { transition-delay: 300ms; }
-.delay-400 { transition-delay: 400ms; }
+.delay-100 { transition-delay: 80ms; }
+.delay-200 { transition-delay: 160ms; }
+.delay-300 { transition-delay: 240ms; }
+.delay-400 { transition-delay: 320ms; }
 
+/* ================= PRECISION ARCHITECTURAL INTERACTIONS ================= */
 .hover-lift {
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
+  transition: transform 0.28s var(--rajtech-ease-spring), border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.28s var(--rajtech-ease-spring);
 }
 
 .hover-lift:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 16px 32px -8px rgba(15, 23, 42, 0.12);
+  transform: translateY(-2px);
+  border-color: var(--raj-border-strong);
+  box-shadow: 0 10px 24px -12px rgba(8, 7, 7, 0.12);
 }
 
-.dark-card-hover {
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+/* Swiss Architectural Shared-Border Hairline Grid */
+.swiss-grid {
+  display: grid;
+  background-color: var(--raj-border);
+  gap: 1px;
+  border: 1px solid var(--raj-border);
 }
 
-.dark-card-hover:hover {
-  transform: translateY(-4px);
-  border-color: #38BDF8;
-  box-shadow: 0 16px 36px -10px rgba(56, 189, 248, 0.18);
+.swiss-grid > * {
+  background-color: var(--raj-canvas);
 }
 
-.bg-grid-pattern {
-  background-size: 40px 40px;
-  background-image: 
-    linear-gradient(to right, rgba(226, 232, 240, 0.6) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(226, 232, 240, 0.6) 1px, transparent 1px);
+.swiss-grid-surface > * {
+  background-color: var(--raj-surface);
 }
 
-.bg-grid-pattern-dark {
-  background-size: 40px 40px;
-  background-image: 
-    linear-gradient(to right, rgba(30, 51, 82, 0.45) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(30, 51, 82, 0.45) 1px, transparent 1px);
+/* ================= LIQUID-FILLING SCROLL CHOREOGRAPHY ================= */
+
+/* 1. Liquid-Fill Section Headlines & Editorial Callouts */
+.liquid-text {
+  color: var(--raj-ink);
 }
 
-/* ================= CAREER HERO — WHITE MINIMALIST TEXTURE ================= */
-
-/* Dot-matrix background texture for the career hero */
-.career-dot-texture {
-  background-image: radial-gradient(circle, #CBD5E1 1px, transparent 1px);
-  background-size: 24px 24px;
-  opacity: 0.45;
+html.liquid-ready .liquid-text {
+  background-image:
+    linear-gradient(90deg, #080707, #080707),
+    linear-gradient(90deg, #D4D4D8, #D4D4D8);
+  background-repeat: no-repeat, no-repeat;
+  background-position: left center, left center;
+  background-size: var(--liquid-fill, 100%) 100%, 100% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
-/* Stat cards: left accent line + subtle lift on hover */
+html.liquid-ready .liquid-text .liquid-accent {
+  background-image:
+    linear-gradient(90deg, #C4112F, #C4112F),
+    linear-gradient(90deg, #F3D1D8, #F3D1D8);
+  background-repeat: no-repeat, no-repeat;
+  background-position: left center, left center;
+  background-size: var(--liquid-fill, 100%) 100%, 100% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.liquid-accent {
+  color: var(--raj-crimson);
+}
+
+/* 2. Liquid-Fill Vertical & Horizontal Architectural Rails */
+.liquid-rail {
+  position: relative;
+  width: 2px;
+  background-color: var(--raj-border);
+  overflow: hidden;
+  border-radius: 1px;
+}
+
+.liquid-rail::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--raj-crimson);
+  transform: scaleY(var(--rail-fill, 0));
+  transform-origin: top center;
+  will-change: transform;
+}
+
+.liquid-rail-x {
+  position: relative;
+  width: 100%;
+  height: 2px;
+  background-color: var(--raj-border);
+  overflow: hidden;
+  border-radius: 1px;
+}
+
+.liquid-rail-x::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--raj-crimson);
+  transform: scaleX(var(--rail-fill, 0));
+  transform-origin: left center;
+  will-change: transform;
+}
+
+/* 3. Liquid-Sweep Interactive Buttons & Service Cells */
+.btn-liquid,
+.btn-liquid-dark,
+.btn-liquid-outline {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--raj-radius);
+  isolation: isolate;
+  transition: color 0.34s var(--rajtech-ease-liquid), border-color 0.34s var(--rajtech-ease-liquid), transform 0.22s var(--rajtech-ease-spring);
+}
+
+.btn-liquid::before,
+.btn-liquid-dark::before,
+.btn-liquid-outline::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: scaleY(0);
+  transform-origin: bottom center;
+  transition: transform 0.42s var(--rajtech-ease-liquid);
+  will-change: transform;
+}
+
+.btn-liquid {
+  background-color: var(--raj-crimson);
+  border: 1px solid var(--raj-crimson);
+  color: #FFFFFF;
+}
+
+.btn-liquid::before {
+  background-color: var(--raj-ink);
+}
+
+.btn-liquid:hover {
+  color: #FFFFFF;
+  border-color: var(--raj-ink);
+}
+
+.btn-liquid:hover::before {
+  transform: scaleY(1);
+}
+
+.btn-liquid-dark {
+  background-color: var(--raj-ink);
+  border: 1px solid var(--raj-ink);
+  color: #FFFFFF;
+}
+
+.btn-liquid-dark::before {
+  background-color: var(--raj-crimson);
+}
+
+.btn-liquid-dark:hover {
+  color: #FFFFFF;
+  border-color: var(--raj-crimson);
+}
+
+.btn-liquid-dark:hover::before {
+  transform: scaleY(1);
+}
+
+.btn-liquid-outline {
+  background-color: #FFFFFF;
+  border: 1px solid var(--raj-border-strong);
+  color: var(--raj-ink);
+}
+
+.btn-liquid-outline::before {
+  background-color: var(--raj-ink);
+}
+
+.btn-liquid-outline:hover {
+  color: #FFFFFF;
+  border-color: var(--raj-ink);
+}
+
+.btn-liquid-outline:hover::before {
+  transform: scaleY(1);
+}
+
+/* Liquid-Sweep Architectural Cells */
+.cell-liquid {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.cell-liquid::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: var(--raj-crimson);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.42s var(--rajtech-ease-liquid);
+  will-change: transform;
+  z-index: 2;
+}
+
+.cell-liquid::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--raj-crimson-tint);
+  transform: scaleY(0);
+  transform-origin: bottom center;
+  transition: transform 0.45s var(--rajtech-ease-liquid);
+  will-change: transform;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.cell-liquid:hover::before {
+  transform: scaleX(1);
+}
+
+.cell-liquid:hover::after {
+  transform: scaleY(1);
+}
+
+/* Architectural Career Stat Accent */
 .career-stat-card {
   position: relative;
-  transition: box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease;
+  transition: border-color 0.22s ease, background-color 0.22s ease;
 }
 
 .career-stat-card::before {
   content: '';
   position: absolute;
-  top: 20%;
-  bottom: 20%;
+  top: 0;
+  bottom: 0;
   left: 0;
-  width: 3px;
-  border-radius: 0 2px 2px 0;
-  background: #0284C7;
-  opacity: 0;
-  transition: opacity 0.2s ease;
-}
-
-.career-stat-card:hover {
-  box-shadow: 0 4px 16px -4px rgba(2, 132, 199, 0.12);
-  transform: translateY(-2px);
-  border-color: #BAE6FD;
+  width: 2px;
+  background-color: var(--raj-crimson);
+  transform: scaleY(0);
+  transform-origin: bottom center;
+  transition: transform 0.35s var(--rajtech-ease-liquid);
 }
 
 .career-stat-card:hover::before {
-  opacity: 1;
+  transform: scaleY(1);
 }
 
-@keyframes pulseGlow {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.4; transform: scale(1.15); }
-}
-
-.pulse-dot {
-  animation: pulseGlow 2.2s infinite ease-in-out;
-}
-
-/* Navigation & Submenu Styling */
+/* ================= NAVIGATION & SUBMENU STYLING ================= */
 .nav-menu {
   display: flex;
   align-items: center;
-  gap: 1.85rem;
+  gap: 1.75rem;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -145,41 +522,62 @@ body {
 
 .nav-menu li {
   position: relative;
-  padding: 1.25rem 0;
+  padding: 1.1rem 0;
 }
 
 .nav-menu a {
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
   font-weight: 600;
-  color: #475569;
+  color: var(--raj-body);
   text-decoration: none;
-  transition: color 0.2s ease;
+  letter-spacing: -0.01em;
+  transition: color 0.18s ease;
 }
 
 .nav-menu a:hover,
 .nav-menu .current-menu-item > a {
-  color: #0F172A;
+  color: var(--raj-ink);
+}
+
+.nav-menu > li > a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.75rem;
+  height: 1.5px;
+  background-color: var(--raj-crimson);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.28s var(--rajtech-ease-liquid);
+}
+
+.nav-menu > li:hover > a::after,
+.nav-menu > li.current-menu-item > a::after {
+  transform: scaleX(1);
 }
 
 .nav-menu .sub-menu {
   position: absolute;
   top: 100%;
   left: 0;
-  background-color: #ffffff;
-  border: 1px solid #E2E8F0;
-  box-shadow: 0 16px 36px -4px rgba(15, 23, 42, 0.12);
-  border-radius: 0.5rem;
-  min-width: 250px;
-  padding: 0.5rem 0;
+  background-color: #FFFFFF;
+  border: 1px solid var(--raj-border);
+  border-top: 2px solid var(--raj-crimson);
+  box-shadow: 0 18px 36px -12px rgba(8, 7, 7, 0.12);
+  border-radius: var(--raj-radius);
+  min-width: 255px;
+  padding: 0.35rem 0;
   list-style: none;
   opacity: 0;
   visibility: hidden;
-  transform: translateY(8px);
-  transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateY(6px);
+  transition: opacity 0.2s var(--rajtech-ease-spring), transform 0.2s var(--rajtech-ease-spring);
   z-index: 999;
 }
 
-.nav-menu li:hover > .sub-menu {
+.nav-menu li:hover > .sub-menu,
+.nav-menu li:focus-within > .sub-menu {
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
@@ -191,17 +589,19 @@ body {
 
 .nav-menu .sub-menu li a {
   display: block;
-  padding: 0.65rem 1.25rem;
-  font-size: 0.875rem;
+  padding: 0.65rem 1.15rem;
+  font-size: 0.8125rem;
   font-weight: 500;
-  color: #334155;
-  transition: all 0.15s ease;
+  color: var(--raj-body);
+  border-left: 2px solid transparent;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, padding-left 0.18s ease;
 }
 
 .nav-menu .sub-menu li a:hover {
-  background-color: #F8FAFC;
-  color: #0284C7;
-  padding-left: 1.5rem;
+  background-color: var(--raj-surface);
+  color: var(--raj-crimson);
+  border-left-color: var(--raj-crimson);
+  padding-left: 1.35rem;
 }
 
 /* Mobile Nav Drawer */
@@ -211,58 +611,54 @@ body {
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
 }
 
 .mobile-nav-menu a {
-  font-size: 1.05rem;
+  font-size: 0.95rem;
   font-weight: 600;
-  color: #0F172A;
+  color: var(--raj-ink);
   text-decoration: none;
   display: block;
-  padding: 0.5rem 0;
-  border-bottom: 1px solid #F1F5F9;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--raj-border);
+  transition: color 0.15s ease, padding-left 0.15s ease;
 }
 
 .mobile-nav-menu a:hover {
-  color: #0284C7;
+  color: var(--raj-crimson);
+  padding-left: 0.35rem;
 }
 
-/* Contact Form Input Styling */
-.form-input, .form-textarea, .form-select {
+/* ================= RAZOR-SHARP FORM INPUTS ================= */
+.form-input,
+.form-textarea,
+.form-select {
   width: 100%;
-  border-radius: 0.375rem;
-  border: 1px solid #CBD5E1;
-  padding: 0.75rem 1rem;
-  font-size: 0.95rem;
+  border-radius: var(--raj-radius);
+  border: 1px solid var(--raj-border-strong);
+  padding: 0.75rem 0.95rem;
+  font-size: 0.9375rem;
   font-family: inherit;
-  color: #0F172A;
-  background-color: #ffffff;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  color: var(--raj-ink);
+  background-color: #FFFFFF;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
   box-sizing: border-box;
 }
 
-.form-input:focus, .form-textarea:focus, .form-select:focus {
+.form-input::placeholder,
+.form-textarea::placeholder {
+  color: var(--raj-muted);
+}
+
+.form-input:focus,
+.form-textarea:focus,
+.form-select:focus {
   outline: none;
-  border-color: #0284C7;
-  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+  border-color: var(--raj-crimson);
+  box-shadow: 0 0 0 2px rgba(196, 17, 47, 0.14);
 }
 
-/* ================= SCROLL-RESPONSIVE 3D GLASSMORPHISM NAVBAR ================= */
-:root {
-  --rajtech-topbar-h: 0px;
-  --rajtech-navbar-h: 80px;
-  --rajtech-adminbar-h: 0px;
-  --rajtech-ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-@media (min-width: 1024px) {
-  :root {
-    --rajtech-topbar-h: 39px;
-  }
-}
-
-/* WordPress Admin Bar Compatibility */
+/* ================= SCROLL-RESPONSIVE WHITE ARCHITECTURAL NAVBAR ================= */
 .admin-bar {
   --rajtech-adminbar-h: 32px;
 }
@@ -273,7 +669,7 @@ body {
   }
 }
 
-/* Spacer preserves exact document flow height so content never jumps */
+/* Spacer preserves exact document flow height so content never shifts (CLS = 0) */
 .rajtech-header-spacer {
   height: calc(var(--rajtech-topbar-h) + var(--rajtech-navbar-h));
   width: 100%;
@@ -291,8 +687,8 @@ body {
   opacity: 1;
   will-change: transform, opacity;
   transition:
-    transform 400ms var(--rajtech-ease-spring),
-    opacity 380ms var(--rajtech-ease-spring);
+    transform 360ms var(--rajtech-ease-spring),
+    opacity 320ms var(--rajtech-ease-spring);
 }
 
 .rajtech-top-bar.is-hidden {
@@ -301,7 +697,7 @@ body {
   pointer-events: none;
 }
 
-/* Main Navbar — Initial Flat Full-Width State (scrollY = 0) */
+/* Main Navbar — Initial Full-Width Architectural Bar */
 .rajtech-main-navbar {
   position: fixed;
   top: calc(var(--rajtech-topbar-h) + var(--rajtech-adminbar-h));
@@ -312,146 +708,65 @@ body {
   width: 100%;
   max-width: 100%;
   z-index: 50;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.99) 0%, rgba(255, 255, 255, 0.98) 100%);
-  backdrop-filter: blur(0px) saturate(100%);
-  -webkit-backdrop-filter: blur(0px) saturate(100%);
+  background-color: #FFFFFF;
   border: 1px solid transparent;
-  border-bottom-color: #F1F5F9;
+  border-bottom-color: var(--raj-border);
   border-radius: 0px;
-  box-shadow: 0 1px 2px 0 rgba(15, 23, 42, 0.03);
-  transform: perspective(1200px) translate3d(0, 0, 0) scale(1);
-  transform-origin: top center;
-  will-change: width, max-width, top, transform, border-radius, background, box-shadow;
+  box-shadow: none;
+  transform: translate3d(0, 0, 0);
+  will-change: top, width, max-width, border-color, box-shadow;
   transition:
-    width 600ms var(--rajtech-ease-spring),
-    max-width 600ms var(--rajtech-ease-spring),
-    top 580ms var(--rajtech-ease-spring),
-    transform 600ms var(--rajtech-ease-spring),
-    border-radius 600ms var(--rajtech-ease-spring),
-    background 500ms var(--rajtech-ease-spring),
-    backdrop-filter 500ms var(--rajtech-ease-spring),
-    -webkit-backdrop-filter 500ms var(--rajtech-ease-spring),
-    border-color 500ms var(--rajtech-ease-spring),
-    box-shadow 600ms var(--rajtech-ease-spring);
-}
-
-/* Sculpted Glass Rim Overlay (fades in smoothly when floating) */
-.rajtech-main-navbar::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.98) 0%,
-    rgba(255, 255, 255, 0.65) 45%,
-    rgba(226, 232, 240, 0.72) 100%
-  );
-  -webkit-mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
-  opacity: 0;
-  z-index: 1;
-  transition: opacity 520ms var(--rajtech-ease-spring);
+    width 420ms var(--rajtech-ease-spring),
+    max-width 420ms var(--rajtech-ease-spring),
+    top 400ms var(--rajtech-ease-spring),
+    border-radius 380ms var(--rajtech-ease-spring),
+    background-color 320ms ease,
+    border-color 320ms ease,
+    box-shadow 400ms var(--rajtech-ease-spring);
 }
 
 .rajtech-navbar-inner {
   position: relative;
   z-index: 2;
-  transition:
-    padding 550ms var(--rajtech-ease-spring),
-    height 550ms var(--rajtech-ease-spring);
+  transition: height 380ms var(--rajtech-ease-spring), padding 380ms var(--rajtech-ease-spring);
 }
 
-/* Main Navbar — Scrolled Floating Milky-White 3D Glass Capsule */
+/* Main Navbar — Scrolled Precision Architectural Floating Frame (2px radius) */
 .rajtech-main-navbar.is-scrolled {
-  top: calc(18px + var(--rajtech-adminbar-h));
-  width: 90%;
-  max-width: 1500px;
-  border-radius: 24px;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.93) 0%,
-    rgba(250, 251, 253, 0.87) 100%
-  );
-  backdrop-filter: blur(24px) saturate(140%);
-  -webkit-backdrop-filter: blur(24px) saturate(140%);
-  border: 1px solid rgba(255, 255, 255, 0.86);
-  box-shadow:
-    0 24px 48px -14px rgba(15, 23, 42, 0.11),
-    0 8px 20px -6px rgba(15, 23, 42, 0.06),
-    0 0 0 1px rgba(15, 23, 42, 0.05),
-    inset 0 1.5px 0 0 rgba(255, 255, 255, 0.96),
-    inset 0 -1.5px 3px 0 rgba(15, 23, 42, 0.035);
-  transform: perspective(1200px) translate3d(0, 2px, 0) scale(0.996);
-}
-
-.rajtech-main-navbar.is-scrolled::before {
-  opacity: 1;
+  top: calc(10px + var(--rajtech-adminbar-h));
+  width: calc(100% - 24px);
+  max-width: 1280px;
+  border-radius: 2px;
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--raj-border);
+  box-shadow: 0 12px 32px -12px rgba(8, 7, 7, 0.1), 0 2px 6px -2px rgba(8, 7, 7, 0.05);
 }
 
 .rajtech-main-navbar.is-scrolled .rajtech-navbar-inner {
-  height: 4.5rem;
+  height: 4.25rem;
 }
 
-/* Subtle nav link & CTA refinement inside floating capsule */
 .rajtech-main-navbar.is-scrolled .nav-menu {
-  gap: clamp(1rem, 1.45vw, 1.75rem);
-}
-
-.rajtech-main-navbar.is-scrolled #rajtechbd-navbar-schedule-btn,
-.rajtech-main-navbar.is-scrolled a[href*="wa.me"] {
-  border-radius: 10px;
-}
-
-.rajtech-main-navbar.is-scrolled .nav-menu .sub-menu {
-  background-color: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(22px) saturate(140%);
-  -webkit-backdrop-filter: blur(22px) saturate(140%);
-  border: 1px solid rgba(226, 232, 240, 0.85);
-  box-shadow:
-    0 20px 40px -12px rgba(15, 23, 42, 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  border-radius: 14px;
-}
-
-/* Tablet & Mobile Responsive Floating Capsule */
-@media (max-width: 1023px) {
-  .rajtech-main-navbar.is-scrolled {
-    top: calc(16px + var(--rajtech-adminbar-h));
-    width: 92%;
-    border-radius: 22px;
-  }
+  gap: clamp(1rem, 1.35vw, 1.65rem);
 }
 
 @media (max-width: 639px) {
   .rajtech-main-navbar.is-scrolled {
-    top: calc(14px + var(--rajtech-adminbar-h));
-    width: 94%;
-    border-radius: 20px;
+    top: calc(8px + var(--rajtech-adminbar-h));
+    width: calc(100% - 16px);
+    border-radius: 2px;
   }
 
   .rajtech-main-navbar.is-scrolled .rajtech-navbar-inner {
-    height: 4rem;
+    height: 3.85rem;
     padding-left: 1rem;
     padding-right: 1rem;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .rajtech-top-bar,
-  .rajtech-main-navbar,
-  .rajtech-main-navbar::before,
-  .rajtech-navbar-inner {
-    transition-duration: 0.01ms !important;
-  }
-}
-
-/* Accessibility: Hide Screen Reader Text */
+/* ================= ACCESSIBILITY & REDUCED MOTION ================= */
 .screen-reader-text {
   border: 0;
   clip: rect(1px, 1px, 1px, 1px);
@@ -465,7 +780,45 @@ body {
   word-wrap: normal !important;
 }
 
-/* WordPress Pagination (Prevents 'Next ->' text wrapping into two lines) */
+@media (prefers-reduced-motion: reduce) {
+  .rajtech-top-bar,
+  .rajtech-main-navbar,
+  .rajtech-navbar-inner,
+  .reveal,
+  .btn-liquid::before,
+  .btn-liquid-dark::before,
+  .btn-liquid-outline::before,
+  .cell-liquid::before,
+  .cell-liquid::after {
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  html.liquid-ready .liquid-text,
+  html.liquid-ready .liquid-text .liquid-accent {
+    background-size: 100% 100%, 100% 100% !important;
+  }
+
+  .liquid-rail::after {
+    transform: scaleY(1) !important;
+  }
+
+  .liquid-rail-x::after {
+    transform: scaleX(1) !important;
+  }
+
+  .hero-mesh-orb,
+  .hero-ambient-light {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+/* ================= WORDPRESS PAGINATION ================= */
 .pagination {
   display: flex;
   align-items: center;
@@ -479,7 +832,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
+  gap: 0.375rem;
   flex-wrap: wrap;
 }
 
@@ -487,36 +840,34 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 2.75rem;
+  min-width: 2.5rem;
   width: auto;
-  height: 2.75rem;
+  height: 2.5rem;
   padding: 0 0.85rem;
-  border-radius: 0.375rem;
-  border: 1px solid #CBD5E1;
-  background-color: #ffffff;
-  color: #0F172A;
+  border-radius: var(--raj-radius);
+  border: 1px solid var(--raj-border);
+  background-color: #FFFFFF;
+  color: var(--raj-ink);
+  font-family: var(--raj-font-mono);
   font-weight: 600;
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   text-decoration: none;
   white-space: nowrap;
   line-height: 1;
-  transition: all 0.2s ease;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
 }
 
 .pagination .page-numbers.prev,
 .pagination .page-numbers.next {
-  padding: 0 1.25rem;
+  padding: 0 1.1rem;
   font-weight: 700;
-  letter-spacing: 0.01em;
 }
 
 .pagination .page-numbers:hover,
 .pagination .page-numbers.current {
-  background-color: #0B1528;
-  color: #ffffff;
-  border-color: #0B1528;
-  box-shadow: 0 4px 12px rgba(11, 21, 40, 0.15);
+  background-color: var(--raj-ink);
+  color: #FFFFFF;
+  border-color: var(--raj-ink);
 }
 
 /* Elementor Full Width Canvas & Container Compatibility */
@@ -534,95 +885,123 @@ html, body {
   max-width: 100vw;
 }
 
-/* Smooth Horizontal Touch Scrolling for Data Tables on Mobile & Tablet */
 .overflow-x-auto {
   -webkit-overflow-scrolling: touch;
 }
 
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ================= FLOATING WHATSAPP SUPPORT (FIXED BOTTOM-RIGHT) ================= */
+.rajtech-whatsapp-float {
+  position: fixed !important;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  left: auto;
+  z-index: 9990;
+}
+
+.rajtech-whatsapp-float a {
+  box-shadow: 0 10px 26px -6px rgba(37, 211, 102, 0.45), 0 4px 10px -2px rgba(8, 7, 7, 0.14);
+}
+
+.rajtech-whatsapp-float a:hover {
+  box-shadow: 0 14px 32px -6px rgba(37, 211, 102, 0.58), 0 6px 14px -2px rgba(8, 7, 7, 0.18);
+}
+
 /* ================= MOBILE VIEW OPTIMIZATIONS (< 768px) ================= */
 @media (max-width: 767px) {
-  /* Forms: Ensure 16px font-size to prevent iOS Safari auto-zoom on focus */
-  .form-input, .form-textarea, .form-select {
+  .form-input,
+  .form-textarea,
+  .form-select {
     font-size: 16px !important;
   }
 
-  /* Prevent long title overflows */
   h1, h2, h3 {
     word-break: break-word;
     overflow-wrap: break-word;
   }
 
-  /* Navbar: Keep header height compact on phones */
-  header .max-w-\[1280px\] {
-    height: 4.25rem;
+  header .rajtech-navbar-inner {
+    height: 4.1rem;
     padding-left: 1rem;
     padding-right: 1rem;
   }
 
-  /* Floating WhatsApp button safe area on modern phones with home indicator */
+  .rajtech-whatsapp-float,
   aside[aria-label="WhatsApp Quick Support"] {
     bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
     right: 1rem;
-  }
-
-  /* Hero & Section padding adjustments */
-  section {
-    padding-left: 0.25rem;
-    padding-right: 0.25rem;
+    left: auto;
   }
 }
 
 /* ================= TABLET VIEW OPTIMIZATIONS (768px - 1023px) ================= */
 @media (min-width: 768px) and (max-width: 1023px) {
-  /* Tablet Navigation Drawer & spacing */
   .nav-menu {
     gap: 1.25rem;
   }
-  
-  /* Bento grid balanced proportions on iPads and tablets */
-  .lg\:grid-cols-12 {
-    gap: 2rem;
-  }
 }
 
-/* ================= YOUTUBE-STYLE TOP NAVIGATION PROGRESS BAR ================= */
+/* ================= SILKY GPU-COMPOSITED YOUTUBE TOP PROGRESS BAR ================= */
 #rajtech-top-progress {
   position: fixed;
   top: 0;
   left: 0;
-  width: 0%;
+  width: 100%;
   height: 2.5px;
-  background: #FF0000; /* Pure Minimalistic YouTube Solid Red */
   z-index: 10000000;
   pointer-events: none;
   opacity: 0;
-  transform: translate3d(0, 0, 0);
-  transition: width 0.32s cubic-bezier(0.1, 0.45, 0.1, 1), opacity 0.25s ease-out;
-  will-change: width, opacity;
+  overflow: visible;
+  will-change: opacity;
+  transition: opacity 220ms ease-out;
 }
 
 #rajtech-top-progress.active {
-  opacity: 1 !important;
-}
-
-#rajtech-top-progress.completing {
-  width: 100% !important;
-  opacity: 1 !important;
-  transition: width 0.18s cubic-bezier(0, 0, 0.2, 1), opacity 0.25s ease 0.15s;
+  opacity: 1;
 }
 
 #rajtech-top-progress.fade-out {
-  opacity: 0 !important;
+  opacity: 0;
+}
+
+.rajtech-top-nav-fill {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #C4112F 0%, #DF1233 78%, #FF0000 100%);
+  transform-origin: left center;
+  transform: scaleX(var(--nav-progress, 0));
+  will-change: transform;
+}
+
+#rajtech-top-progress.completing .rajtech-top-nav-fill {
+  transform: scaleX(1) !important;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .rajtech-top-nav-glow {
   position: absolute;
-  top: 0;
-  right: 0;
-  width: 100px;
-  height: 100%;
-  box-shadow: 0 0 10px #FF0000, 0 0 4px #FF0000;
-  opacity: 0.95;
+  top: -1px;
+  left: 0;
+  width: 84px;
+  height: 4.5px;
+  background: linear-gradient(90deg, rgba(196, 17, 47, 0) 0%, rgba(255, 0, 0, 0.85) 85%, #FFFFFF 100%);
+  box-shadow: 0 0 12px rgba(255, 0, 0, 0.7), 0 0 4px rgba(196, 17, 47, 0.9);
+  transform: translate3d(calc(var(--nav-progress, 0) * 100vw - 84px), 0, 0);
+  will-change: transform;
+  pointer-events: none;
+}
+
+#rajtech-top-progress.completing .rajtech-top-nav-glow {
+  transform: translate3d(calc(100vw - 84px), 0, 0) !important;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Instant CSS skip to prevent preloader flash on revisit */
@@ -705,4 +1084,338 @@ html.rajtech-session-active #rajtech-preloader {
   transition: width 0.32s cubic-bezier(0.1, 0.45, 0.1, 1);
 }
 
+/* ================= NESTAPI FRAMEWORK PAGE COMPONENTS ================= */
+.nestapi-inline-code {
+  font-family: var(--raj-font-mono);
+  font-size: 0.85em;
+  background-color: var(--raj-surface-alt);
+  color: var(--raj-ink);
+  border: 1px solid var(--raj-border);
+  border-radius: var(--raj-radius);
+  padding: 0.1rem 0.35rem;
+}
 
+.nestapi-install-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.6rem 0.75rem 0.6rem 0.95rem;
+  background-color: var(--raj-surface);
+  border: 1px solid var(--raj-border);
+  border-radius: var(--raj-radius);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.nestapi-install-cmd-wrap {
+  min-width: 0;
+}
+
+.nestapi-install-bar:hover {
+  border-color: var(--raj-ink);
+  background-color: #FFFFFF;
+}
+
+.nestapi-copy-btn {
+  flex-shrink: 0;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--raj-radius);
+  border: 1px solid var(--raj-border-strong);
+  background-color: #FFFFFF;
+  color: var(--raj-ink);
+  font-family: var(--raj-font-mono);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.nestapi-copy-btn:hover,
+.nestapi-copy-btn.is-copied {
+  background-color: var(--raj-ink);
+  border-color: var(--raj-ink);
+  color: #FFFFFF;
+}
+
+.nestapi-copy-btn.is-copied {
+  background-color: var(--raj-crimson);
+  border-color: var(--raj-crimson);
+}
+
+/* Architectural Obsidian Code Window */
+.nestapi-code-window {
+  background-color: #080707;
+  border: 1px solid #27272A;
+  border-top: 2px solid var(--raj-crimson);
+  border-radius: var(--raj-radius);
+  overflow: hidden;
+  box-shadow: 0 18px 40px -20px rgba(8, 7, 7, 0.28);
+}
+
+.nestapi-code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.8rem 1.15rem;
+  background-color: #141313;
+  border-bottom: 1px solid #27272A;
+}
+
+.nestapi-code-copy-btn {
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--raj-radius);
+  border: 1px solid #27272A;
+  background-color: #080707;
+  color: #D4D4D8;
+  font-family: var(--raj-font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.nestapi-code-copy-btn:hover {
+  border-color: #FFFFFF;
+  color: #FFFFFF;
+}
+
+.nestapi-code-copy-btn.is-copied {
+  background-color: var(--raj-crimson);
+  border-color: var(--raj-crimson);
+  color: #FFFFFF;
+}
+
+.nestapi-code-pre {
+  margin: 0;
+  padding: 1.25rem 1.35rem;
+  overflow-x: auto;
+  font-family: var(--raj-font-mono);
+  font-size: 0.785rem;
+  line-height: 1.72;
+  color: #E4E4E7;
+  background-color: #080707;
+  -webkit-overflow-scrolling: touch;
+}
+
+.nestapi-code-pre code {
+  font-family: inherit;
+  white-space: pre;
+}
+
+.nestapi-code-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1.15rem;
+  background-color: #141313;
+  border-top: 1px solid #27272A;
+}
+
+/* Syntax Token Colors (Disciplined Obsidian + Crimson Contrast Palette) */
+.nt-kw { color: #FB7185; font-weight: 600; }
+.nt-dec { color: #FCA5A5; }
+.nt-cls { color: #FFFFFF; font-weight: 600; }
+.nt-fn { color: #93C5FD; }
+.nt-str { color: #86EFAC; }
+.nt-num { color: #FDE68A; }
+.nt-self { color: #A1A1AA; }
+
+/* Architectural Blueprint Diagrams */
+.nestapi-layer-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.nestapi-layer-node {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.85rem 1rem;
+  background-color: var(--raj-surface);
+  border: 1px solid var(--raj-border);
+  border-left: 2px solid var(--raj-ink);
+  border-radius: var(--raj-radius);
+}
+
+.nestapi-layer-node--accent {
+  border-left-color: var(--raj-crimson);
+  background-color: #FFFFFF;
+}
+
+.nestapi-layer-arrow {
+  text-align: center;
+  font-family: var(--raj-font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--raj-crimson);
+  line-height: 1;
+}
+
+.nestapi-pipeline-step,
+.nestapi-cli-step {
+  padding: 0.9rem 1rem;
+  background-color: var(--raj-surface);
+  border: 1px solid var(--raj-border);
+  border-radius: var(--raj-radius);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.nestapi-pipeline-step:hover,
+.nestapi-cli-step:hover {
+  border-color: var(--raj-ink);
+  background-color: #FFFFFF;
+}
+
+.nestapi-tree-row {
+  padding: 0.9rem 1rem;
+  background-color: var(--raj-surface);
+  border: 1px solid var(--raj-border);
+  border-left: 2px solid var(--raj-border-strong);
+  border-radius: var(--raj-radius);
+}
+
+.nestapi-tree-row--root {
+  background-color: #FFFFFF;
+  border-left-color: var(--raj-crimson);
+}
+
+/* Interactive Capability Filter Tabs */
+.nestapi-cap-tab {
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--raj-radius);
+  border: 1px solid var(--raj-border);
+  background-color: #FFFFFF;
+  color: var(--raj-body);
+  font-family: var(--raj-font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.nestapi-cap-tab:hover {
+  border-color: var(--raj-ink);
+  color: var(--raj-ink);
+}
+
+.nestapi-cap-tab.is-active {
+  background-color: var(--raj-ink);
+  border-color: var(--raj-ink);
+  color: #FFFFFF;
+}
+
+/* Framework Comparison Matrix Table */
+.nestapi-matrix-table {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.nestapi-matrix-table thead th {
+  padding: 1rem 1.15rem;
+  font-family: var(--raj-font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--raj-muted);
+  background-color: var(--raj-surface);
+  border-bottom: 1px solid var(--raj-border);
+}
+
+.nestapi-matrix-table tbody td {
+  padding: 0.9rem 1.15rem;
+  font-size: 0.84rem;
+  border-bottom: 1px solid var(--raj-border);
+  vertical-align: middle;
+}
+
+.nestapi-matrix-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.nestapi-matrix-table tbody tr:hover td {
+  background-color: var(--raj-surface);
+}
+
+.nestapi-matrix-table .nestapi-col-highlight {
+  background-color: rgba(196, 17, 47, 0.035);
+  border-left: 1px solid rgba(196, 17, 47, 0.18);
+  border-right: 1px solid rgba(196, 17, 47, 0.18);
+}
+
+.nestapi-matrix-table thead th.nestapi-col-highlight {
+  color: var(--raj-crimson);
+  background-color: #FFFFFF;
+  border-top: 2px solid var(--raj-crimson);
+}
+
+@media (max-width: 639px) {
+  .nestapi-code-pre {
+    padding: 1rem;
+    font-size: 0.72rem;
+  }
+}
+
+/* ================= UNIFORM CENTERED IMAGE FRAMES ================= */
+/* Guarantees consistent fixed framing and centered cropping from the middle
+   regardless of source photo aspect ratio or WordPress/Elementor img resets. */
+.raj-media-frame,
+.raj-team-photo-frame,
+.raj-portrait-frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--raj-surface-alt);
+}
+
+.raj-team-photo-frame {
+  height: 300px;
+}
+
+@media (min-width: 640px) {
+  .raj-team-photo-frame {
+    height: 320px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .raj-team-photo-frame {
+    height: 340px;
+  }
+}
+
+.raj-portrait-frame {
+  aspect-ratio: 4 / 5;
+  height: auto;
+}
+
+.raj-media-frame > img,
+.raj-team-photo-frame > img,
+.raj-portrait-frame > img {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  object-fit: cover !important;
+  object-position: center center !important;
+  display: block;
+}
+
+.site-main img.object-cover {
+  object-fit: cover !important;
+  object-position: center center !important;
+}

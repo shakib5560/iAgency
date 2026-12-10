@@ -15,138 +15,140 @@ if ( ! $blog_url ) {
 }
 ?>
 
+<main id="primary" class="site-main">
+
   <?php while ( have_posts() ) : the_post(); ?>
 
-    <!-- Article Header Banner -->
-    <section class="bg-[#0B1528] py-16 lg:py-20 text-white border-b border-[#1E3352] bg-grid-pattern-dark relative">
-      <div class="max-w-[960px] mx-auto px-6 relative z-10">
+    <!-- Pure White Google-Research-Style Editorial Article Header -->
+    <section class="bg-white py-14 lg:py-20 border-b border-[#E4E4E7]">
+      <div class="max-w-[820px] mx-auto px-6">
         
         <!-- Breadcrumbs -->
-        <nav class="flex items-center gap-2 text-xs font-mono-tag text-[#94A3B8] mb-6" aria-label="Breadcrumb">
-          <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="hover:text-white transition-colors">Home</a>
+        <nav class="flex items-center gap-2 text-xs font-mono-tag text-[#71717A] mb-7" aria-label="Breadcrumb">
+          <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="hover:text-[#080707] transition-colors">Home</a>
           <span>/</span>
-          <a href="<?php echo esc_url( $blog_url ); ?>" class="hover:text-white transition-colors">Engineering Insights</a>
+          <a href="<?php echo esc_url( $blog_url ); ?>" class="hover:text-[#080707] transition-colors">Engineering Insights</a>
           <span>/</span>
-          <span class="text-[#38BDF8] truncate max-w-[300px]"><?php the_title(); ?></span>
+          <span class="text-[#C4112F] font-semibold truncate max-w-[300px]"><?php the_title(); ?></span>
         </nav>
 
-        <div class="flex flex-wrap items-center gap-3 mb-4">
-          <span class="px-3 py-1 rounded-full bg-[#132238] border border-[#1E3352] text-[#F59E0B] text-xs font-mono-tag font-bold uppercase">
+        <div class="flex flex-wrap items-center gap-3 mb-5">
+          <span class="px-2.5 py-1 rounded-[2px] bg-[#C4112F]/[0.06] border border-[#C4112F]/20 text-[#C4112F] text-[11px] font-mono-tag font-bold uppercase tracking-wider">
             <?php
             $cats = get_the_category();
             echo ! empty( $cats ) ? esc_html( $cats[0]->name ) : 'Technical Architecture';
             ?>
           </span>
-          <span class="text-xs font-mono-tag text-[#94A3B8]">
-            ⏱ <?php echo esc_html( rajtechbd_get_reading_time() ); ?>
+          <span class="text-xs font-mono-tag text-[#71717A]">
+            <?php echo esc_html( rajtechbd_get_reading_time() ); ?>
           </span>
         </div>
 
-        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-[1.18] mb-6">
+        <h1 class="text-3xl sm:text-4xl lg:text-[46px] font-extrabold text-[#080707] tracking-[-0.03em] leading-[1.12] mb-7">
           <?php the_title(); ?>
         </h1>
 
         <!-- Author & Date Meta -->
-        <div class="flex items-center gap-4 pt-4 border-t border-[#1E3352]/70 text-xs font-mono-tag text-[#94A3B8]">
-          <div class="flex items-center gap-2">
-            <span class="w-7 h-7 rounded-full bg-[#0284C7] text-white flex items-center justify-center font-bold">R</span>
-            <span class="text-white font-semibold"><?php the_author(); ?></span>
+        <div class="flex flex-wrap items-center gap-4 pt-5 border-t border-[#E4E4E7] text-xs font-mono-tag text-[#71717A]">
+          <div class="flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-[2px] bg-[#080707] text-white flex items-center justify-center font-bold text-xs">R</span>
+            <span class="text-[#080707] font-bold"><?php the_author(); ?></span>
           </div>
-          <span>•</span>
+          <span class="text-[#D4D4D8]">/</span>
           <time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>"><?php echo esc_html( get_the_date( 'F j, Y' ) ); ?></time>
-          <span>•</span>
+          <span class="text-[#D4D4D8]">/</span>
           <span>RajTech BD Ltd. Engineering Labs</span>
         </div>
 
       </div>
     </section>
 
-    <!-- Main Article Body -->
-    <article id="post-<?php the_ID(); ?>" <?php post_class( 'py-16 lg:py-20 bg-white' ); ?>>
-      <div class="max-w-[960px] mx-auto px-6">
+    <!-- Main Article Body (Optimal 68ch Reading Measure) -->
+    <article id="post-<?php the_ID(); ?>" <?php post_class( 'py-14 lg:py-20 bg-white' ); ?>>
+      <div class="max-w-[820px] mx-auto px-6">
 
         <!-- Featured Image -->
         <?php if ( has_post_thumbnail() ) : ?>
-          <div class="mb-12 rounded-2xl overflow-hidden border border-[#E2E8F0] shadow-md max-h-[520px]">
-            <?php the_post_thumbnail( 'large', array( 'class' => 'w-full h-full object-cover' ) ); ?>
+          <div class="mb-12 rounded-[2px] overflow-hidden border border-[#E4E4E7] max-h-[500px] bg-[#F4F4F5]">
+            <?php the_post_thumbnail( 'large', array( 'class' => 'w-full h-full object-cover', 'decoding' => 'async', 'fetchpriority' => 'high' ) ); ?>
           </div>
         <?php endif; ?>
 
-        <!-- Key Takeaways Callout Box -->
+        <!-- Executive Summary Callout (2px Left Crimson Rule) -->
         <?php if ( has_excerpt() ) : ?>
-          <div class="bg-[#F8FAFC] border-l-4 border-[#0284C7] p-6 rounded-r-xl mb-10 shadow-xs">
-            <span class="text-xs font-mono-tag font-bold text-[#0284C7] uppercase tracking-wider block mb-1">
+          <div class="bg-[#FAFAFA] border border-[#E4E4E7] border-l-2 border-l-[#C4112F] p-6 rounded-r-[2px] mb-10">
+            <span class="text-[11px] font-mono-tag font-bold text-[#C4112F] uppercase tracking-[0.12em] block mb-1.5">
               EXECUTIVE BRIEF &amp; ARCHITECTURAL SUMMARY
             </span>
-            <p class="text-base text-[#334155] leading-relaxed m-0 font-medium">
+            <p class="text-base text-[#080707] leading-relaxed m-0 font-medium">
               <?php echo get_the_excerpt(); ?>
             </p>
           </div>
         <?php endif; ?>
 
-        <!-- Formatted Gutenberg Block Content -->
-        <div class="entry-content text-[17px] leading-[1.8] text-[#334155]">
+        <!-- Formatted Gutenberg Block Content (68ch Optimal Measure) -->
+        <div class="entry-content max-w-[68ch] text-[17px] leading-[1.82] text-[#323232]">
           <?php
           the_content();
 
           wp_link_pages( array(
-              'before' => '<div class="page-links mt-8 pt-4 border-t border-[#E2E8F0]"><span class="font-bold mr-2">' . esc_html__( 'Pages:', 'rajtechbd' ) . '</span>',
+              'before' => '<div class="page-links mt-8 pt-4 border-t border-[#E4E4E7]"><span class="font-bold mr-2">' . esc_html__( 'Pages:', 'rajtechbd' ) . '</span>',
               'after'  => '</div>',
           ) );
           ?>
         </div>
 
-        <!-- Post Tags & Share -->
-        <div class="mt-12 pt-6 border-t border-[#E2E8F0] flex flex-wrap justify-between items-center gap-4">
-          <div class="text-xs font-mono-tag text-[#64748B]">
-            <?php the_tags( '<span class="font-bold text-[#0F172A] uppercase mr-2">Architectural Tags:</span> ', ', ' ); ?>
+        <!-- Post Tags & Publication Metadata -->
+        <div class="mt-12 pt-6 border-t border-[#E4E4E7] flex flex-wrap justify-between items-center gap-4">
+          <div class="text-xs font-mono-tag text-[#71717A]">
+            <?php the_tags( '<span class="font-bold text-[#080707] uppercase mr-2">Architectural Tags:</span> ', ' / ' ); ?>
           </div>
-          <div class="text-xs font-mono-tag text-[#0284C7] font-bold">
-            Published by RajTech BD Ltd. • Dhaka-1229
+          <div class="text-xs font-mono-tag text-[#C4112F] font-bold">
+            Published by RajTech BD Ltd. &bull; Dhaka-1229
           </div>
         </div>
 
         <!-- Author Box -->
-        <div class="mt-10 p-6 sm:p-8 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] flex flex-col sm:flex-row items-center sm:items-start gap-6">
-          <div class="w-16 h-16 rounded-xl bg-[#0B1528] text-white flex items-center justify-center font-mono-tag font-bold text-2xl flex-shrink-0 shadow-sm">
+        <div class="mt-10 p-6 sm:p-8 rounded-[2px] bg-[#FAFAFA] border border-[#E4E4E7] flex flex-col sm:flex-row items-start gap-6">
+          <div class="w-14 h-14 rounded-[2px] bg-[#080707] text-white flex items-center justify-center font-mono-tag font-bold text-xl flex-shrink-0">
             R
           </div>
           <div>
-            <div class="flex items-center gap-2 mb-1">
-              <h3 class="text-lg font-bold text-[#0F172A]"><?php the_author(); ?></h3>
-              <span class="text-[11px] font-mono-tag px-2 py-0.5 rounded bg-[#BAE6FD] text-[#0284C7] font-bold">Principal Systems Team</span>
+            <div class="flex flex-wrap items-center gap-2.5 mb-2">
+              <h3 class="text-lg font-extrabold text-[#080707] m-0"><?php the_author(); ?></h3>
+              <span class="text-[10.5px] font-mono-tag px-2 py-0.5 rounded-[2px] bg-white border border-[#E4E4E7] text-[#C4112F] font-bold uppercase">Principal Systems Team</span>
             </div>
-            <p class="text-sm text-[#475569] leading-relaxed mb-3">
-              Senior engineering, modern web, and AI systems architect at <strong>RajTech BD Ltd.</strong> Operating in Kuril, Vatara, Dhaka-1229, specializing in high-concurrency ERP backends, headless commerce, and autonomous machine learning workflows.
+            <p class="text-sm text-[#323232] leading-relaxed mb-3">
+              Senior engineering, modern web, and AI systems architect at <strong class="text-[#080707]">RajTech BD Ltd.</strong> Operating in Kuril, Vatara, Dhaka-1229, specializing in high-concurrency ERP backends, headless commerce, and autonomous machine learning workflows.
             </p>
-            <a href="<?php echo $contact_url; ?>" class="text-xs font-bold text-[#0284C7] hover:underline inline-flex items-center gap-1 font-mono-tag">
-              Connect With Engineering Leads →
+            <a href="<?php echo $contact_url; ?>" class="text-xs font-bold text-[#C4112F] hover:text-[#9E0D25] inline-flex items-center gap-1 font-mono-tag">
+              Connect With Engineering Leads &rarr;
             </a>
           </div>
         </div>
 
         <!-- Previous / Next Navigation -->
-        <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 gap-4 border-t border-[#E2E8F0] pt-8">
-          <div class="p-4 rounded-lg border border-[#F1F5F9] hover:border-[#CBD5E1] transition-colors">
-            <span class="text-xs font-mono-tag text-[#64748B] block mb-1">← Previous Article</span>
-            <div class="font-bold text-sm text-[#0F172A]"><?php previous_post_link( '%link', '%title' ); ?></div>
+        <div class="mt-12 swiss-grid grid-cols-1 sm:grid-cols-2 rounded-[2px]">
+          <div class="p-5 bg-white hover:bg-[#FAFAFA] transition-colors">
+            <span class="text-[11px] font-mono-tag text-[#71717A] uppercase block mb-1">&larr; Previous Article</span>
+            <div class="font-bold text-sm text-[#080707]"><?php previous_post_link( '%link', '%title' ); ?></div>
           </div>
-          <div class="p-4 rounded-lg border border-[#F1F5F9] hover:border-[#CBD5E1] transition-colors text-right">
-            <span class="text-xs font-mono-tag text-[#64748B] block mb-1">Next Article →</span>
-            <div class="font-bold text-sm text-[#0F172A]"><?php next_post_link( '%link', '%title' ); ?></div>
+          <div class="p-5 bg-white hover:bg-[#FAFAFA] transition-colors sm:text-right">
+            <span class="text-[11px] font-mono-tag text-[#71717A] uppercase block mb-1">Next Article &rarr;</span>
+            <div class="font-bold text-sm text-[#080707]"><?php next_post_link( '%link', '%title' ); ?></div>
           </div>
         </div>
 
         <!-- Related Technical Publications -->
         <?php
-        $orig_post = $post;
+        $orig_post  = $post;
         $categories = get_the_category( $post->ID );
         if ( $categories ) {
             $category_ids = array();
             foreach ( $categories as $individual_category ) {
                 $category_ids[] = $individual_category->term_id;
             }
-            $related_args = array(
+            $related_args  = array(
                 'category__in'   => $category_ids,
                 'post__not_in'   => array( $post->ID ),
                 'posts_per_page' => 2,
@@ -155,23 +157,23 @@ if ( ! $blog_url ) {
             $related_query = new WP_Query( $related_args );
             if ( $related_query->have_posts() ) :
                 ?>
-                <div class="mt-16 pt-12 border-t border-[#E2E8F0]">
-                  <h3 class="text-2xl font-bold text-[#0F172A] mb-8">Related Technical Publications</h3>
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div class="mt-16 pt-12 border-t border-[#E4E4E7]">
+                  <h3 class="text-2xl font-extrabold text-[#080707] mb-7">Related Technical Publications</h3>
+                  <div class="swiss-grid grid-cols-1 sm:grid-cols-2 rounded-[2px]">
                     <?php
                     while ( $related_query->have_posts() ) :
                         $related_query->the_post();
                         ?>
-                        <article class="bg-[#F8FAFC] p-6 rounded-xl border border-[#E2E8F0] hover-lift flex flex-col justify-between">
+                        <article class="cell-liquid bg-white p-6 flex flex-col justify-between">
                           <div>
-                            <span class="text-xs font-mono-tag text-[#0284C7] font-semibold block mb-2"><?php echo get_the_date(); ?></span>
-                            <h4 class="text-base font-bold text-[#0F172A] mb-2 leading-snug">
-                              <a href="<?php the_permalink(); ?>" class="hover:text-[#0284C7] transition-colors"><?php the_title(); ?></a>
+                            <span class="text-[11px] font-mono-tag text-[#71717A] font-semibold block mb-2"><?php echo get_the_date(); ?></span>
+                            <h4 class="text-base font-extrabold text-[#080707] mb-2 leading-snug">
+                              <a href="<?php the_permalink(); ?>" class="hover:text-[#C4112F] transition-colors"><?php the_title(); ?></a>
                             </h4>
-                            <p class="text-xs text-[#475569] leading-relaxed mb-4"><?php echo wp_trim_words( get_the_excerpt(), 18 ); ?></p>
+                            <p class="text-xs text-[#323232] leading-relaxed mb-4"><?php echo wp_trim_words( get_the_excerpt(), 18 ); ?></p>
                           </div>
-                          <a href="<?php the_permalink(); ?>" class="text-xs font-bold text-[#0284C7] hover:underline inline-flex items-center gap-1 font-mono-tag">
-                            Read Article →
+                          <a href="<?php the_permalink(); ?>" class="text-xs font-bold text-[#C4112F] hover:text-[#9E0D25] inline-flex items-center gap-1 font-mono-tag">
+                            Read Article &rarr;
                           </a>
                         </article>
                         <?php
@@ -197,17 +199,21 @@ if ( ! $blog_url ) {
     </article>
 
     <!-- Consultation CTA -->
-    <section class="py-16 bg-[#F8FAFC] border-t border-[#E2E8F0]">
-      <div class="max-w-[960px] mx-auto px-6 text-center">
-        <h3 class="text-2xl font-extrabold text-[#0F172A] mb-3">Need to Architect a Similar System?</h3>
-        <p class="text-sm text-[#475569] max-w-lg mx-auto mb-6">Consult with our senior software and AI engineers in Kuril, Vatara, Dhaka.</p>
-        <a href="<?php echo $contact_url; ?>" class="px-7 py-3.5 rounded-[6px] bg-[#F59E0B] text-[#0F172A] font-bold text-sm hover:bg-[#d97706] hover-lift transition-all inline-block">
-          Schedule Technical Consultation
-        </a>
+    <section class="py-16 bg-[#FAFAFA] border-t border-[#E4E4E7]">
+      <div class="max-w-[820px] mx-auto px-6">
+        <div class="bg-white border border-[#E4E4E7] border-t-2 border-t-[#C4112F] rounded-[2px] p-10 text-center">
+          <h3 class="text-2xl font-extrabold text-[#080707] mb-3">Need to Architect a Similar System?</h3>
+          <p class="text-sm text-[#323232] max-w-lg mx-auto mb-6">Consult with our senior software and AI engineers in Kuril, Vatara, Dhaka.</p>
+          <a href="<?php echo $contact_url; ?>" data-open-meeting-modal class="btn-liquid px-7 py-3.5 rounded-[2px] font-bold text-sm inline-block">
+            <span>Schedule Technical Consultation</span>
+          </a>
+        </div>
       </div>
     </section>
 
   <?php endwhile; ?>
+
+</main>
 
 <?php
 get_footer();

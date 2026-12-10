@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly
 }
 
-define( 'RAJTECHBD_VERSION', '1.2.2' );
+define( 'RAJTECHBD_VERSION', '2.0.4' );
 define( 'RAJTECHBD_DIR', get_template_directory() );
 define( 'RAJTECHBD_URI', get_template_directory_uri() );
 
@@ -57,37 +57,37 @@ function rajtechbd_setup() {
     add_theme_support( 'elementor' );
     add_theme_support( 'elementor-pro' );
 
-    // Custom color palette for Gutenberg
+    // Custom color palette for Gutenberg (Logo-Derived White-Canvas System)
     add_theme_support( 'editor-color-palette', array(
         array(
-            'name'  => esc_html__( 'RajTech Navy Dark', 'rajtechbd' ),
-            'slug'  => 'raj-navy',
-            'color' => '#0B1528',
+            'name'  => esc_html__( 'RajTech Deep Obsidian', 'rajtechbd' ),
+            'slug'  => 'raj-obsidian',
+            'color' => '#080707',
         ),
         array(
-            'name'  => esc_html__( 'RajTech Navy Card', 'rajtechbd' ),
-            'slug'  => 'raj-navy-card',
-            'color' => '#132238',
+            'name'  => esc_html__( 'RajTech Charcoal Ink', 'rajtechbd' ),
+            'slug'  => 'raj-charcoal',
+            'color' => '#323232',
         ),
         array(
-            'name'  => esc_html__( 'RajTech Slate Dark', 'rajtechbd' ),
-            'slug'  => 'raj-slate-dark',
-            'color' => '#0F172A',
+            'name'  => esc_html__( 'RajTech Muted Slate', 'rajtechbd' ),
+            'slug'  => 'raj-muted',
+            'color' => '#71717A',
         ),
         array(
-            'name'  => esc_html__( 'RajTech Brand Accent', 'rajtechbd' ),
-            'slug'  => 'raj-amber',
+            'name'  => esc_html__( 'RajTech Brand Crimson', 'rajtechbd' ),
+            'slug'  => 'raj-crimson',
             'color' => '#C4112F',
         ),
         array(
-            'name'  => esc_html__( 'RajTech Sky Accent', 'rajtechbd' ),
-            'slug'  => 'raj-sky',
-            'color' => '#0284C7',
+            'name'  => esc_html__( 'RajTech Architectural Surface', 'rajtechbd' ),
+            'slug'  => 'raj-surface',
+            'color' => '#FAFAFA',
         ),
         array(
-            'name'  => esc_html__( 'RajTech Light Bg', 'rajtechbd' ),
-            'slug'  => 'raj-light-bg',
-            'color' => '#F8FAFC',
+            'name'  => esc_html__( 'RajTech Pure White Canvas', 'rajtechbd' ),
+            'slug'  => 'raj-canvas',
+            'color' => '#FFFFFF',
         ),
     ) );
 
@@ -227,20 +227,19 @@ function rajtechbd_scripts() {
         null
     );
 
-    // Tailwind CSS Utility Engine (CDN for fast, dynamic classes)
-    wp_enqueue_script(
+    // Static Compiled Production Tailwind Utility CSS (Zero Runtime CDN Overhead)
+    wp_enqueue_style(
         'rajtechbd-tailwind',
-        'https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js',
+        RAJTECHBD_URI . '/assets/css/tailwind.min.css',
         array(),
-        '3.4.1',
-        false
+        RAJTECHBD_VERSION
     );
 
     // Theme CSS
     wp_enqueue_style(
         'rajtechbd-theme-css',
         RAJTECHBD_URI . '/assets/css/theme.css',
-        array(),
+        array( 'rajtechbd-tailwind' ),
         RAJTECHBD_VERSION
     );
 
@@ -357,9 +356,9 @@ function rajtechbd_widgets_init() {
         'name'          => esc_html__( 'Blog Sidebar', 'rajtechbd' ),
         'id'            => 'sidebar-1',
         'description'   => esc_html__( 'Add widgets here to appear in your sidebar.', 'rajtechbd' ),
-        'before_widget' => '<section id="%1$s" class="widget %2$s mb-8 bg-white p-6 rounded-lg border border-[#E2E8F0]">',
+        'before_widget' => '<section id="%1$s" class="widget %2$s mb-8 bg-white p-6 rounded-[2px] border border-[#E4E4E7]">',
         'after_widget'  => '</section>',
-        'before_title'  => '<h3 class="widget-title text-lg font-bold text-[#0F172A] mb-4 pb-2 border-b border-[#F1F5F9]">',
+        'before_title'  => '<h3 class="widget-title text-lg font-extrabold text-[#080707] mb-4 pb-2 border-b border-[#E4E4E7]">',
         'after_title'   => '</h3>',
     ) );
 }
@@ -382,7 +381,7 @@ function rajtechbd_default_primary_menu() {
     
     // Dropdown 1: Capabilities & Systems
     echo '<li class="has-children">';
-    echo '<a href="' . $services_url . '" class="flex items-center gap-1">Capabilities &amp; ERP <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path></svg></a>';
+    echo '<a href="' . $services_url . '" class="flex items-center gap-1">Capabilities &amp; ERP <svg class="w-3.5 h-3.5 text-[#71717A]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path></svg></a>';
     echo '<ul class="sub-menu">';
     echo '<li><a href="' . $services_url . '">All Capabilities</a></li>';
     echo '<li><a href="' . $services_url . '#solutions">Custom ERP Platforms</a></li>';
@@ -390,12 +389,13 @@ function rajtechbd_default_primary_menu() {
     echo '<li><a href="' . $services_url . '#ai-systems">AI Systems &amp; Automations</a></li>';
     echo '<li><a href="' . $services_url . '#finance">Corporate Finance Suite</a></li>';
     echo '<li><a href="' . $services_url . '#lms">High-Scale LMS Systems</a></li>';
+    echo '<li><a href="' . esc_url( home_url( '/nestapi/' ) ) . '">NestAPI Framework (Open Source)</a></li>';
     echo '</ul>';
     echo '</li>';
 
     // Dropdown 2: Growth & Speed
     echo '<li class="has-children">';
-    echo '<a href="' . $services_url . '#optimization" class="flex items-center gap-1">Growth &amp; Speed <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path></svg></a>';
+    echo '<a href="' . $services_url . '#optimization" class="flex items-center gap-1">Growth &amp; Speed <svg class="w-3.5 h-3.5 text-[#71717A]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path></svg></a>';
     echo '<ul class="sub-menu">';
     echo '<li><a href="' . $services_url . '#optimization">WordPress &amp; WooCommerce Speed</a></li>';
     echo '<li><a href="' . $services_url . '#optimization">Shopify Plus Stores</a></li>';
@@ -406,7 +406,7 @@ function rajtechbd_default_primary_menu() {
 
     // Dropdown 3: Company & Trust
     echo '<li class="has-children">';
-    echo '<a href="' . $about_url . '" class="flex items-center gap-1">Company <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path></svg></a>';
+    echo '<a href="' . $about_url . '" class="flex items-center gap-1">Company <svg class="w-3.5 h-3.5 text-[#71717A]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path></svg></a>';
     echo '<ul class="sub-menu">';
     echo '<li><a href="' . $about_url . '">About Us &amp; Leadership</a></li>';
     echo '<li><a href="' . $home_url . '#team">Principal Architects</a></li>';
@@ -611,6 +611,11 @@ function rajtechbd_create_starter_pages() {
             'content'  => '<!-- Handled by page-working-process.php -->',
             'slug'     => 'our-working-process',
         ),
+        'NestAPI' => array(
+            'template' => 'page-nestapi.php',
+            'content'  => '<!-- Handled by page-nestapi.php -->',
+            'slug'     => 'nestapi',
+        ),
     );
 
     $page_ids = array();
@@ -773,10 +778,10 @@ function rajtechbd_create_starter_pages() {
 }
 
 /**
- * Ensure core custom-template pages (Payment System, Career & Working Process) exist once without querying every frontend request.
+ * Ensure core custom-template pages (Payment System, Career, Working Process & NestAPI) exist once without querying every frontend request.
  */
 function rajtechbd_ensure_core_pages( $force = false ) {
-    if ( ! $force && get_option( 'rajtechbd_core_pages_ensured_v2' ) ) {
+    if ( ! $force && get_option( 'rajtechbd_core_pages_ensured_v3' ) ) {
         return;
     }
 
@@ -795,6 +800,11 @@ function rajtechbd_ensure_core_pages( $force = false ) {
             'title'    => 'Our Working Process',
             'template' => 'page-working-process.php',
             'content'  => '<!-- Handled by page-working-process.php -->',
+        ),
+        'nestapi'             => array(
+            'title'    => 'NestAPI',
+            'template' => 'page-nestapi.php',
+            'content'  => '<!-- Handled by page-nestapi.php -->',
         ),
     );
 
@@ -820,7 +830,7 @@ function rajtechbd_ensure_core_pages( $force = false ) {
         }
     }
 
-    update_option( 'rajtechbd_core_pages_ensured_v2', true );
+    update_option( 'rajtechbd_core_pages_ensured_v3', true );
     rajtechbd_flush_page_url_cache();
 }
 add_action( 'admin_init', 'rajtechbd_ensure_core_pages' );
@@ -876,6 +886,19 @@ function rajtechbd_payment_system_template_redirect( $template ) {
             }
             status_header( 200 );
             $custom_template = locate_template( array( 'page-working-process.php' ) );
+            if ( $custom_template ) {
+                return $custom_template;
+            }
+        } elseif ( in_array( $req_uri, array( 'nestapi', 'nestapi-framework' ), true ) ) {
+            global $wp_query;
+            if ( is_object( $wp_query ) ) {
+                $wp_query->is_404 = false;
+            }
+            status_header( 200 );
+            add_filter( 'pre_get_document_title', function () {
+                return 'NestAPI v0.2.0 — Hybrid Architecture for FastAPI | ' . get_bloginfo( 'name' );
+            } );
+            $custom_template = locate_template( array( 'page-nestapi.php' ) );
             if ( $custom_template ) {
                 return $custom_template;
             }

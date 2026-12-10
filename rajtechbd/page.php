@@ -8,15 +8,19 @@
 get_header();
 ?>
 
+<main id="primary" class="site-main">
+
   <?php while ( have_posts() ) : the_post(); ?>
 
-    <!-- Page Header Banner -->
-    <section class="bg-[#F8FAFC] py-14 border-b border-[#F1F5F9] bg-grid-pattern">
+    <!-- Pure White Page Header Banner -->
+    <section class="bg-white py-14 border-b border-[#E4E4E7]">
       <div class="max-w-[1280px] mx-auto px-6">
-        <div class="text-xs font-mono-tag font-bold text-[#0284C7] uppercase mb-2">
-          <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="hover:underline">Home</a> &gt; <?php the_title(); ?>
-        </div>
-        <h1 class="text-3xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight">
+        <nav class="flex items-center gap-2 text-xs font-mono-tag text-[#71717A] mb-4" aria-label="Breadcrumb">
+          <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="hover:text-[#080707] transition-colors">Home</a>
+          <span>/</span>
+          <span class="text-[#C4112F] font-semibold"><?php the_title(); ?></span>
+        </nav>
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-[#080707] tracking-[-0.03em]">
           <?php the_title(); ?>
         </h1>
       </div>
@@ -27,8 +31,8 @@ get_header();
       <div class="max-w-[1280px] mx-auto px-6">
         
         <?php if ( has_post_thumbnail() ) : ?>
-          <div class="mb-10 rounded-xl overflow-hidden max-h-[500px]">
-            <?php the_post_thumbnail( 'large', array( 'class' => 'w-full h-full object-cover' ) ); ?>
+          <div class="mb-10 rounded-[2px] overflow-hidden border border-[#E4E4E7] max-h-[500px]">
+            <?php the_post_thumbnail( 'large', array( 'class' => 'w-full h-full object-cover', 'decoding' => 'async' ) ); ?>
           </div>
         <?php endif; ?>
 
@@ -37,7 +41,7 @@ get_header();
           the_content();
 
           wp_link_pages( array(
-              'before' => '<div class="page-links mt-8 pt-4 border-t border-[#E2E8F0]"><span class="font-bold mr-2">' . esc_html__( 'Pages:', 'rajtechbd' ) . '</span>',
+              'before' => '<div class="page-links mt-8 pt-4 border-t border-[#E4E4E7]"><span class="font-bold mr-2">' . esc_html__( 'Pages:', 'rajtechbd' ) . '</span>',
               'after'  => '</div>',
           ) );
           ?>
@@ -53,6 +57,8 @@ get_header();
     </article>
 
   <?php endwhile; ?>
+
+</main>
 
 <?php
 get_footer();

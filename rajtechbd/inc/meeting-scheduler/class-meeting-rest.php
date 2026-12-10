@@ -143,6 +143,39 @@ class RajTechBD_Meeting_REST {
                 'permission_callback' => array( __CLASS__, 'check_admin_permission' ),
             )
         );
+
+        // Admin: POST alias for delete (for hosts blocking HTTP DELETE).
+        register_rest_route(
+            self::NAMESPACE_V1,
+            '/admin/meetings/(?P<id>\d+)/delete',
+            array(
+                'methods'             => 'POST',
+                'callback'            => array( __CLASS__, 'rest_admin_delete' ),
+                'permission_callback' => array( __CLASS__, 'check_admin_permission' ),
+            )
+        );
+
+        // Admin: Bulk cancel meetings (selected IDs or all active upcoming).
+        register_rest_route(
+            self::NAMESPACE_V1,
+            '/admin/meetings/bulk-cancel',
+            array(
+                'methods'             => 'POST',
+                'callback'            => array( __CLASS__, 'rest_admin_bulk_cancel' ),
+                'permission_callback' => array( __CLASS__, 'check_admin_permission' ),
+            )
+        );
+
+        // Admin: Bulk delete meetings.
+        register_rest_route(
+            self::NAMESPACE_V1,
+            '/admin/meetings/bulk-delete',
+            array(
+                'methods'             => 'POST',
+                'callback'            => array( __CLASS__, 'rest_admin_bulk_delete' ),
+                'permission_callback' => array( __CLASS__, 'check_admin_permission' ),
+            )
+        );
     }
 
     /**
@@ -651,23 +684,31 @@ class RajTechBD_Meeting_REST {
         }
 
         $new_status = isset( $params['status'] ) ? sanitize_key( (string) $params['status'] ) : '';
-        $notify     = ! empty( $params['notify_visitor'] );
+        $notify     = isset( $params['notify_visitor'] ) && filter_var( $params['notify_visitor'], FILTER_VALIDATE_BOOLEAN );
 
         $updated = RajTechBD_Meeting_DB::update_status( $booking_id, $new_status );
         if ( is_wp_error( $updated ) ) {
             $err_data = $updated->get_error_data();
             $code     = is_array( $err_data ) && isset( $err_data['status'] ) ? (int) $err_data['status'] : 400;
-            return new WP_REST_Response( array( 'success' => false, 'message' => $updated->get_error_message() ), $code );
+            return new WP_REST_Response( array( 'success' => false, 'code' => $updated->get_error_code(), 'message' => $updated->get_error_message() ), $code );
         }
 
         if ( $notify && in_array( $new_status, array( 'cancelled', 'confirmed' ), true ) ) {
-            RajTechBD_Meeting_Emails::send_visitor_status_update( $updated, $new_status );
+            try {
+                RajTechBD_Meeting_Emails::send_visitor_status_update( $updated, $new_status );
+            } catch ( Throwable $e ) {
+                // Status update is already committed; do not fail API response on email transport error.
+            }
         }
+
+        $status_msg = ( 'cancelled' === $new_status )
+            ? __( 'Meeting cancelled and time slot released.', 'rajtechbd' )
+            : __( 'Booking status updated.', 'rajtechbd' );
 
         return new WP_REST_Response(
             array(
                 'success' => true,
-                'message' => __( 'Booking status updated.', 'rajtechbd' ),
+                'message' => $status_msg,
                 'booking' => $updated,
                 'counts'  => RajTechBD_Meeting_DB::get_status_counts(),
             ),
@@ -769,6 +810,142 @@ class RajTechBD_Meeting_REST {
     }
 
     /**
+     * Parse an ID list from REST/AJAX request payloads (array or comma-separated string).
+     *
+     * @param mixed $raw Raw IDs parameter.
+     * @return array<int, int>
+     */
+    protected static function parse_id_list( $raw ) {
+        if ( is_string( $raw ) ) {
+            $raw = explode( ',', $raw );
+        }
+        if ( ! is_array( $raw ) ) {
+            return array();
+        }
+        return array_values( array_unique( array_filter( array_map( 'absint', $raw ) ) ) );
+    }
+
+    /**
+     * Admin REST: Bulk cancel selected meetings or all active upcoming meetings.
+     *
+     * @param WP_REST_Request $request Request.
+     * @return WP_REST_Response
+     */
+    public static function rest_admin_bulk_cancel( WP_REST_Request $request ) {
+        $params = $request->get_json_params();
+        if ( ! is_array( $params ) || empty( $params ) ) {
+            $params = $request->get_params();
+        }
+
+        $scope  = isset( $params['scope'] ) ? sanitize_key( (string) $params['scope'] ) : 'ids';
+        $ids    = self::parse_id_list( isset( $params['ids'] ) ? $params['ids'] : array() );
+        $notify = isset( $params['notify_visitor'] ) && filter_var( $params['notify_visitor'], FILTER_VALIDATE_BOOLEAN );
+
+        $result = RajTechBD_Meeting_DB::bulk_cancel_bookings( $ids, $scope );
+        if ( is_wp_error( $result ) ) {
+            $err_data = $result->get_error_data();
+            $code     = is_array( $err_data ) && isset( $err_data['status'] ) ? (int) $err_data['status'] : 400;
+            return new WP_REST_Response(
+                array(
+                    'success' => false,
+                    'code'    => $result->get_error_code(),
+                    'message' => $result->get_error_message(),
+                ),
+                $code
+            );
+        }
+
+        if ( $notify && ! empty( $result['cancelled_bookings'] ) && is_array( $result['cancelled_bookings'] ) ) {
+            foreach ( $result['cancelled_bookings'] as $booking ) {
+                try {
+                    RajTechBD_Meeting_Emails::send_visitor_status_update( $booking, 'cancelled' );
+                } catch ( Throwable $e ) {
+                    // Never block bulk response on mail failure.
+                }
+            }
+        }
+
+        $cnt     = (int) $result['cancelled_count'];
+        $skipped = (int) $result['skipped_completed'] + (int) $result['skipped_cancelled'];
+        if ( $cnt > 0 ) {
+            $message = sprintf(
+                _n( '%d meeting cancelled and its slot released.', '%d meetings cancelled and their slots released.', $cnt, 'rajtechbd' ),
+                $cnt
+            );
+            if ( $skipped > 0 ) {
+                $message .= ' ' . sprintf(
+                    _n( '(%d completed or already-cancelled meeting skipped)', '(%d completed or already-cancelled meetings skipped)', $skipped, 'rajtechbd' ),
+                    $skipped
+                );
+            }
+        } else {
+            $message = ( $skipped > 0 )
+                ? __( 'No eligible pending or confirmed meetings were cancelled (completed/cancelled meetings cannot be cancelled again).', 'rajtechbd' )
+                : __( 'No active upcoming meetings found to cancel.', 'rajtechbd' );
+        }
+
+        return new WP_REST_Response(
+            array(
+                'success'           => true,
+                'message'           => $message,
+                'cancelled_count'   => $cnt,
+                'cancelled_ids'     => $result['cancelled_ids'],
+                'skipped_completed' => (int) $result['skipped_completed'],
+                'skipped_cancelled' => (int) $result['skipped_cancelled'],
+                'not_found_count'   => (int) $result['not_found_count'],
+                'counts'            => $result['counts'],
+            ),
+            200
+        );
+    }
+
+    /**
+     * Admin REST: Permanently delete multiple meetings.
+     *
+     * @param WP_REST_Request $request Request.
+     * @return WP_REST_Response
+     */
+    public static function rest_admin_bulk_delete( WP_REST_Request $request ) {
+        $params = $request->get_json_params();
+        if ( ! is_array( $params ) || empty( $params ) ) {
+            $params = $request->get_params();
+        }
+
+        $ids    = self::parse_id_list( isset( $params['ids'] ) ? $params['ids'] : array() );
+        $result = RajTechBD_Meeting_DB::bulk_delete_bookings( $ids );
+
+        if ( is_wp_error( $result ) ) {
+            $err_data = $result->get_error_data();
+            $code     = is_array( $err_data ) && isset( $err_data['status'] ) ? (int) $err_data['status'] : 400;
+            return new WP_REST_Response(
+                array(
+                    'success' => false,
+                    'code'    => $result->get_error_code(),
+                    'message' => $result->get_error_message(),
+                ),
+                $code
+            );
+        }
+
+        $cnt     = (int) $result['deleted_count'];
+        $message = ( $cnt > 0 )
+            ? sprintf( _n( '%d meeting record permanently deleted.', '%d meeting records permanently deleted.', $cnt, 'rajtechbd' ), $cnt )
+            : __( 'Selected meeting records were already removed.', 'rajtechbd' );
+
+        return new WP_REST_Response(
+            array(
+                'success'         => true,
+                'message'         => $message,
+                'deleted_count'   => $cnt,
+                'deleted_ids'     => $result['deleted_ids'],
+                'not_found_count' => (int) $result['not_found_count'],
+                'counts'          => $result['counts'],
+            ),
+            200
+        );
+    }
+
+    /**
      * Admin AJAX fallback dispatcher in case REST API is restricted on host.
      *
      * @return void
@@ -800,6 +977,10 @@ class RajTechBD_Meeting_REST {
             $res = self::rest_admin_update_notes( $req );
         } elseif ( 'delete' === $op ) {
             $res = self::rest_admin_delete( $req );
+        } elseif ( 'bulk_cancel' === $op ) {
+            $res = self::rest_admin_bulk_cancel( $req );
+        } elseif ( 'bulk_delete' === $op ) {
+            $res = self::rest_admin_bulk_delete( $req );
         } else {
             wp_send_json( array( 'success' => false, 'message' => __( 'Unknown action.', 'rajtechbd' ) ), 400 );
         }

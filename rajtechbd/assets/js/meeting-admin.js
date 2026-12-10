@@ -25,6 +25,27 @@
     return el('span', 'rajtechbd-badge badge-' + (status || 'confirmed'), label);
   }
 
+  var actionBusy = false;
+
+  function showAdminToast(msg, type) {
+    var box = document.getElementById('rajtechbd-admin-toast');
+    if (!box) return;
+    if (!msg) {
+      box.hidden = true;
+      box.className = 'rajtechbd-admin-toast';
+      clearEl(box);
+      return;
+    }
+    clearEl(box);
+    box.hidden = false;
+    box.className = 'rajtechbd-admin-toast is-' + (type || 'success');
+    box.appendChild(el('span', '', msg));
+    var closeBtn = el('button', 'button button-small', 'Dismiss');
+    closeBtn.type = 'button';
+    closeBtn.addEventListener('click', function () { showAdminToast(''); });
+    box.appendChild(closeBtn);
+  }
+
   function apiRequest(path, method, payload, ajaxOp, ajaxParams) {
     var restUrl = cfg.restBase + path;
     var headers = {
@@ -43,8 +64,14 @@
 
     return fetch(restUrl, fetchOpts)
       .then(function (res) {
-        return res.json().then(function (data) {
-          if (!res.ok && res.status === 404 && cfg.ajaxUrl && ajaxOp) {
+        return res.text().then(function (txt) {
+          var data = null;
+          try {
+            data = txt ? JSON.parse(txt) : null;
+          } catch (e) {
+            data = null;
+          }
+          if (!res.ok && (res.status === 404 || res.status === 405 || !data) && cfg.ajaxUrl && ajaxOp) {
             throw new Error('fallback_ajax');
           }
           return { ok: res.ok, status: res.status, data: data };
@@ -60,8 +87,13 @@
         form.append('op', ajaxOp);
         var combined = Object.assign({}, ajaxParams || {}, payload || {});
         Object.keys(combined).forEach(function (k) {
-          if (combined[k] !== undefined && combined[k] !== null) {
-            form.append(k, String(combined[k]));
+          var val = combined[k];
+          if (Array.isArray(val)) {
+            val.forEach(function (item) {
+              form.append(k + '[]', String(item));
+            });
+          } else if (val !== undefined && val !== null) {
+            form.append(k, String(val));
           }
         });
         return fetch(cfg.ajaxUrl, {
@@ -89,6 +121,13 @@
       var key = node.getAttribute('data-count-key');
       if (counts[key] !== undefined) {
         node.textContent = String(counts[key]);
+      }
+    });
+    ['rajtechbd-cal-cancel-all-upcoming', 'rajtechbd-list-cancel-all-upcoming'].forEach(function (btnId) {
+      var btn = document.getElementById(btnId);
+      if (btn && counts.upcoming !== undefined) {
+        btn.disabled = actionBusy || Number(counts.upcoming) <= 0;
+        btn.setAttribute('data-upcoming-count', String(counts.upcoming));
       }
     });
   }
@@ -163,6 +202,15 @@
     if (createdEl) createdEl.textContent = 'Created: ' + (booking.created_at_label || booking.created_at || '');
     if (reschedPanel) reschedPanel.hidden = true;
 
+    // Enforce valid status transitions in modal footer buttons.
+    var st = booking.status || 'confirmed';
+    var confModalBtn = modal.querySelector('[data-modal-status="confirmed"]');
+    var compModalBtn = modal.querySelector('[data-modal-status="completed"]');
+    var cancModalBtn = modal.querySelector('[data-modal-status="cancelled"]');
+    if (confModalBtn) confModalBtn.hidden = !(st === 'pending' || st === 'cancelled');
+    if (compModalBtn) compModalBtn.hidden = !(st === 'pending' || st === 'confirmed');
+    if (cancModalBtn) cancModalBtn.hidden = !(st === 'pending' || st === 'confirmed');
+
     modal.hidden = false;
   }
 
@@ -231,7 +279,15 @@
       });
   }
 
-  function mutateStatus(bookingId, newStatus, notifyVisitor, fromModal) {
+  function mutateStatus(bookingId, newStatus, notifyVisitor, fromModal, triggerBtn) {
+    if (actionBusy) return Promise.resolve(null);
+    actionBusy = true;
+    var origText = triggerBtn ? triggerBtn.textContent : '';
+    if (triggerBtn) {
+      triggerBtn.disabled = true;
+      triggerBtn.textContent = (newStatus === 'cancelled') ? 'Cancelling...' : 'Updating...';
+    }
+
     return apiRequest(
       '/' + bookingId + '/status',
       'POST',
@@ -243,33 +299,146 @@
       if (!res.ok || !res.data || !res.data.success) {
         var err = (res.data && res.data.message) || 'Could not update booking status.';
         if (fromModal) showModalAlert(err, 'error');
-        else window.alert(err);
+        else showAdminToast(err, 'error');
         return null;
       }
+      var okMsg = res.data.message || ('Status updated to ' + newStatus + '.');
       if (fromModal && res.data.booking) {
         openBookingModal(res.data.booking);
-        showModalAlert('Status updated to ' + newStatus + '.', 'success');
+        showModalAlert(okMsg, 'success');
+      } else {
+        showAdminToast(okMsg, 'success');
       }
       if (typeof modalState.onMutated === 'function') modalState.onMutated();
       return res.data.booking;
+    }).catch(function () {
+      var netErr = 'Network or server error while updating booking status.';
+      if (fromModal) showModalAlert(netErr, 'error');
+      else showAdminToast(netErr, 'error');
+      return null;
+    }).finally(function () {
+      actionBusy = false;
+      if (triggerBtn) {
+        triggerBtn.disabled = false;
+        triggerBtn.textContent = origText;
+      }
     });
   }
 
-  function deleteBooking(bookingId, fromModal) {
-    if (!window.confirm('Permanently delete this meeting booking? This cannot be undone.')) {
-      return;
+  function deleteBooking(bookingId, fromModal, triggerBtn) {
+    if (actionBusy) return Promise.resolve(false);
+    if (!window.confirm('Permanently delete this meeting record? This cannot be undone.')) {
+      return Promise.resolve(false);
     }
-    apiRequest('/' + bookingId, 'DELETE', null, 'delete', { id: bookingId })
+    actionBusy = true;
+    var origText = triggerBtn ? triggerBtn.textContent : '';
+    if (triggerBtn) {
+      triggerBtn.disabled = true;
+      triggerBtn.textContent = 'Deleting...';
+    }
+
+    return apiRequest('/' + bookingId, 'DELETE', null, 'delete', { id: bookingId })
       .then(function (res) {
         if (res.data && res.data.counts) updateCountsUI(res.data.counts);
         if (!res.ok || !res.data || !res.data.success) {
           var err = (res.data && res.data.message) || 'Could not delete booking.';
           if (fromModal) showModalAlert(err, 'error');
-          else window.alert(err);
-          return;
+          else showAdminToast(err, 'error');
+          return false;
         }
         if (fromModal) closeBookingModal();
+        showAdminToast(res.data.message || 'Meeting record permanently deleted.', 'success');
         if (typeof modalState.onMutated === 'function') modalState.onMutated();
+        return true;
+      })
+      .catch(function () {
+        var netErr = 'Network or server error while deleting booking.';
+        if (fromModal) showModalAlert(netErr, 'error');
+        else showAdminToast(netErr, 'error');
+        return false;
+      })
+      .finally(function () {
+        actionBusy = false;
+        if (triggerBtn) {
+          triggerBtn.disabled = false;
+          triggerBtn.textContent = origText;
+        }
+      });
+  }
+
+  function runBulkCancel(ids, scope, notifyVisitor, triggerBtn) {
+    if (actionBusy) return Promise.resolve(false);
+    actionBusy = true;
+    var origText = triggerBtn ? triggerBtn.textContent : '';
+    if (triggerBtn) {
+      triggerBtn.disabled = true;
+      triggerBtn.textContent = 'Cancelling...';
+    }
+
+    return apiRequest(
+      '/bulk-cancel',
+      'POST',
+      { ids: ids || [], scope: scope || 'ids', notify_visitor: !!notifyVisitor },
+      'bulk_cancel',
+      {}
+    )
+      .then(function (res) {
+        if (res.data && res.data.counts) updateCountsUI(res.data.counts);
+        if (!res.ok || !res.data || !res.data.success) {
+          showAdminToast((res.data && res.data.message) || 'Bulk cancellation failed.', 'error');
+          return false;
+        }
+        showAdminToast(res.data.message || 'Selected meetings cancelled.', 'success');
+        return true;
+      })
+      .catch(function () {
+        showAdminToast('Network or server error during bulk cancellation.', 'error');
+        return false;
+      })
+      .finally(function () {
+        actionBusy = false;
+        if (triggerBtn) {
+          triggerBtn.disabled = false;
+          triggerBtn.textContent = origText;
+        }
+      });
+  }
+
+  function runBulkDelete(ids, triggerBtn) {
+    if (actionBusy) return Promise.resolve(false);
+    actionBusy = true;
+    var origText = triggerBtn ? triggerBtn.textContent : '';
+    if (triggerBtn) {
+      triggerBtn.disabled = true;
+      triggerBtn.textContent = 'Deleting...';
+    }
+
+    return apiRequest(
+      '/bulk-delete',
+      'POST',
+      { ids: ids || [] },
+      'bulk_delete',
+      {}
+    )
+      .then(function (res) {
+        if (res.data && res.data.counts) updateCountsUI(res.data.counts);
+        if (!res.ok || !res.data || !res.data.success) {
+          showAdminToast((res.data && res.data.message) || 'Bulk deletion failed.', 'error');
+          return false;
+        }
+        showAdminToast(res.data.message || 'Selected meetings permanently deleted.', 'success');
+        return true;
+      })
+      .catch(function () {
+        showAdminToast('Network or server error during bulk deletion.', 'error');
+        return false;
+      })
+      .finally(function () {
+        actionBusy = false;
+        if (triggerBtn) {
+          triggerBtn.disabled = false;
+          triggerBtn.textContent = origText;
+        }
       });
   }
 
@@ -288,11 +457,17 @@
       btn.addEventListener('click', function () {
         if (!modalState.booking) return;
         var targetStatus = btn.getAttribute('data-modal-status');
-        if (targetStatus === 'cancelled' && !window.confirm('Cancel this meeting? Its time slot will immediately become available again.')) {
-          return;
+        if (targetStatus === 'cancelled') {
+          if (modalState.booking.status === 'completed' || modalState.booking.status === 'cancelled') {
+            showModalAlert('Completed or already-cancelled meetings cannot be cancelled.', 'error');
+            return;
+          }
+          if (!window.confirm('Cancel this meeting? Its time slot will immediately become available again.')) {
+            return;
+          }
         }
         var notify = (targetStatus === 'cancelled' || targetStatus === 'confirmed');
-        mutateStatus(modalState.booking.id, targetStatus, notify, true);
+        mutateStatus(modalState.booking.id, targetStatus, notify, true, btn);
       });
     });
 
@@ -397,7 +572,7 @@
     if (deleteBtn) {
       deleteBtn.addEventListener('click', function () {
         if (!modalState.booking) return;
-        deleteBooking(modalState.booking.id, true);
+        deleteBooking(modalState.booking.id, true, deleteBtn);
       });
     }
   }
@@ -412,12 +587,80 @@
     var todayBtn = document.getElementById('rajtechbd-cal-today');
     var nextBtn = document.getElementById('rajtechbd-cal-next');
 
+    var calBulkBar = document.getElementById('rajtechbd-cal-bulk-bar');
+    var calSelectAll = document.getElementById('rajtechbd-cal-select-all');
+    var calSelectedCount = document.getElementById('rajtechbd-cal-selected-count');
+    var calBulkCancelBtn = document.getElementById('rajtechbd-cal-bulk-cancel');
+    var calBulkDeleteBtn = document.getElementById('rajtechbd-cal-bulk-delete');
+    var calBulkNotify = document.getElementById('rajtechbd-cal-bulk-notify');
+    var calCancelAllBtn = document.getElementById('rajtechbd-cal-cancel-all-upcoming');
+
     var calState = {
       view: 'upcoming',
       anchorDate: cfg.todayDate || '',
       status: 'active',
-      data: cfg.initialCalendar || null
+      data: cfg.initialCalendar || null,
+      selectedIds: new Set(),
+      visibleMeta: new Map()
     };
+
+    function syncCalSelectionUI() {
+      var visibleIds = Array.from(calState.visibleMeta.keys());
+      // Drop selections that are no longer visible in current view/filter.
+      Array.from(calState.selectedIds).forEach(function (id) {
+        if (!calState.visibleMeta.has(id)) {
+          calState.selectedIds.delete(id);
+        }
+      });
+
+      var selectedArr = Array.from(calState.selectedIds);
+      var cancellableCount = selectedArr.filter(function (id) {
+        var st = calState.visibleMeta.get(id);
+        return st === 'pending' || st === 'confirmed';
+      }).length;
+
+      var isListCapable = (calState.view === 'upcoming' || calState.view === 'day');
+      if (calBulkBar) {
+        calBulkBar.hidden = !isListCapable;
+      }
+
+      if (calSelectedCount) {
+        calSelectedCount.textContent = selectedArr.length + ' selected';
+        calSelectedCount.classList.toggle('has-selection', selectedArr.length > 0);
+      }
+
+      if (calSelectAll) {
+        calSelectAll.disabled = visibleIds.length === 0;
+        calSelectAll.checked = visibleIds.length > 0 && selectedArr.length === visibleIds.length;
+        calSelectAll.indeterminate = selectedArr.length > 0 && selectedArr.length < visibleIds.length;
+      }
+
+      if (calBulkCancelBtn) calBulkCancelBtn.disabled = actionBusy || cancellableCount === 0;
+      if (calBulkDeleteBtn) calBulkDeleteBtn.disabled = actionBusy || selectedArr.length === 0;
+    }
+
+    function createRowCheckbox(booking, containerEl) {
+      calState.visibleMeta.set(booking.id, booking.status);
+      var wrap = el('label', 'rajtechbd-row-checkbox-wrap');
+      wrap.addEventListener('click', function (e) { e.stopPropagation(); });
+      var cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.className = 'rajtechbd-row-checkbox';
+      cb.value = String(booking.id);
+      cb.checked = calState.selectedIds.has(booking.id);
+      if (cb.checked && containerEl) {
+        containerEl.classList.add('is-selected');
+      }
+      cb.addEventListener('click', function (e) { e.stopPropagation(); });
+      cb.addEventListener('change', function () {
+        if (cb.checked) calState.selectedIds.add(booking.id);
+        else calState.selectedIds.delete(booking.id);
+        if (containerEl) containerEl.classList.toggle('is-selected', cb.checked);
+        syncCalSelectionUI();
+      });
+      wrap.appendChild(cb);
+      return wrap;
+    }
 
     function fetchCalendar() {
       var qs = '?view=' + encodeURIComponent(calState.view) +
@@ -431,7 +674,11 @@
         if (res.ok && res.data && res.data.calendar) {
           calState.data = res.data.calendar;
           renderCalendar();
+        } else {
+          showAdminToast((res.data && res.data.message) || 'Failed to refresh schedule.', 'error');
         }
+      }).catch(function () {
+        showAdminToast('Network error while refreshing schedule.', 'error');
       });
     }
 
@@ -440,13 +687,15 @@
       b.type = 'button';
       b.addEventListener('click', function (e) {
         e.stopPropagation();
-        handler();
+        handler(b);
       });
       return b;
     }
 
     function buildMeetingRowCard(booking) {
       var card = el('div', 'rajtechbd-meeting-row-card status-' + booking.status);
+      card.appendChild(createRowCheckbox(booking, card));
+
       var main = el('div', 'rajtechbd-row-main');
 
       var top = el('div', 'rajtechbd-row-top');
@@ -473,18 +722,17 @@
       var actions = el('div', 'rajtechbd-row-actions');
       actions.appendChild(createActionButton('Details', function () { openBookingModal(booking); }));
       if (booking.status === 'pending') {
-        actions.appendChild(createActionButton('Confirm', function () { mutateStatus(booking.id, 'confirmed', true, false); }, 'button-primary'));
+        actions.appendChild(createActionButton('Confirm', function (btn) { mutateStatus(booking.id, 'confirmed', true, false, btn); }, 'button-primary'));
       }
-      if (booking.status !== 'completed' && booking.status !== 'cancelled') {
-        actions.appendChild(createActionButton('Complete', function () { mutateStatus(booking.id, 'completed', false, false); }));
-      }
-      if (booking.status !== 'cancelled') {
-        actions.appendChild(createActionButton('Cancel', function () {
+      if (booking.status === 'pending' || booking.status === 'confirmed') {
+        actions.appendChild(createActionButton('Complete', function (btn) { mutateStatus(booking.id, 'completed', false, false, btn); }));
+        actions.appendChild(createActionButton('Cancel', function (btn) {
           if (window.confirm('Cancel this meeting and release its time slot?')) {
-            mutateStatus(booking.id, 'cancelled', true, false);
+            mutateStatus(booking.id, 'cancelled', true, false, btn);
           }
         }, 'rajtechbd-btn-warn'));
       }
+      actions.appendChild(createActionButton('Delete', function (btn) { deleteBooking(booking.id, false, btn); }, 'rajtechbd-btn-danger'));
 
       card.appendChild(main);
       card.appendChild(actions);
@@ -547,6 +795,7 @@
       slots.forEach(function (slot) {
         if (slot.state === 'booked' && slot.booking && (data.status_filter === 'active' || data.status_filter === 'all' || slot.booking.status === data.status_filter)) {
           var bookedRow = el('div', 'rajtechbd-timeline-slot is-booked status-' + slot.booking.status);
+          bookedRow.appendChild(createRowCheckbox(slot.booking, bookedRow));
           bookedRow.appendChild(el('div', 'rajtechbd-timeline-time', slot.label + ' – ' + slot.end_label));
           var content = el('div', 'rajtechbd-timeline-content');
           var info = el('div', '');
@@ -557,7 +806,14 @@
           content.appendChild(info);
           var dayActWrap = el('div', 'rajtechbd-row-actions');
           if (slot.booking.status === 'pending') {
-            dayActWrap.appendChild(createActionButton('Confirm', function () { mutateStatus(slot.booking.id, 'confirmed', true, false); }, 'button-primary'));
+            dayActWrap.appendChild(createActionButton('Confirm', function (btn) { mutateStatus(slot.booking.id, 'confirmed', true, false, btn); }, 'button-primary'));
+          }
+          if (slot.booking.status === 'pending' || slot.booking.status === 'confirmed') {
+            dayActWrap.appendChild(createActionButton('Cancel', function (btn) {
+              if (window.confirm('Cancel this meeting and release its time slot?')) {
+                mutateStatus(slot.booking.id, 'cancelled', true, false, btn);
+              }
+            }, 'rajtechbd-btn-warn'));
           }
           dayActWrap.appendChild(createActionButton('Manage', function () { openBookingModal(slot.booking); }));
           content.appendChild(dayActWrap);
@@ -677,6 +933,7 @@
       var data = calState.data;
       if (!calRoot || !data) return;
 
+      calState.visibleMeta.clear();
       updateCountsUI(data.counts);
       if (periodEl) periodEl.textContent = data.period_label || '';
       if (dateJump) dateJump.value = data.anchor_date || '';
@@ -691,6 +948,8 @@
       else if (data.view === 'day') renderDayView(data);
       else if (data.view === 'week') renderWeekView(data);
       else if (data.view === 'month') renderMonthView(data);
+
+      syncCalSelectionUI();
     }
 
     function switchCalendarView(view, anchorDate) {
@@ -748,7 +1007,81 @@
     if (statusFilter) {
       statusFilter.addEventListener('change', function () {
         calState.status = statusFilter.value;
+        calState.selectedIds.clear();
         fetchCalendar();
+      });
+    }
+
+    if (calSelectAll) {
+      calSelectAll.addEventListener('change', function () {
+        var check = !!calSelectAll.checked;
+        calState.selectedIds.clear();
+        if (check) {
+          calState.visibleMeta.forEach(function (_, id) {
+            calState.selectedIds.add(id);
+          });
+        }
+        calRoot.querySelectorAll('.rajtechbd-row-checkbox').forEach(function (cb) {
+          cb.checked = check;
+          var container = cb.closest('.rajtechbd-meeting-row-card, .rajtechbd-timeline-slot');
+          if (container) container.classList.toggle('is-selected', check);
+        });
+        syncCalSelectionUI();
+      });
+    }
+
+    if (calBulkCancelBtn) {
+      calBulkCancelBtn.addEventListener('click', function () {
+        var ids = Array.from(calState.selectedIds);
+        var cancellable = ids.filter(function (id) {
+          var st = calState.visibleMeta.get(id);
+          return st === 'pending' || st === 'confirmed';
+        });
+        if (cancellable.length === 0) return;
+
+        var msg = 'Cancel ' + cancellable.length + ' selected meeting(s)? Their time slots will immediately become free, and cancelled records will remain accessible under the Cancelled filter.';
+        if (!window.confirm(msg)) return;
+
+        var notify = calBulkNotify ? !!calBulkNotify.checked : false;
+        runBulkCancel(ids, 'ids', notify, calBulkCancelBtn).then(function (ok) {
+          if (ok) {
+            calState.selectedIds.clear();
+            fetchCalendar();
+          }
+        });
+      });
+    }
+
+    if (calBulkDeleteBtn) {
+      calBulkDeleteBtn.addEventListener('click', function () {
+        var ids = Array.from(calState.selectedIds);
+        if (ids.length === 0) return;
+
+        if (!window.confirm('PERMANENTLY DELETE ' + ids.length + ' selected meeting record(s) from the database? This cannot be undone.')) return;
+
+        runBulkDelete(ids, calBulkDeleteBtn).then(function (ok) {
+          if (ok) {
+            calState.selectedIds.clear();
+            fetchCalendar();
+          }
+        });
+      });
+    }
+
+    if (calCancelAllBtn) {
+      calCancelAllBtn.addEventListener('click', function () {
+        var upcomingCount = Number(calCancelAllBtn.getAttribute('data-upcoming-count') || (calState.data && calState.data.counts ? calState.data.counts.upcoming : 0) || 0);
+        if (upcomingCount <= 0) return;
+
+        if (!window.confirm('Cancel ALL ' + upcomingCount + ' active upcoming meeting(s)? Completed meetings will not be affected, and cancelled records will remain preserved in Cancelled history.')) return;
+
+        var notify = calBulkNotify ? !!calBulkNotify.checked : false;
+        runBulkCancel([], 'upcoming_active', notify, calCancelAllBtn).then(function (ok) {
+          if (ok) {
+            calState.selectedIds.clear();
+            fetchCalendar();
+          }
+        });
       });
     }
 
@@ -765,6 +1098,13 @@
     var dateIn = document.getElementById('rajtechbd-filter-date');
     var resetBtn = document.getElementById('rajtechbd-filter-reset');
 
+    var listSelectAll = document.getElementById('rajtechbd-list-select-all');
+    var listSelectedCount = document.getElementById('rajtechbd-list-selected-count');
+    var listBulkCancelBtn = document.getElementById('rajtechbd-list-bulk-cancel');
+    var listBulkDeleteBtn = document.getElementById('rajtechbd-list-bulk-delete');
+    var listBulkNotify = document.getElementById('rajtechbd-list-bulk-notify');
+    var listCancelAllBtn = document.getElementById('rajtechbd-list-cancel-all-upcoming');
+
     var listState = {
       status: '',
       search: '',
@@ -772,8 +1112,46 @@
       date: '',
       page: 1,
       per_page: 20,
-      data: cfg.initialList || null
+      data: cfg.initialList || null,
+      selectedIds: new Set(),
+      visibleMeta: new Map()
     };
+
+    function syncListSelectionUI() {
+      var visibleIds = Array.from(listState.visibleMeta.keys());
+      Array.from(listState.selectedIds).forEach(function (id) {
+        if (!listState.visibleMeta.has(id)) {
+          listState.selectedIds.delete(id);
+        }
+      });
+
+      var selectedArr = Array.from(listState.selectedIds);
+      var cancellableCount = selectedArr.filter(function (id) {
+        var st = listState.visibleMeta.get(id);
+        return st === 'pending' || st === 'confirmed';
+      }).length;
+
+      if (listSelectedCount) {
+        listSelectedCount.textContent = selectedArr.length + ' selected';
+        listSelectedCount.classList.toggle('has-selection', selectedArr.length > 0);
+      }
+
+      var allChecked = visibleIds.length > 0 && selectedArr.length === visibleIds.length;
+      if (listSelectAll) {
+        listSelectAll.disabled = visibleIds.length === 0;
+        listSelectAll.checked = allChecked;
+        listSelectAll.indeterminate = selectedArr.length > 0 && selectedArr.length < visibleIds.length;
+      }
+
+      var tableHeadCb = document.getElementById('rajtechbd-list-table-select-all');
+      if (tableHeadCb) {
+        tableHeadCb.checked = allChecked;
+        tableHeadCb.indeterminate = selectedArr.length > 0 && selectedArr.length < visibleIds.length;
+      }
+
+      if (listBulkCancelBtn) listBulkCancelBtn.disabled = actionBusy || cancellableCount === 0;
+      if (listBulkDeleteBtn) listBulkDeleteBtn.disabled = actionBusy || selectedArr.length === 0;
+    }
 
     function fetchBookingsList() {
       var params = {
@@ -787,9 +1165,19 @@
       var qs = '?' + new URLSearchParams(params).toString();
       apiRequest(qs, 'GET', null, 'list', params).then(function (res) {
         if (res.ok && res.data && res.data.data) {
-          listState.data = res.data.data;
+          var fetched = res.data.data;
+          if (fetched.page > fetched.total_pages && fetched.total_pages >= 1) {
+            listState.page = fetched.total_pages;
+            fetchBookingsList();
+            return;
+          }
+          listState.data = fetched;
           renderBookingsList();
+        } else {
+          showAdminToast((res.data && res.data.message) || 'Failed to load bookings.', 'error');
         }
+      }).catch(function () {
+        showAdminToast('Network error while loading bookings.', 'error');
       });
     }
 
@@ -797,12 +1185,14 @@
       var d = listState.data;
       if (!listRoot || !d) return;
 
+      listState.visibleMeta.clear();
       updateCountsUI(d.counts);
       clearEl(listRoot);
 
       var items = d.items || [];
       if (items.length === 0) {
         listRoot.appendChild(el('div', 'rajtechbd-empty-state', 'No bookings found matching your filters.'));
+        syncListSelectionUI();
         return;
       }
 
@@ -810,6 +1200,29 @@
       var table = el('table', 'rajtechbd-table');
       var thead = el('thead', '');
       var headRow = el('tr', '');
+
+      var thCb = el('th', 'rajtechbd-col-cb');
+      var headCb = document.createElement('input');
+      headCb.type = 'checkbox';
+      headCb.id = 'rajtechbd-list-table-select-all';
+      headCb.className = 'rajtechbd-row-checkbox';
+      headCb.setAttribute('aria-label', 'Select all bookings on this page');
+      headCb.addEventListener('change', function () {
+        var check = !!headCb.checked;
+        listState.selectedIds.clear();
+        if (check) {
+          listState.visibleMeta.forEach(function (_, id) {
+            listState.selectedIds.add(id);
+          });
+        }
+        listRoot.querySelectorAll('.rajtechbd-list-row-cb').forEach(function (cb) {
+          cb.checked = check;
+        });
+        syncListSelectionUI();
+      });
+      thCb.appendChild(headCb);
+      headRow.appendChild(thCb);
+
       ['Reference', 'Date & Time', 'Visitor Contact', 'Meeting Subject', 'Status', 'Actions'].forEach(function (h) {
         headRow.appendChild(el('th', '', h));
       });
@@ -818,7 +1231,22 @@
 
       var tbody = el('tbody', '');
       items.forEach(function (b) {
+        listState.visibleMeta.set(b.id, b.status);
         var tr = el('tr', '');
+
+        var tdCb = el('td', 'rajtechbd-col-cb');
+        var rowCb = document.createElement('input');
+        rowCb.type = 'checkbox';
+        rowCb.className = 'rajtechbd-row-checkbox rajtechbd-list-row-cb';
+        rowCb.value = String(b.id);
+        rowCb.checked = listState.selectedIds.has(b.id);
+        rowCb.addEventListener('change', function () {
+          if (rowCb.checked) listState.selectedIds.add(b.id);
+          else listState.selectedIds.delete(b.id);
+          syncListSelectionUI();
+        });
+        tdCb.appendChild(rowCb);
+        tr.appendChild(tdCb);
 
         var tdRef = el('td', '');
         tdRef.appendChild(el('strong', '', b.booking_ref));
@@ -860,23 +1288,21 @@
         if (b.status === 'pending') {
           var confBtn = el('button', 'button button-small', 'Confirm');
           confBtn.type = 'button';
-          confBtn.addEventListener('click', function () { mutateStatus(b.id, 'confirmed', true, false); });
+          confBtn.addEventListener('click', function () { mutateStatus(b.id, 'confirmed', true, false, confBtn); });
           actWrap.appendChild(confBtn);
         }
 
-        if (b.status !== 'completed' && b.status !== 'cancelled') {
+        if (b.status === 'pending' || b.status === 'confirmed') {
           var compBtn = el('button', 'button button-small', 'Complete');
           compBtn.type = 'button';
-          compBtn.addEventListener('click', function () { mutateStatus(b.id, 'completed', false, false); });
+          compBtn.addEventListener('click', function () { mutateStatus(b.id, 'completed', false, false, compBtn); });
           actWrap.appendChild(compBtn);
-        }
 
-        if (b.status !== 'cancelled') {
           var cancBtn = el('button', 'button button-small rajtechbd-btn-warn', 'Cancel');
           cancBtn.type = 'button';
           cancBtn.addEventListener('click', function () {
             if (window.confirm('Cancel this booking and free up its time slot?')) {
-              mutateStatus(b.id, 'cancelled', true, false);
+              mutateStatus(b.id, 'cancelled', true, false, cancBtn);
             }
           });
           actWrap.appendChild(cancBtn);
@@ -884,7 +1310,7 @@
 
         var delBtn = el('button', 'button button-small rajtechbd-btn-danger', 'Delete');
         delBtn.type = 'button';
-        delBtn.addEventListener('click', function () { deleteBooking(b.id, false); });
+        delBtn.addEventListener('click', function () { deleteBooking(b.id, false, delBtn); });
         actWrap.appendChild(delBtn);
 
         tdAct.appendChild(actWrap);
@@ -921,12 +1347,85 @@
       pagBtns.appendChild(pNext);
       pag.appendChild(pagBtns);
       listRoot.appendChild(pag);
+
+      syncListSelectionUI();
+    }
+
+    if (listSelectAll) {
+      listSelectAll.addEventListener('change', function () {
+        var check = !!listSelectAll.checked;
+        listState.selectedIds.clear();
+        if (check) {
+          listState.visibleMeta.forEach(function (_, id) {
+            listState.selectedIds.add(id);
+          });
+        }
+        listRoot.querySelectorAll('.rajtechbd-list-row-cb').forEach(function (cb) {
+          cb.checked = check;
+        });
+        syncListSelectionUI();
+      });
+    }
+
+    if (listBulkCancelBtn) {
+      listBulkCancelBtn.addEventListener('click', function () {
+        var ids = Array.from(listState.selectedIds);
+        var cancellable = ids.filter(function (id) {
+          var st = listState.visibleMeta.get(id);
+          return st === 'pending' || st === 'confirmed';
+        });
+        if (cancellable.length === 0) return;
+
+        if (!window.confirm('Cancel ' + cancellable.length + ' selected meeting(s)? Their time slots will immediately become free, and cancelled records will remain in the Cancelled tab.')) return;
+
+        var notify = listBulkNotify ? !!listBulkNotify.checked : false;
+        runBulkCancel(ids, 'ids', notify, listBulkCancelBtn).then(function (ok) {
+          if (ok) {
+            listState.selectedIds.clear();
+            fetchBookingsList();
+          }
+        });
+      });
+    }
+
+    if (listBulkDeleteBtn) {
+      listBulkDeleteBtn.addEventListener('click', function () {
+        var ids = Array.from(listState.selectedIds);
+        if (ids.length === 0) return;
+
+        if (!window.confirm('PERMANENTLY DELETE ' + ids.length + ' selected meeting record(s) from the database? This cannot be undone.')) return;
+
+        runBulkDelete(ids, listBulkDeleteBtn).then(function (ok) {
+          if (ok) {
+            listState.selectedIds.clear();
+            fetchBookingsList();
+          }
+        });
+      });
+    }
+
+    if (listCancelAllBtn) {
+      listCancelAllBtn.addEventListener('click', function () {
+        var upcomingCount = Number(listCancelAllBtn.getAttribute('data-upcoming-count') || (listState.data && listState.data.counts ? listState.data.counts.upcoming : 0) || 0);
+        if (upcomingCount <= 0) return;
+
+        if (!window.confirm('Cancel ALL ' + upcomingCount + ' active upcoming meeting(s)? Completed meetings will not be affected, and cancelled records will remain preserved in Cancelled history.')) return;
+
+        var notify = listBulkNotify ? !!listBulkNotify.checked : false;
+        runBulkCancel([], 'upcoming_active', notify, listCancelAllBtn).then(function (ok) {
+          if (ok) {
+            listState.selectedIds.clear();
+            fetchBookingsList();
+          }
+        });
+      });
     }
 
     document.querySelectorAll('[data-list-status]').forEach(function (tab) {
       tab.addEventListener('click', function () {
         listState.status = tab.getAttribute('data-list-status') || '';
         listState.page = 1;
+        listState.selectedIds.clear();
         document.querySelectorAll('[data-list-status]').forEach(function (t) {
           t.classList.toggle('is-active', t === tab);
         });

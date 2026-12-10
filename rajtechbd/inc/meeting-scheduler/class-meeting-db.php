@@ -583,6 +583,28 @@ class RajTechBD_Meeting_DB {
                 return new WP_Error( 'not_found', __( 'Booking not found.', 'rajtechbd' ), array( 'status' => 404 ) );
             }
 
+            // Prevent cancelling already-cancelled or completed meetings.
+            if ( 'cancelled' === $new_status ) {
+                if ( 'cancelled' === $existing['status'] ) {
+                    $wpdb->query( 'ROLLBACK' );
+                    $transaction_started = false;
+                    return new WP_Error(
+                        'already_cancelled',
+                        __( 'This meeting is already cancelled.', 'rajtechbd' ),
+                        array( 'status' => 409 )
+                    );
+                }
+                if ( 'completed' === $existing['status'] ) {
+                    $wpdb->query( 'ROLLBACK' );
+                    $transaction_started = false;
+                    return new WP_Error(
+                        'cannot_cancel_completed',
+                        __( 'Completed meetings cannot be cancelled.', 'rajtechbd' ),
+                        array( 'status' => 409 )
+                    );
+                }
+            }
+
             // If reactivating a cancelled booking, verify no other booking took the slot.
             if ( 'cancelled' === $existing['status'] && 'cancelled' !== $new_status ) {
                 $start_dt = DateTimeImmutable::createFromFormat( 'Y-m-d H:i:s', $existing['start_datetime_utc'], $utc_tz );
@@ -619,7 +641,7 @@ class RajTechBD_Meeting_DB {
                 }
             }
 
-            $wpdb->update(
+            $updated = $wpdb->update(
                 $table,
                 array(
                     'status'     => $new_status,
@@ -629,6 +651,12 @@ class RajTechBD_Meeting_DB {
                 array( '%s', '%s' ),
                 array( '%d' )
             );
+
+            if ( false === $updated ) {
+                $wpdb->query( 'ROLLBACK' );
+                $transaction_started = false;
+                return new WP_Error( 'db_update_failed', __( 'Could not update booking status in database.', 'rajtechbd' ), array( 'status' => 500 ) );
+            }
 
             $wpdb->query( 'COMMIT' );
             $transaction_started = false;
@@ -677,6 +705,257 @@ class RajTechBD_Meeting_DB {
         );
 
         return self::get_booking( $booking_id );
+    }
+
+    /**
+     * Atomically cancel multiple meetings (selected IDs or all active upcoming meetings).
+     * Completed and already-cancelled meetings are preserved untouched.
+     *
+     * @param array<int, int|string> $ids   Booking IDs when $scope is 'ids'.
+     * @param string                 $scope 'ids' | 'upcoming_active'.
+     * @return array<string, mixed>|WP_Error
+     */
+    public static function bulk_cancel_bookings( array $ids = array(), $scope = 'ids' ) {
+        global $wpdb;
+
+        self::maybe_install();
+
+        $scope = ( 'upcoming_active' === $scope ) ? 'upcoming_active' : 'ids';
+        $clean_ids = array_values( array_unique( array_filter( array_map( 'absint', $ids ) ) ) );
+
+        if ( 'ids' === $scope && empty( $clean_ids ) ) {
+            return new WP_Error( 'invalid_ids', __( 'Please select at least one valid meeting to cancel.', 'rajtechbd' ), array( 'status' => 422 ) );
+        }
+
+        $table         = self::get_table_name();
+        $settings      = RajTechBD_Meeting_Settings::get_all();
+        $tz            = RajTechBD_Meeting_Settings::resolve_timezone( $settings );
+        $utc_tz        = new DateTimeZone( 'UTC' );
+        $now_str       = ( new DateTimeImmutable( 'now', $utc_tz ) )->format( 'Y-m-d H:i:s' );
+        $lock_acquired = self::acquire_lock();
+
+        if ( false === $lock_acquired ) {
+            return new WP_Error( 'booking_busy', __( 'Scheduler is currently busy. Please retry.', 'rajtechbd' ), array( 'status' => 503 ) );
+        }
+
+        $transaction_started = false;
+
+        try {
+            $wpdb->query( 'START TRANSACTION' );
+            $transaction_started = true;
+
+            $eligible_rows     = array();
+            $skipped_completed = 0;
+            $skipped_cancelled = 0;
+            $not_found_count   = 0;
+
+            if ( 'upcoming_active' === $scope ) {
+                $rows = $wpdb->get_results(
+                    $wpdb->prepare(
+                        "SELECT * FROM {$table}
+                         WHERE status IN ('pending', 'confirmed')
+                           AND end_datetime_utc >= %s
+                         FOR UPDATE",
+                        $now_str
+                    ),
+                    ARRAY_A
+                );
+                if ( is_array( $rows ) ) {
+                    $eligible_rows = $rows;
+                }
+            } else {
+                $found_rows = array();
+                foreach ( array_chunk( $clean_ids, 200 ) as $chunk ) {
+                    $placeholders = implode( ',', array_fill( 0, count( $chunk ), '%d' ) );
+                    $rows         = $wpdb->get_results(
+                        $wpdb->prepare(
+                            "SELECT * FROM {$table} WHERE id IN ({$placeholders}) FOR UPDATE",
+                            $chunk
+                        ),
+                        ARRAY_A
+                    );
+                    if ( is_array( $rows ) ) {
+                        foreach ( $rows as $row ) {
+                            $found_rows[ (int) $row['id'] ] = $row;
+                        }
+                    }
+                }
+
+                $not_found_count = max( 0, count( $clean_ids ) - count( $found_rows ) );
+
+                foreach ( $found_rows as $row ) {
+                    if ( 'completed' === $row['status'] ) {
+                        $skipped_completed++;
+                    } elseif ( 'cancelled' === $row['status'] ) {
+                        $skipped_cancelled++;
+                    } elseif ( in_array( $row['status'], array( 'pending', 'confirmed' ), true ) ) {
+                        $eligible_rows[] = $row;
+                    }
+                }
+            }
+
+            if ( empty( $eligible_rows ) ) {
+                $wpdb->query( 'COMMIT' );
+                $transaction_started = false;
+                return array(
+                    'cancelled_count'    => 0,
+                    'cancelled_ids'      => array(),
+                    'skipped_completed'  => $skipped_completed,
+                    'skipped_cancelled'  => $skipped_cancelled,
+                    'not_found_count'    => $not_found_count,
+                    'cancelled_bookings' => array(),
+                    'counts'             => self::get_status_counts( $tz ),
+                );
+            }
+
+            $eligible_ids = array_map(
+                function ( $r ) {
+                    return (int) $r['id'];
+                },
+                $eligible_rows
+            );
+
+            $cancelled_count = 0;
+            foreach ( array_chunk( $eligible_ids, 200 ) as $chunk ) {
+                $placeholders = implode( ',', array_fill( 0, count( $chunk ), '%d' ) );
+                $params       = array_merge( array( $now_str ), $chunk );
+                $res          = $wpdb->query(
+                    $wpdb->prepare(
+                        "UPDATE {$table}
+                         SET status = 'cancelled', updated_at = %s
+                         WHERE id IN ({$placeholders}) AND status IN ('pending', 'confirmed')",
+                        $params
+                    )
+                );
+                if ( false === $res ) {
+                    $wpdb->query( 'ROLLBACK' );
+                    $transaction_started = false;
+                    return new WP_Error( 'db_update_failed', __( 'Could not cancel selected meetings.', 'rajtechbd' ), array( 'status' => 500 ) );
+                }
+                $cancelled_count += (int) $res;
+            }
+
+            $wpdb->query( 'COMMIT' );
+            $transaction_started = false;
+
+            $cancelled_bookings = array();
+            foreach ( $eligible_rows as $row ) {
+                $row['status']        = 'cancelled';
+                $row['updated_at']    = $now_str;
+                $cancelled_bookings[] = self::format_booking_row( $row, $tz );
+            }
+
+            return array(
+                'cancelled_count'    => $cancelled_count,
+                'cancelled_ids'      => $eligible_ids,
+                'skipped_completed'  => $skipped_completed,
+                'skipped_cancelled'  => $skipped_cancelled,
+                'not_found_count'    => $not_found_count,
+                'cancelled_bookings' => $cancelled_bookings,
+                'counts'             => self::get_status_counts( $tz ),
+            );
+        } catch ( Throwable $e ) {
+            if ( $transaction_started ) {
+                $wpdb->query( 'ROLLBACK' );
+            }
+            return new WP_Error( 'bulk_cancel_exception', __( 'Unexpected error while cancelling meetings.', 'rajtechbd' ), array( 'status' => 500 ) );
+        } finally {
+            if ( true === $lock_acquired ) {
+                self::release_lock();
+            }
+        }
+    }
+
+    /**
+     * Permanently delete multiple booking records inside a transaction.
+     *
+     * @param array<int, int|string> $ids Booking IDs.
+     * @return array<string, mixed>|WP_Error
+     */
+    public static function bulk_delete_bookings( array $ids ) {
+        global $wpdb;
+
+        self::maybe_install();
+        $clean_ids = array_values( array_unique( array_filter( array_map( 'absint', $ids ) ) ) );
+
+        if ( empty( $clean_ids ) ) {
+            return new WP_Error( 'invalid_ids', __( 'Please select at least one valid meeting to delete.', 'rajtechbd' ), array( 'status' => 422 ) );
+        }
+
+        $table         = self::get_table_name();
+        $settings      = RajTechBD_Meeting_Settings::get_all();
+        $tz            = RajTechBD_Meeting_Settings::resolve_timezone( $settings );
+        $lock_acquired = self::acquire_lock();
+
+        if ( false === $lock_acquired ) {
+            return new WP_Error( 'booking_busy', __( 'Scheduler is currently busy. Please retry.', 'rajtechbd' ), array( 'status' => 503 ) );
+        }
+
+        $transaction_started = false;
+
+        try {
+            $wpdb->query( 'START TRANSACTION' );
+            $transaction_started = true;
+
+            $existing_ids = array();
+            foreach ( array_chunk( $clean_ids, 200 ) as $chunk ) {
+                $placeholders = implode( ',', array_fill( 0, count( $chunk ), '%d' ) );
+                $found        = $wpdb->get_col(
+                    $wpdb->prepare( "SELECT id FROM {$table} WHERE id IN ({$placeholders}) FOR UPDATE", $chunk )
+                );
+                if ( is_array( $found ) ) {
+                    foreach ( $found as $fid ) {
+                        $existing_ids[] = (int) $fid;
+                    }
+                }
+            }
+
+            $not_found_count = max( 0, count( $clean_ids ) - count( $existing_ids ) );
+
+            if ( empty( $existing_ids ) ) {
+                $wpdb->query( 'COMMIT' );
+                $transaction_started = false;
+                return array(
+                    'deleted_count'   => 0,
+                    'deleted_ids'     => array(),
+                    'not_found_count' => $not_found_count,
+                    'counts'          => self::get_status_counts( $tz ),
+                );
+            }
+
+            $deleted_count = 0;
+            foreach ( array_chunk( $existing_ids, 200 ) as $chunk ) {
+                $placeholders = implode( ',', array_fill( 0, count( $chunk ), '%d' ) );
+                $res          = $wpdb->query(
+                    $wpdb->prepare( "DELETE FROM {$table} WHERE id IN ({$placeholders})", $chunk )
+                );
+                if ( false === $res ) {
+                    $wpdb->query( 'ROLLBACK' );
+                    $transaction_started = false;
+                    return new WP_Error( 'db_delete_failed', __( 'Could not delete selected meetings.', 'rajtechbd' ), array( 'status' => 500 ) );
+                }
+                $deleted_count += (int) $res;
+            }
+
+            $wpdb->query( 'COMMIT' );
+            $transaction_started = false;
+
+            return array(
+                'deleted_count'   => $deleted_count,
+                'deleted_ids'     => $existing_ids,
+                'not_found_count' => $not_found_count,
+                'counts'          => self::get_status_counts( $tz ),
+            );
+        } catch ( Throwable $e ) {
+            if ( $transaction_started ) {
+                $wpdb->query( 'ROLLBACK' );
+            }
+            return new WP_Error( 'bulk_delete_exception', __( 'Unexpected error while deleting meetings.', 'rajtechbd' ), array( 'status' => 500 ) );
+        } finally {
+            if ( true === $lock_acquired ) {
+                self::release_lock();
+            }
+        }
     }
 
     /**

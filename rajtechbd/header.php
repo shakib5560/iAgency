@@ -11,6 +11,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 $theme_uri       = get_template_directory_uri();
 $contact_url     = function_exists( 'rajtechbd_get_page_url' ) ? rajtechbd_get_page_url( 'contact' ) : esc_url( home_url( '/contact/' ) );
+$nestapi_url     = function_exists( 'rajtechbd_get_page_url' ) ? rajtechbd_get_page_url( 'nestapi' ) : esc_url( home_url( '/nestapi/' ) );
+$is_nestapi_page = is_page_template( 'page-nestapi.php' ) || is_page( 'nestapi' ) || ( function_exists( 'rajtechbd_is_request_slug' ) && rajtechbd_is_request_slug( array( 'nestapi', 'nestapi-framework' ) ) );
 $is_main_landing = is_front_page() || is_home();
 ?><!DOCTYPE html>
 <html <?php language_attributes(); ?> class="scroll-smooth">
@@ -28,67 +30,111 @@ $is_main_landing = is_front_page() || is_home();
   </script>
   <?php wp_head(); ?>
 </head>
-<body <?php body_class( 'bg-white text-[#0F172A] antialiased selection:bg-[#C4112F] selection:text-white' ); ?>>
+<body <?php body_class( 'bg-white text-[#080707] antialiased selection:bg-[#C4112F] selection:text-white' ); ?>>
 <?php wp_body_open(); ?>
 
-  <!-- ================= YOUTUBE-STYLE TOP NAVIGATION PROGRESS BAR ================= -->
+  <!-- ================= GPU-COMPOSITED YOUTUBE-STYLE TOP NAVIGATION PROGRESS BAR ================= -->
   <div id="rajtech-top-progress" class="rajtech-top-nav-bar" role="progressbar" aria-label="Page navigation progress" aria-hidden="true">
+    <div class="rajtech-top-nav-fill"></div>
     <div class="rajtech-top-nav-glow"></div>
   </div>
 
-  <!-- Lightweight YouTube-Style Top Navigation Progress Controller -->
+  <!-- Silky 60/120fps rAF Asymptotic Top Navigation Progress Controller -->
   <script>
   (function() {
     var progressBar = document.getElementById('rajtech-top-progress');
     var progress = 0;
-    var progressTimer = null;
+    var rafId = null;
+    var finishTimer = null;
+    var resetTimer = null;
     var isNavigating = false;
+    var phase = 'idle'; // idle | burst | trickle | completing
+    var lastTs = 0;
 
-    function setWidth(val) {
+    function applyProgress(val) {
       if (!progressBar) progressBar = document.getElementById('rajtech-top-progress');
       if (!progressBar) return;
-      progress = val;
-      progressBar.style.width = val + '%';
+      progress = Math.max(0, Math.min(1, val));
+      progressBar.style.setProperty('--nav-progress', progress.toFixed(5));
     }
 
-    function trickle() {
-      if (!isNavigating) return;
-      if (progress < 92) {
-        var delta = (94 - progress) * 0.12;
-        if (delta < 0.4) delta = 0.4;
-        setWidth(Math.min(progress + delta, 92));
+    function stopLoop() {
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
       }
     }
 
-    function startNavProgress() {
+    function stepLoop(ts) {
+      if (!isNavigating || phase === 'completing') {
+        rafId = null;
+        return;
+      }
+
+      var dt = lastTs ? Math.min((ts - lastTs) / 16.6667, 2.5) : 1;
+      lastTs = ts;
+
+      if (phase === 'burst') {
+        progress += (0.38 - progress) * Math.min(1, 0.22 * dt);
+        if (progress >= 0.35) {
+          phase = 'trickle';
+        }
+      } else if (phase === 'trickle') {
+        // Asymptotic exponential damping toward 0.94 so it never stalls or jerks
+        progress += (0.94 - progress) * Math.min(1, 0.035 * dt);
+      }
+
+      applyProgress(progress);
+
+      if (progress < 0.9395) {
+        rafId = requestAnimationFrame(stepLoop);
+      } else {
+        rafId = null;
+      }
+    }
+
+    function startNavProgress(initialVal) {
       if (!progressBar) progressBar = document.getElementById('rajtech-top-progress');
       if (!progressBar) return;
-      if (isNavigating) return;
+      if (isNavigating && phase !== 'completing') return;
+
+      clearTimeout(finishTimer);
+      clearTimeout(resetTimer);
+      stopLoop();
+
       isNavigating = true;
+      phase = 'burst';
+      lastTs = 0;
 
-      clearInterval(progressTimer);
       progressBar.classList.remove('completing', 'fade-out');
+      applyProgress(typeof initialVal === 'number' ? initialVal : 0.06);
       progressBar.classList.add('active');
-      setWidth(18);
 
-      progressTimer = setInterval(trickle, 160);
+      rafId = requestAnimationFrame(stepLoop);
     }
 
     function finishNavProgress() {
       if (!progressBar) progressBar = document.getElementById('rajtech-top-progress');
       if (!progressBar) return;
-      clearInterval(progressTimer);
-      setWidth(100);
-      progressBar.classList.add('completing');
+      if (!isNavigating && !progressBar.classList.contains('active')) return;
 
-      setTimeout(function() {
+      clearTimeout(finishTimer);
+      clearTimeout(resetTimer);
+      stopLoop();
+
+      phase = 'completing';
+      progressBar.classList.add('active', 'completing');
+      applyProgress(1);
+
+      finishTimer = setTimeout(function() {
         progressBar.classList.add('fade-out');
-        setTimeout(function() {
+        resetTimer = setTimeout(function() {
           progressBar.classList.remove('active', 'completing', 'fade-out');
-          setWidth(0);
+          applyProgress(0);
           isNavigating = false;
-        }, 280);
-      }, 200);
+          phase = 'idle';
+        }, 230);
+      }, 220);
     }
 
     window.RajTechNavProgress = {
@@ -96,32 +142,27 @@ $is_main_landing = is_front_page() || is_home();
       finish: finishNavProgress
     };
 
-    // On page arrival: smooth progression to 100%
-    var preloader = document.getElementById('rajtech-preloader');
-    var isFullPreloaderActive = preloader && preloader.style.display !== 'none' && !document.documentElement.classList.contains('rajtech-session-active');
-    
+    // On page arrival: smooth glide to scaleX(1) unless first-visit full preloader is active
+    var isSessionActive = document.documentElement.classList.contains('rajtech-session-active');
+    var isMainLanding = <?php echo $is_main_landing ? 'true' : 'false'; ?>;
+    var isFullPreloaderActive = isMainLanding && !isSessionActive;
+
     if (!isFullPreloaderActive && progressBar) {
-      progressBar.classList.add('active');
-      setWidth(22);
-      
-      var advanceTimer = setTimeout(function() {
-        setWidth(75);
-      }, 70);
+      startNavProgress(0.24);
 
       var completeArrival = function() {
-        clearTimeout(advanceTimer);
-        setTimeout(finishNavProgress, 90);
+        finishNavProgress();
       };
 
       if (document.readyState === 'complete') {
-        completeArrival();
+        requestAnimationFrame(completeArrival);
       } else {
-        window.addEventListener('load', completeArrival);
-        setTimeout(completeArrival, 400); // graceful fallback
+        window.addEventListener('load', completeArrival, { once: true });
+        setTimeout(completeArrival, 360);
       }
     }
 
-    // Intercept internal link clicks to trigger YouTube-style progress
+    // Intercept internal link clicks for immediate GPU-composited progress feedback
     document.addEventListener('click', function(e) {
       var link = e.target.closest('a');
       if (!link || !link.href) return;
@@ -153,22 +194,35 @@ $is_main_landing = is_front_page() || is_home();
         return;
       }
 
-      startNavProgress();
+      startNavProgress(0.08);
     }, true);
 
-    // If navigating away, smoothly glide progress to 95%
+    // On page unload, accelerate smoothly toward 1
     window.addEventListener('beforeunload', function() {
       if (progressBar && isNavigating) {
-        setWidth(95);
+        stopLoop();
+        progressBar.classList.add('completing');
+        applyProgress(1);
       }
     });
 
-    // Handle browser bfcache navigation
+    // Handle browser bfcache navigation cleanly
     window.addEventListener('pageshow', function(e) {
       if (e.persisted && progressBar) {
-        progressBar.classList.remove('active', 'completing', 'fade-out');
-        setWidth(0);
-        isNavigating = false;
+        clearTimeout(finishTimer);
+        clearTimeout(resetTimer);
+        stopLoop();
+        progressBar.classList.add('active', 'completing');
+        applyProgress(1);
+        finishTimer = setTimeout(function() {
+          progressBar.classList.add('fade-out');
+          resetTimer = setTimeout(function() {
+            progressBar.classList.remove('active', 'completing', 'fade-out');
+            applyProgress(0);
+            isNavigating = false;
+            phase = 'idle';
+          }, 220);
+        }, 160);
       }
     });
   })();
@@ -280,46 +334,47 @@ $is_main_landing = is_front_page() || is_home();
   </script>
 <?php endif; ?>
 
-  <!-- ================= 0. ENTERPRISE TOP MICRO-HEADER BAR ================= -->
-  <div id="rajtech-top-bar" class="rajtech-top-bar hidden lg:block bg-[#0B1528] text-white text-[12px] font-medium border-b border-[#1E3352]/70 py-2.5">
+  <!-- ================= 0. ARCHITECTURAL WHITE TOP MICRO-HEADER BAR ================= -->
+  <div id="rajtech-top-bar" class="rajtech-top-bar hidden lg:block bg-[#FAFAFA] text-[#323232] text-[11.5px] font-medium border-b border-[#E4E4E7] py-2">
     <div class="max-w-[1280px] mx-auto px-6 flex items-center justify-between">
       
       <!-- Left: Location & Realtime SLA indicator -->
-      <div class="flex items-center gap-5">
-        <span class="inline-flex items-center gap-1.5 text-slate-300">
-          <span class="w-2 h-2 rounded-full bg-[#10B981] pulse-dot"></span>
-          <span class="font-mono-tag font-bold text-white uppercase text-[11px] tracking-wider">Dhaka HQ:</span>
-          Kuril, Vatara, Dhaka-1229
+      <div class="flex items-center gap-4">
+        <span class="inline-flex items-center gap-2 text-[#323232]">
+          <span class="w-1.5 h-1.5 rounded-[1px] bg-[#C4112F]" aria-hidden="true"></span>
+          <span class="font-mono-tag font-bold text-[#080707] uppercase text-[10.5px] tracking-wider">Dhaka HQ:</span>
+          <span>Kuril, Vatara, Dhaka-1229</span>
         </span>
-        <span class="text-slate-600">|</span>
-        <span class="text-slate-300">
-          <span class="text-[#38BDF8] font-bold font-mono-tag">SLA Response:</span> &lt; 15 min for critical incidents
+        <span class="text-[#D4D4D8]" aria-hidden="true">|</span>
+        <span class="text-[#323232]">
+          <span class="text-[#C4112F] font-bold font-mono-tag">SLA Response:</span> &lt; 15 min for critical incidents
         </span>
       </div>
 
       <!-- Right: Direct Telephone, WhatsApp, and Primary Email -->
-      <div class="flex items-center gap-6">
-        <a href="https://wa.me/8801758522846" target="_blank" rel="noopener" class="text-slate-300 hover:text-[#38BDF8] flex items-center gap-1.5 transition-colors">
-          <span class="text-[#10B981]">●</span> WhatsApp: +8801758522846
+      <div class="flex items-center gap-5">
+        <a href="https://wa.me/8801758522846" target="_blank" rel="noopener" class="text-[#323232] hover:text-[#C4112F] flex items-center gap-1.5 transition-colors font-mono-tag text-[11px]">
+          <span class="w-1.5 h-1.5 rounded-[1px] bg-[#080707]" aria-hidden="true"></span>
+          <span>WhatsApp: +8801758522846</span>
         </a>
-        <span class="text-slate-600">|</span>
-        <a href="mailto:info@rajtechbd.com" class="text-slate-300 hover:text-white transition-colors" title="Primary Email">
+        <span class="text-[#D4D4D8]" aria-hidden="true">|</span>
+        <a href="mailto:info@rajtechbd.com" class="text-[#323232] hover:text-[#080707] transition-colors font-mono-tag text-[11px]" title="Primary Email">
           info@rajtechbd.com
         </a>
-        <span class="text-slate-600">|</span>
-        <span class="text-emerald-400 font-mono-tag text-[11px] font-bold">
-          Systems: 99.98% Operational
+        <span class="text-[#D4D4D8]" aria-hidden="true">|</span>
+        <span class="text-[#080707] font-mono-tag text-[10.5px] font-bold tracking-wide">
+          Systems: <span class="text-[#C4112F]">99.98%</span> Operational
         </span>
       </div>
 
     </div>
   </div>
 
-  <!-- ================= 1. PROFESSIONAL SCROLL-RESPONSIVE MAIN NAVBAR ================= -->
+  <!-- ================= 1. ARCHITECTURAL SCROLL-RESPONSIVE MAIN NAVBAR ================= -->
   <header id="rajtech-main-navbar" class="rajtech-main-navbar">
-    <div class="rajtech-navbar-inner max-w-[1280px] mx-auto px-6 h-20 flex items-center justify-between">
+    <div class="rajtech-navbar-inner max-w-[1280px] mx-auto px-6 h-[76px] flex items-center justify-between">
       
-      <!-- Attached Brand Logo -->
+      <!-- Brand Logo -->
       <div class="flex items-center">
         <?php if ( has_custom_logo() ) : ?>
           <div class="site-logo">
@@ -333,7 +388,7 @@ $is_main_landing = is_front_page() || is_home();
                  height="72" 
                  decoding="async"
                  fetchpriority="high"
-                 class="h-9 sm:h-10 md:h-11 w-auto max-w-[170px] sm:max-w-[200px] object-contain transition-transform group-hover:scale-102"
+                 class="h-8 sm:h-9 md:h-10 w-auto max-w-[165px] sm:max-w-[195px] object-contain"
                  style="aspect-ratio: 300 / 72;"
                  onerror="this.onerror=null;this.src='<?php echo esc_url( $theme_uri . '/assets/images/black-logo-1.png' ); ?>';">
           </a>
@@ -341,7 +396,7 @@ $is_main_landing = is_front_page() || is_home();
       </div>
 
       <!-- Desktop Primary Navigation with Dropdowns -->
-      <nav class="hidden lg:flex items-center">
+      <nav class="hidden lg:flex items-center" aria-label="Primary Navigation">
         <?php
         wp_nav_menu( array(
             'theme_location' => 'primary',
@@ -353,23 +408,21 @@ $is_main_landing = is_front_page() || is_home();
       </nav>
 
       <!-- Right Action CTAs & Mobile Toggle -->
-      <div class="flex items-center gap-3.5">
-        <!-- Direct WhatsApp Quick Chat Pill (Desktop) -->
-        <a href="https://wa.me/8801758522846" target="_blank" rel="noopener" class="hidden xl:inline-flex items-center gap-2 px-3.5 py-2 rounded-[6px] bg-[#F8FAFC] border border-[#E2E8F0] text-xs font-bold text-[#0F172A] hover:border-[#10B981] hover:text-[#15803D] transition-all">
-          <svg class="w-4 h-4 text-[#10B981]" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
-          </svg>
-          <span>Chat on WhatsApp</span>
+      <div class="flex items-center gap-2.5">
+        <!-- NestAPI Open-Source Framework Dedicated Page CTA -->
+        <a href="<?php echo $nestapi_url; ?>" class="hidden md:inline-flex items-center gap-2 px-3.5 py-2.5 rounded-[2px] text-xs font-bold font-mono-tag uppercase tracking-wider transition-colors <?php echo $is_nestapi_page ? 'bg-[#080707] border border-[#080707] text-white' : 'bg-[#FAFAFA] border border-[#E4E4E7] text-[#080707] hover:border-[#080707] hover:bg-white'; ?>"<?php echo $is_nestapi_page ? ' aria-current="page"' : ''; ?>>
+          <span class="w-1.5 h-1.5 rounded-[1px] bg-[#C4112F]" aria-hidden="true"></span>
+          <span>NestAPI</span>
         </a>
 
-        <!-- Schedule Consultation CTA (Hidden on mobile navbar as requested, visible on tab & desktop) -->
-        <a id="rajtechbd-navbar-schedule-btn" href="<?php echo $contact_url; ?>" data-open-meeting-modal class="hidden md:inline-flex items-center justify-center px-5 py-2.5 rounded-[6px] bg-[#C4112F] text-white font-bold text-sm tracking-wide hover:bg-[#A30E27] hover-lift transition-all shadow-xs">
-          Schedule Consultation
+        <!-- Schedule Consultation CTA (Hidden on mobile navbar, visible on tablet & desktop) -->
+        <a id="rajtechbd-navbar-schedule-btn" href="<?php echo $contact_url; ?>" data-open-meeting-modal class="btn-liquid hidden md:inline-flex items-center justify-center px-5 py-2.5 rounded-[2px] font-bold text-xs uppercase font-mono-tag tracking-wider">
+          <span>Schedule Consultation</span>
         </a>
 
         <!-- Mobile Menu Hamburger Button -->
-        <button id="mobile-menu-toggle" type="button" class="lg:hidden inline-flex items-center justify-center p-2 rounded-md text-[#0F172A] hover:bg-[#F1F5F9] focus:outline-none" aria-label="Toggle navigation menu">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <button id="mobile-menu-toggle" type="button" class="lg:hidden inline-flex items-center justify-center p-2 rounded-[2px] border border-[#E4E4E7] text-[#080707] hover:border-[#080707] hover:bg-[#FAFAFA] focus:outline-none" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu-drawer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
           </svg>
         </button>
@@ -382,12 +435,12 @@ $is_main_landing = is_front_page() || is_home();
   <div id="rajtech-header-spacer" class="rajtech-header-spacer" aria-hidden="true"></div>
 
   <!-- Mobile Menu Overlay -->
-  <div id="mobile-menu-overlay" class="hidden fixed inset-0 bg-slate-950/60 z-50 backdrop-blur-xs transition-opacity duration-300"></div>
+  <div id="mobile-menu-overlay" class="hidden fixed inset-0 bg-[#080707]/60 z-50 backdrop-blur-xs transition-opacity duration-300"></div>
 
   <!-- Mobile Slide-out Drawer -->
-  <aside id="mobile-menu-drawer" class="hidden fixed top-0 right-0 w-84 max-w-[85vw] h-full bg-white z-50 shadow-2xl p-6 flex flex-col justify-between overflow-y-auto">
+  <aside id="mobile-menu-drawer" class="hidden fixed top-0 right-0 w-84 max-w-[88vw] h-full bg-white z-50 border-l border-[#E4E4E7] shadow-2xl p-6 flex flex-col justify-between overflow-y-auto" aria-label="Mobile Navigation Drawer">
     <div>
-      <div class="flex items-center justify-between pb-6 border-b border-[#F1F5F9] mb-6">
+      <div class="flex items-center justify-between pb-5 border-b border-[#E4E4E7] mb-5">
         <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="flex items-center" aria-label="<?php echo esc_attr( get_bloginfo( 'name', 'display' ) ); ?>">
           <img src="https://rajtechbd.com/wp-content/uploads/2024/09/black-logo-1.png" 
                alt="<?php echo esc_attr( get_bloginfo( 'name', 'display' ) ); ?> Logo" 
@@ -395,19 +448,19 @@ $is_main_landing = is_front_page() || is_home();
                height="72"
                loading="lazy"
                decoding="async"
-               class="h-9 sm:h-10 w-auto max-w-[165px] xs:max-w-[185px] object-contain transition-opacity hover:opacity-95"
+               class="h-8 sm:h-9 w-auto max-w-[165px] object-contain"
                style="aspect-ratio: 300 / 72;"
                onerror="this.onerror=null;this.src='<?php echo esc_url( $theme_uri . '/assets/images/black-logo-1.png' ); ?>';">
         </a>
-        <button id="mobile-menu-close" type="button" class="p-2 text-slate-500 hover:text-slate-800" aria-label="Close navigation menu">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <button id="mobile-menu-close" type="button" class="p-2 rounded-[2px] border border-[#E4E4E7] text-[#323232] hover:text-[#080707] hover:border-[#080707]" aria-label="Close navigation menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
           </svg>
         </button>
       </div>
 
       <!-- Mobile Navigation Links -->
-      <nav class="mb-8">
+      <nav class="mb-8" aria-label="Mobile Navigation">
         <?php
         wp_nav_menu( array(
             'theme_location' => 'primary',
@@ -420,16 +473,17 @@ $is_main_landing = is_front_page() || is_home();
     </div>
 
     <!-- Mobile Drawer Footer CTA & Contact -->
-    <div class="pt-6 border-t border-[#F1F5F9] space-y-3">
-      <a id="rajtechbd-mobile-schedule-btn" href="<?php echo $contact_url; ?>" data-open-meeting-modal class="w-full inline-flex items-center justify-center px-5 py-3 rounded-[6px] bg-[#C4112F] text-white font-bold text-sm tracking-wide hover:bg-[#A30E27] transition-all">
-        Schedule Consultation
+    <div class="pt-5 border-t border-[#E4E4E7] space-y-2.5">
+      <a href="<?php echo $nestapi_url; ?>" class="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-[2px] text-xs font-bold font-mono-tag uppercase tracking-wider transition-colors <?php echo $is_nestapi_page ? 'bg-[#080707] border border-[#080707] text-white' : 'bg-[#FAFAFA] border border-[#D4D4D8] text-[#080707] hover:border-[#080707]'; ?>"<?php echo $is_nestapi_page ? ' aria-current="page"' : ''; ?>>
+        <span class="w-1.5 h-1.5 rounded-[1px] bg-[#C4112F]" aria-hidden="true"></span>
+        <span>NestAPI Framework</span>
       </a>
-      <a href="https://wa.me/8801758522846" target="_blank" rel="noopener" class="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-[6px] bg-[#F0FDF4] border border-[#86EFAC] text-[#15803D] font-bold text-xs tracking-wide">
-        WhatsApp: +8801758522846
+      <a id="rajtechbd-mobile-schedule-btn" href="<?php echo $contact_url; ?>" data-open-meeting-modal class="btn-liquid w-full inline-flex items-center justify-center px-5 py-3 rounded-[2px] font-bold text-xs font-mono-tag uppercase tracking-wider">
+        <span>Schedule Consultation</span>
       </a>
-      <div class="text-xs text-[#64748B] text-center pt-2 space-y-1">
+      <div class="text-xs text-[#71717A] text-center pt-2 space-y-1 font-mono-tag">
         <div>Kuril, Vatara, Dhaka-1229</div>
-        <div>Primary: <a href="mailto:info@rajtechbd.com" class="text-[#0284C7] font-semibold">info@rajtechbd.com</a></div>
+        <div>Primary: <a href="mailto:info@rajtechbd.com" class="text-[#C4112F] font-semibold hover:underline">info@rajtechbd.com</a></div>
       </div>
     </div>
   </aside>

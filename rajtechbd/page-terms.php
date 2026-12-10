@@ -19,27 +19,36 @@ if ( rajtechbd_is_elementor_active() ) :
 else :
 ?>
 
-  <!-- Header Banner -->
-  <section class="bg-[#F8FAFC] py-16 border-b border-[#F1F5F9] bg-grid-pattern">
+<main id="primary" class="site-main">
+
+  <!-- Pure White Header Banner -->
+  <section class="bg-white py-16 border-b border-[#E4E4E7]">
     <div class="max-w-[960px] mx-auto px-6">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#BAE6FD] text-[#0284C7] text-xs font-mono-tag font-bold tracking-wider uppercase mb-3 shadow-xs">
-        LEGAL &amp; COMMERCIAL CONTRACT TERMS
+      <nav class="flex items-center gap-2 text-xs font-mono-tag text-[#71717A] mb-6" aria-label="Breadcrumb">
+        <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="hover:text-[#080707] transition-colors">Home</a>
+        <span>/</span>
+        <span class="text-[#C4112F] font-semibold">Terms &amp; Conditions</span>
+      </nav>
+
+      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-[2px] bg-[#FAFAFA] border border-[#E4E4E7] text-[#C4112F] text-[11px] font-mono-tag font-bold tracking-[0.12em] uppercase mb-4">
+        <span class="w-1.5 h-1.5 rounded-[1px] bg-[#C4112F]" aria-hidden="true"></span>
+        <span>LEGAL &amp; COMMERCIAL CONTRACT TERMS</span>
       </div>
-      <h1 class="text-3xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight mb-2">
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#080707] tracking-[-0.03em] mb-3">
         Terms &amp; Conditions of Service
       </h1>
-      <p class="text-xs font-mono-tag text-[#64748B]">
-        Effective Date: January 1, 2026 • RajTech BD Limited (Incorporated in Dhaka, Bangladesh)
+      <p class="text-xs font-mono-tag text-[#71717A]">
+        Effective Date: January 1, 2026 &bull; RajTech BD Limited (Incorporated in Dhaka, Bangladesh)
       </p>
     </div>
   </section>
 
   <!-- Legal Body -->
   <article class="py-16 bg-white">
-    <div class="max-w-[960px] mx-auto px-6 entry-content text-[16px] leading-[1.8] text-[#334155]">
+    <div class="max-w-[960px] mx-auto px-6 entry-content text-[16px] leading-[1.82] text-[#323232]">
       
-      <div class="bg-[#F8FAFC] border-l-4 border-[#0284C7] p-5 rounded-r-lg mb-8">
-        <p class="text-sm m-0 text-[#1E293B]">
+      <div class="bg-[#FAFAFA] border border-[#E4E4E7] border-l-2 border-l-[#C4112F] p-5 rounded-r-[2px] mb-10">
+        <p class="text-sm m-0 text-[#080707]">
           <strong>Corporate Overview:</strong> These Terms and Conditions govern the provision of software engineering, custom ERP platforms, web development, mobile applications, and AI system engineering provided by <strong>RajTech BD Limited</strong> (Registration in Bangladesh under the Companies Act, 1994).
         </p>
       </div>
@@ -78,8 +87,8 @@ else :
       </p>
 
       <h2>6. Corporate Contacts</h2>
-      <div class="bg-[#F8FAFC] p-6 rounded-lg border border-[#E2E8F0] not-italic">
-        <p class="m-0"><strong>RajTech BD Limited</strong></p>
+      <div class="bg-[#FAFAFA] p-6 rounded-[2px] border border-[#E4E4E7] not-italic">
+        <p class="m-0"><strong class="text-[#080707]">RajTech BD Limited</strong></p>
         <p class="m-0">Corporate Headquarters: House Kha-92/1, Kuril, Vatara, Dhaka-1229, Bangladesh.</p>
         <p class="m-0">Primary Email: <a href="mailto:info@rajtechbd.com">info@rajtechbd.com</a></p>
         <p class="m-0">Telephone / WhatsApp: <a href="https://wa.me/8801758522846">+8801758522846</a></p>
@@ -87,6 +96,8 @@ else :
 
     </div>
   </article>
+
+</main>
 
 <?php
 endif;

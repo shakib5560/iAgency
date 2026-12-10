@@ -600,6 +600,7 @@ function rajtechbd_job_application_columns( $columns ) {
         'applicant_resume'     => __( 'Resume (Google Drive)', 'rajtechbd' ),
         'application_status'   => __( 'Status', 'rajtechbd' ),
         'date'                 => __( 'Submitted Date', 'rajtechbd' ),
+        'rajtechbd_actions'    => __( 'Actions', 'rajtechbd' ),
     );
 }
 add_filter( 'manage_job_application_posts_columns', 'rajtechbd_job_application_columns' );
@@ -647,9 +648,59 @@ function rajtechbd_job_application_custom_column( $column, $post_id ) {
 
             echo '<span style="background:' . $bg . '; color:' . $color . '; padding:3px 8px; border-radius:4px; font-weight:bold; font-size:11px; text-transform:uppercase;">' . esc_html( $status ) . '</span>';
             break;
+
+        case 'rajtechbd_actions':
+            $edit_url = get_edit_post_link( $post_id );
+            $label    = get_post_meta( $post_id, '_applicant_name', true );
+            if ( ! $label ) {
+                $label = get_the_title( $post_id );
+            }
+            echo '<div class="rajtechbd-cpt-row-actions-col">';
+            if ( $edit_url ) {
+                echo '<a href="' . esc_url( $edit_url ) . '" class="button button-small">' . esc_html__( 'View', 'rajtechbd' ) . '</a>';
+            }
+            echo '<button type="button" class="button button-small rajtechbd-cpt-row-delete" data-id="' . esc_attr( (string) $post_id ) . '" data-label="' . esc_attr( $label ) . '">' . esc_html__( 'Delete', 'rajtechbd' ) . '</button>';
+            echo '</div>';
+            break;
     }
 }
 add_action( 'manage_job_application_posts_custom_column', 'rajtechbd_job_application_custom_column', 10, 2 );
+
+/**
+ * 8b. Position Filter Dropdown for Job Applications (General vs Job Opening-specific)
+ */
+function rajtechbd_job_application_position_filter_dropdown( $post_type ) {
+    if ( 'job_application' !== $post_type ) {
+        return;
+    }
+    $selected = isset( $_GET['rajtechbd_position_filter'] ) ? sanitize_text_field( wp_unslash( $_GET['rajtechbd_position_filter'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+    ?>
+    <select name="rajtechbd_position_filter" id="rajtechbd-position-filter">
+        <option value=""><?php esc_html_e( 'All Application Types', 'rajtechbd' ); ?></option>
+        <option value="__general__" <?php selected( $selected, '__general__' ); ?>><?php esc_html_e( 'General Applications', 'rajtechbd' ); ?></option>
+        <option value="__specific__" <?php selected( $selected, '__specific__' ); ?>><?php esc_html_e( 'Job Opening Applications', 'rajtechbd' ); ?></option>
+    </select>
+    <?php
+}
+add_action( 'restrict_manage_posts', 'rajtechbd_job_application_position_filter_dropdown' );
+
+function rajtechbd_filter_job_applications_by_position( $query ) {
+    if ( ! is_admin() || ! $query->is_main_query() ) {
+        return;
+    }
+    if ( 'job_application' !== $query->get( 'post_type' ) ) {
+        return;
+    }
+    $pos_filter = isset( $_GET['rajtechbd_position_filter'] ) ? sanitize_text_field( wp_unslash( $_GET['rajtechbd_position_filter'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+    if ( '' === $pos_filter || ! function_exists( 'rajtechbd_build_job_application_position_meta_query' ) ) {
+        return;
+    }
+    $meta_query = rajtechbd_build_job_application_position_meta_query( $pos_filter );
+    if ( ! empty( $meta_query ) ) {
+        $query->set( 'meta_query', $meta_query );
+    }
+}
+add_action( 'pre_get_posts', 'rajtechbd_filter_job_applications_by_position' );
 
 /**
  * 9. Custom Meta Box: Clean Application Review Dashboard in Admin

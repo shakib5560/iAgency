@@ -64,8 +64,8 @@ class RajTechBD_Meeting_Settings {
         return array(
             // Popup configuration
             'modal_enabled'            => true,
-            'popup_enabled'            => true,
-            'popup_scope'              => 'all_pages', // 'all_pages' | 'landing_page' | 'disabled'
+            'popup_enabled'            => false,
+            'popup_scope'              => 'disabled', // 'all_pages' | 'landing_page' | 'disabled'
             'popup_delay_seconds'      => 3,
             'popup_title'              => __( 'Schedule a Meeting', 'rajtechbd' ),
             'popup_subtitle'           => __( 'Select an available day and time slot to connect with our team.', 'rajtechbd' ),
@@ -107,6 +107,16 @@ class RajTechBD_Meeting_Settings {
 
         if ( ! is_array( $saved ) ) {
             $saved = array();
+        }
+
+        // One-time migration: disable automatic page-load popup so it opens only on button click unless re-enabled in Admin.
+        if ( ! get_option( 'rajtechbd_meeting_autopopup_disabled_v1' ) ) {
+            if ( ! empty( $saved ) && ( ! isset( $saved['popup_scope'] ) || 'disabled' !== $saved['popup_scope'] || ! empty( $saved['popup_enabled'] ) ) ) {
+                $saved['popup_scope']   = 'disabled';
+                $saved['popup_enabled'] = false;
+                update_option( self::OPTION_KEY, $saved );
+            }
+            update_option( 'rajtechbd_meeting_autopopup_disabled_v1', 1, false );
         }
 
         $merged = array_merge( $defaults, $saved );
@@ -172,14 +182,14 @@ class RajTechBD_Meeting_Settings {
         $modal_enabled = array_key_exists( 'modal_enabled', $raw ) ? ! empty( $raw['modal_enabled'] ) : true;
         $popup_scope   = isset( $raw['popup_scope'] ) ? sanitize_key( wp_unslash( $raw['popup_scope'] ) ) : '';
         if ( '' === $popup_scope ) {
-            if ( array_key_exists( 'popup_enabled', $raw ) && empty( $raw['popup_enabled'] ) ) {
-                $popup_scope = 'disabled';
-            } else {
+            if ( array_key_exists( 'popup_enabled', $raw ) && ! empty( $raw['popup_enabled'] ) ) {
                 $popup_scope = 'all_pages';
+            } else {
+                $popup_scope = 'disabled';
             }
         }
         if ( ! in_array( $popup_scope, array( 'landing_page', 'all_pages', 'disabled' ), true ) ) {
-            $popup_scope = 'all_pages';
+            $popup_scope = 'disabled';
         }
         $popup_enabled       = ( 'disabled' !== $popup_scope );
         $popup_delay_seconds = isset( $raw['popup_delay_seconds'] ) ? max( 0, min( 60, (int) $raw['popup_delay_seconds'] ) ) : $defaults['popup_delay_seconds'];
