@@ -1029,7 +1029,7 @@ else :
             <span class="text-[#C4112F]">02</span>
           </div>
           <div class="raj-media-frame aspect-[16/10] overflow-hidden border-b border-[#E4E4E7] bg-[#F4F4F5]">
-            <img src="https://rajtechbd.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-09-at-5.15.31-AM.jpeg" 
+            <img src="https://rajtechbd.com/wp-content/uploads/2026/12/Casual-Developer-Workspace-Portrait1.png" 
                  alt="Full-Stack & AI Engineering Team" 
                  width="800"
                  height="500"
