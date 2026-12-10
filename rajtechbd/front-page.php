@@ -931,7 +931,7 @@ else :
 
       <!-- Editorial Team Spread (Clean Unobscured Portrait + Editorial Panel Below) -->
       <div class="border border-[#E4E4E7] rounded-[2px] overflow-hidden mb-10 bg-white reveal">
-        <div class="raj-media-frame h-[360px] sm:h-[460px] lg:h-[540px] w-full overflow-hidden bg-[#F4F4F5] border-b border-[#E4E4E7]">
+        <div class="raj-media-frame raj-media-frame--team-group h-[360px] sm:h-[460px] lg:h-[540px] w-full overflow-hidden bg-[#F4F4F5] border-b border-[#E4E4E7]">
           <img src="https://rajtechbd.com/wp-content/uploads/2026/11/Gemini_Generated_Image_qvam3mqvam3mqvam12-1.jpeg" 
                alt="RajTech BD Limited Core Leadership & Principal Engineering Team" 
                width="1280"

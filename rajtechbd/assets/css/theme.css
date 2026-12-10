@@ -1459,3 +1459,9 @@ html.rajtech-session-active #rajtech-preloader {
   object-fit: cover !important;
   object-position: center center !important;
 }
+
+/* Top-anchored wide group photo framing so heads and faces are never cropped */
+.raj-media-frame--team-group > img,
+.site-main .raj-media-frame--team-group > img.object-cover {
+  object-position: center 15% !important;
+}

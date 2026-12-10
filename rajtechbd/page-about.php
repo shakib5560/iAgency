@@ -553,7 +553,7 @@ else :
       
       <!-- Unobscured Team Spread + Editorial Details Below -->
       <div class="rounded-[2px] overflow-hidden border border-[#E4E4E7] mb-10 bg-white reveal">
-        <div class="raj-media-frame h-[340px] sm:h-[460px] w-full overflow-hidden bg-[#F4F4F5] border-b border-[#E4E4E7]">
+        <div class="raj-media-frame raj-media-frame--team-group h-[340px] sm:h-[460px] w-full overflow-hidden bg-[#F4F4F5] border-b border-[#E4E4E7]">
           <img src="https://rajtechbd.com/wp-content/uploads/2026/11/Gemini_Generated_Image_qvam3mqvam3mqvam12-1.jpeg" 
                alt="RajTech BD Limited Core Engineering Team, Engineer Level One, and Interns" 
                width="1280"
