@@ -45,9 +45,9 @@
       --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
       --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-      --radius-lg: 2px;
-      --radius-md: 2px;
-      --radius-sm: 2px;
+      --radius-lg: 0px;
+      --radius-md: 0px;
+      --radius-sm: 0px;
     }
 
     *, *::before, *::after {
@@ -172,7 +172,7 @@
       align-items: center;
       gap: 6px;
       padding: 7px 12px;
-      border-radius: 2px;
+      border-radius: 0px;
       background: #ffffff;
       border: 1px solid #e4e4e7;
       font-family: var(--font-mono);
@@ -195,7 +195,7 @@
       align-items: center;
       gap: 10px;
       padding: 7px 14px;
-      border-radius: 2px;
+      border-radius: 0px;
       background: rgba(255, 255, 255, 0.92);
       -webkit-
       border: 1px solid var(--glass-border-strong);
@@ -255,7 +255,7 @@
 
     .ambient-orb {
       position: absolute;
-      border-radius: 50%;
+      border-radius: 0px;
       /* zero-blur GPU-friendly radial glow */
       opacity: 0.95;
       transition: transform 0.9s var(--ease-out-expo), opacity 0.8s ease;
@@ -351,7 +351,7 @@
     .eyebrow-dot {
       width: 6px;
       height: 6px;
-      border-radius: 1px;
+      border-radius: 0px;
       background: var(--brand-red);
       display: inline-block;
     }
@@ -385,7 +385,7 @@
       align-items: center;
       gap: 8px;
       padding: 8px 16px;
-      border-radius: 2px;
+      border-radius: 0px;
       background: var(--glass-bg-strong);
       -webkit-
       border: 1px solid var(--glass-border-strong);
@@ -401,7 +401,7 @@
       background: var(--glass-bg);
       -webkit-
       border: 1px solid var(--glass-border);
-      border-radius: var(--radius-md);
+      border-radius: 0px;
       box-shadow: var(--glass-shadow);
       transition: transform 0.28s var(--ease-out-expo), box-shadow 0.28s var(--ease-out-expo), border-color 0.25s ease;
     }
@@ -417,7 +417,7 @@
       align-items: center;
       gap: 6px;
       padding: 5px 11px;
-      border-radius: 2px;
+      border-radius: 0px;
       font-family: var(--font-mono);
       font-size: 11px;
       font-weight: 700;
@@ -473,7 +473,7 @@
       align-items: center;
       gap: 8px;
       padding: 7px 15px;
-      border-radius: 2px;
+      border-radius: 0px;
       background: rgba(255, 255, 255, 0.94);
       border: 1px solid var(--glass-border-strong);
       font-family: var(--font-mono);
@@ -489,7 +489,7 @@
     .s1-pill-dot {
       width: 7px;
       height: 7px;
-      border-radius: 50%;
+      border-radius: 0px;
       background: var(--brand-red);
     }
 
@@ -521,7 +521,7 @@
       border-top: 1px solid rgba(8, 7, 7, 0.09);
       border-right: 1px solid rgba(8, 7, 7, 0.09);
       border-bottom: 1px solid rgba(8, 7, 7, 0.09);
-      border-radius: 0 12px 12px 0;
+      border-radius: 0px;
       font-size: clamp(0.94rem, 1.08vw, 1.04rem);
       line-height: 1.56;
       color: var(--ink-primary);
@@ -559,7 +559,7 @@
     .s1-visual-frame {
       position: relative;
       padding: 16px;
-      border-radius: 24px;
+      border-radius: 0px;
       background: rgba(255, 255, 255, 0.84);
       -webkit-
       border: 1px solid var(--glass-border-strong);
@@ -568,7 +568,7 @@
 
     .s1-photo-box {
       position: relative;
-      border-radius: 16px;
+      border-radius: 0px;
       overflow: hidden;
       height: clamp(290px, 47vh, 460px);
       background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
@@ -605,7 +605,7 @@
       margin-left: 16px;
       margin-right: 16px;
       padding: 16px 20px;
-      border-radius: 14px;
+      border-radius: 0px;
       background: rgba(255, 255, 255, 0.94);
       -webkit-
       border: 1px solid var(--glass-border-strong);
@@ -680,7 +680,7 @@
     .service-icon-box {
       width: 36px;
       height: 36px;
-      border-radius: 9px;
+      border-radius: 0px;
       background: #f1f5f9;
       border: 1px solid rgba(8, 7, 7, 0.11);
       display: flex;
@@ -755,7 +755,7 @@
 
     .idea-schematic {
       height: clamp(86px, 12vh, 120px);
-      border-radius: 11px;
+      border-radius: 0px;
       background: #f1f5f9;
       border: 1px solid rgba(8, 7, 7, 0.09);
       display: flex;
@@ -780,7 +780,7 @@
 
     .idea-maturity {
       height: 5px;
-      border-radius: 99px;
+      border-radius: 0px;
       background: rgba(8, 7, 7, 0.09);
       overflow: hidden;
     }
@@ -788,7 +788,7 @@
     .idea-maturity > span {
       display: block;
       height: 100%;
-      border-radius: 99px;
+      border-radius: 0px;
       background: linear-gradient(90deg, var(--brand-sky-bright), var(--brand-red));
     }
 
@@ -848,7 +848,7 @@
     .process-node {
       position: relative;
       padding: clamp(14px, 1.85vh, 20px) clamp(12px, 1vw, 16px);
-      border-radius: 13px;
+      border-radius: 0px;
       background: rgba(255, 255, 255, 0.92);
       border: 1px solid var(--glass-border);
       box-shadow: 0 10px 24px -10px rgba(8, 7, 7, 0.1);
@@ -887,7 +887,7 @@
       font-size: 11.5px;
       font-weight: 700;
       padding: 3px 8px;
-      border-radius: 6px;
+      border-radius: 0px;
       background: rgba(8, 7, 7, 0.08);
       color: var(--ink-primary);
     }
@@ -949,7 +949,7 @@
       text-transform: uppercase;
       color: var(--brand-sky);
       padding: 5px 14px;
-      border-radius: 2px;
+      border-radius: 0px;
       background: var(--brand-sky-soft);
       border: 1px solid var(--brand-sky-border);
     }
@@ -1037,7 +1037,7 @@
     .window-dots span {
       width: 9px;
       height: 9px;
-      border-radius: 50%;
+      border-radius: 0px;
       background: rgba(8, 7, 7, 0.16);
     }
 
@@ -1047,7 +1047,7 @@
 
     .mockup-block {
       padding: clamp(12px, 1.6vh, 16px) 16px;
-      border-radius: 11px;
+      border-radius: 0px;
       background: #f1f5f9;
       border: 1px solid rgba(8, 7, 7, 0.09);
     }
@@ -1081,7 +1081,7 @@
 
     .gantt-track {
       height: 22px;
-      border-radius: 7px;
+      border-radius: 0px;
       background: rgba(8, 7, 7, 0.07);
       position: relative;
       overflow: hidden;
@@ -1091,7 +1091,7 @@
       position: absolute;
       top: 2px;
       bottom: 2px;
-      border-radius: 5px;
+      border-radius: 0px;
       font-family: var(--font-mono);
       font-size: 10px;
       font-weight: 700;
@@ -1144,7 +1144,7 @@
     .cms-logo-box {
       width: 40px;
       height: 40px;
-      border-radius: 11px;
+      border-radius: 0px;
       background: var(--cms-soft, #f1f5f9);
       border: 1px solid var(--cms-border, rgba(8, 7, 7, 0.1));
       display: flex;
@@ -1192,7 +1192,7 @@
       color: var(--ink-muted);
       background: rgba(241, 245, 249, 0.9);
       border: 1px solid rgba(8, 7, 7, 0.09);
-      border-radius: 6px;
+      border-radius: 0px;
       padding: 2px 7px;
       white-space: nowrap;
     }
@@ -1213,7 +1213,7 @@
     .cms-matrix-dot {
       width: 9px;
       height: 9px;
-      border-radius: 50%;
+      border-radius: 0px;
       margin-top: 5px;
       flex-shrink: 0;
     }
@@ -1273,7 +1273,7 @@
 
     .s6-chip {
       padding: 10px 12px;
-      border-radius: 9px;
+      border-radius: 0px;
       background: #f1f5f9;
       border: 1px solid rgba(8, 7, 7, 0.09);
       font-size: clamp(0.82rem, 0.94vw, 0.92rem);
@@ -1287,7 +1287,7 @@
     .s6-chip-dot {
       width: 7px;
       height: 7px;
-      border-radius: 50%;
+      border-radius: 0px;
       background: var(--brand-sky-bright);
       flex-shrink: 0;
     }
@@ -1298,7 +1298,7 @@
     .app-showcase-wrap {
       position: relative;
       padding: 16px;
-      border-radius: 22px;
+      border-radius: 0px;
       background: rgba(255, 255, 255, 0.86);
       -webkit-
       border: 1px solid var(--glass-border-strong);
@@ -1310,7 +1310,7 @@
     }
 
     .app-ui-frame {
-      border-radius: 14px;
+      border-radius: 0px;
       background: #ffffff;
       border: 1px solid rgba(8, 7, 7, 0.11);
       overflow: hidden;
@@ -1335,7 +1335,7 @@
       font-weight: 600;
       color: var(--ink-secondary);
       padding: 4px 12px;
-      border-radius: 7px;
+      border-radius: 0px;
       background: #ffffff;
       border: 1px solid rgba(8, 7, 7, 0.1);
     }
@@ -1358,7 +1358,7 @@
 
     .ui-nav-item {
       padding: 7px 10px;
-      border-radius: 7px;
+      border-radius: 0px;
       font-size: 11.5px;
       font-weight: 600;
       color: var(--ink-muted);
@@ -1388,7 +1388,7 @@
 
     .ui-kpi-box {
       padding: 11px 12px;
-      border-radius: 9px;
+      border-radius: 0px;
       background: #f1f5f9;
       border: 1px solid rgba(8, 7, 7, 0.08);
     }
@@ -1410,7 +1410,7 @@
 
     .ui-chart-box {
       padding: 12px 14px;
-      border-radius: 10px;
+      border-radius: 0px;
       border: 1px solid rgba(8, 7, 7, 0.09);
       background: #ffffff;
       flex: 1;
@@ -1425,7 +1425,7 @@
       gap: 14px;
       align-items: center;
       padding: 10px 14px;
-      border-radius: 13px;
+      border-radius: 0px;
       background: #f1f5f9;
       border: 1px solid rgba(8, 7, 7, 0.09);
     }
@@ -1433,7 +1433,7 @@
     .s6-mini-thumb {
       position: relative;
       height: 60px;
-      border-radius: 9px;
+      border-radius: 0px;
       overflow: hidden;
       background: #e2e8f0;
     }
@@ -1466,7 +1466,7 @@
     .s7-photo-wrap {
       position: relative;
       height: clamp(134px, 21vh, 245px);
-      border-radius: 13px;
+      border-radius: 0px;
       overflow: hidden;
       background: #f1f5f9;
       border: 1px solid rgba(8, 7, 7, 0.09);
@@ -1489,7 +1489,7 @@
 
     .culture-pillar {
       padding: clamp(10px, 1.3vh, 13px) 13px;
-      border-radius: 11px;
+      border-radius: 0px;
       background: #f1f5f9;
       border: 1px solid rgba(8, 7, 7, 0.08);
     }
@@ -1531,7 +1531,7 @@
     .role-emblem {
       width: 40px;
       height: 40px;
-      border-radius: 11px;
+      border-radius: 0px;
       background: #f1f5f9;
       border: 1px solid rgba(8, 7, 7, 0.11);
       display: flex;
@@ -1590,13 +1590,13 @@
       gap: 7px;
       height: 24px;
       padding: 4px;
-      border-radius: 2px;
+      border-radius: 0px;
       background: rgba(8, 7, 7, 0.08);
       border: 1px solid rgba(8, 7, 7, 0.1);
     }
 
     .pay-seg {
-      border-radius: 2px;
+      border-radius: 0px;
       height: 100%;
     }
 
@@ -1743,7 +1743,7 @@
 
     .check-row {
       padding: 11px 13px;
-      border-radius: 10px;
+      border-radius: 0px;
       background: #f1f5f9;
       border: 1px solid rgba(8, 7, 7, 0.08);
       font-size: clamp(0.82rem, 0.94vw, 0.9rem);
@@ -1757,7 +1757,7 @@
     .check-mark {
       width: 20px;
       height: 20px;
-      border-radius: 50%;
+      border-radius: 0px;
       background: var(--brand-emerald-soft);
       color: var(--brand-emerald);
       font-size: 12px;
@@ -1776,7 +1776,7 @@
 
     .support-opt {
       padding: 13px;
-      border-radius: 11px;
+      border-radius: 0px;
       background: #f1f5f9;
       border: 1px solid rgba(8, 7, 7, 0.08);
     }
@@ -1848,7 +1848,7 @@
       align-items: center;
       gap: 9px;
       padding: 14px 28px;
-      border-radius: 12px;
+      border-radius: 0px;
       background: var(--ink-primary);
       color: #ffffff;
       font-size: 0.96rem;
@@ -1868,7 +1868,7 @@
       align-items: center;
       gap: 8px;
       padding: 14px 24px;
-      border-radius: 12px;
+      border-radius: 0px;
       background: #f1f5f9;
       border: 1px solid rgba(8, 7, 7, 0.14);
       color: var(--ink-primary);
@@ -1896,7 +1896,7 @@
 
     .s10-contact-item {
       padding: 14px 16px;
-      border-radius: 13px;
+      border-radius: 0px;
       background: #f1f5f9;
       border: 1px solid rgba(8, 7, 7, 0.08);
     }
@@ -1929,7 +1929,7 @@
       align-items: center;
       gap: 6px;
       padding: 6px 10px;
-      border-radius: 2px;
+      border-radius: 0px;
       background: rgba(255, 255, 255, 0.86);
       -webkit-
       border: 1px solid rgba(8, 7, 7, 0.09);
@@ -1939,7 +1939,7 @@
     .ctrl-btn {
       width: 32px;
       height: 32px;
-      border-radius: 50%;
+      border-radius: 0px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -1975,7 +1975,7 @@
       position: relative;
       width: 7px;
       height: 7px;
-      border-radius: 2px;
+      border-radius: 0px;
       background: rgba(8, 7, 7, 0.18);
       transition: width 0.28s var(--ease-out-expo), background 0.22s ease;
     }
@@ -1995,7 +1995,7 @@
       left: 50%;
       transform: translateX(-50%) translateY(4px);
       padding: 5px 9px;
-      border-radius: 7px;
+      border-radius: 0px;
       background: var(--ink-primary);
       color: #ffffff;
       font-size: 11px;
@@ -2058,7 +2058,7 @@
 
     .overview-card {
       padding: 16px;
-      border-radius: 14px;
+      border-radius: 0px;
       background: rgba(255, 255, 255, 0.95);
       border: 1px solid rgba(8, 7, 7, 0.09);
       box-shadow: 0 8px 24px -12px rgba(8, 7, 7, 0.09);
@@ -2141,7 +2141,7 @@
     .stack-group-dot {
       width: 7px;
       height: 7px;
-      border-radius: 50%;
+      border-radius: 0px;
       background: var(--brand-sky-bright);
     }
 
@@ -2152,7 +2152,7 @@
       color: var(--ink-muted);
       background: rgba(255, 255, 255, 0.85);
       border: 1px solid rgba(8, 7, 7, 0.1);
-      border-radius: 2px;
+      border-radius: 0px;
       padding: 4px 11px;
       white-space: nowrap;
     }
@@ -2199,7 +2199,7 @@
     .tech-logo-box {
       width: 42px;
       height: 42px;
-      border-radius: 11px;
+      border-radius: 0px;
       background: #ffffff;
       border: 1px solid var(--cms-border, rgba(8, 7, 7, 0.12));
       display: flex;
@@ -2354,6 +2354,229 @@
         min-height: 92vh;
       }
     }
+
+    /* ================= RAJTECH BD SWISS ARCHITECTURAL / RETRO-EDITORIAL OVERRIDE ================= */
+    :root {
+      --bg-canvas: #ffffff;
+      --bg-subtle: #fafafa;
+      --ink-primary: #080707;
+      --ink-secondary: #323232;
+      --ink-muted: #52525b;
+      --ink-faint: #71717a;
+      --brand-red: #c4112f;
+      --glass-bg: #ffffff;
+      --glass-bg-strong: #ffffff;
+      --glass-border: #d4d4d8;
+      --glass-border-strong: #080707;
+      --glass-shadow: 3px 3px 0px #e4e4e7;
+      --glass-shadow-hover: 4px 4px 0px #080707;
+      --radius-lg: 0px;
+      --radius-md: 0px;
+      --radius-sm: 0px;
+    }
+
+    *, *::before, *::after {
+      border-radius: 0px !important;
+    }
+
+    /* Clean architectural blueprint grid without fuzzy glass orbs */
+    .ambient-orb {
+      display: none !important;
+    }
+
+    .ambient-grid {
+      background-size: 40px 40px;
+      background-image:
+        linear-gradient(to right, rgba(8, 7, 7, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(8, 7, 7, 0.045) 1px, transparent 1px);
+      mask-image: none;
+      -webkit-mask-image: none;
+    }
+
+    /* Architectural sticky header bar matching RajTech BD navbar */
+    .deck-header {
+      top: 3px;
+      height: 58px;
+      background: #ffffff;
+      border-bottom: 1px solid #e4e4e7;
+      pointer-events: auto;
+    }
+
+    .header-logo-img {
+      height: 30px;
+      width: auto;
+    }
+
+    .s1-logo,
+    .s10-logo {
+      max-height: 46px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .deck-home-btn {
+      background: #ffffff;
+      border: 1px solid #080707;
+      color: #080707;
+      box-shadow: 2px 2px 0px #080707;
+    }
+
+    .deck-home-btn:hover {
+      background: #080707;
+      color: #ffffff;
+      border-color: #080707;
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0px #c4112f;
+    }
+
+    .slide-meta-pill {
+      background: #fafafa;
+      border: 1px solid #080707;
+      box-shadow: 2px 2px 0px #e4e4e7;
+    }
+
+    /* Flat Retro-Editorial Architectural Cards */
+    .glass-card,
+    .s1-visual-card,
+    .s1-float-card,
+    .process-node,
+    .journey-step,
+    .plan-card,
+    .role-card,
+    .milestone-card,
+    .qa-card,
+    .overview-card,
+    .s10-card {
+      background: #ffffff !important;
+      border: 1px solid #d4d4d8 !important;
+      box-shadow: 3px 3px 0px #e4e4e7 !important;
+    }
+
+    .glass-card-hover:hover,
+    .process-node:hover,
+    .process-node.is-selected,
+    .overview-card:hover,
+    .overview-card.current {
+      border-color: #080707 !important;
+      box-shadow: 4px 4px 0px #080707 !important;
+      transform: translate(-1px, -1px);
+    }
+
+    .process-node.is-selected {
+      border-top: 2px solid #c4112f !important;
+      background: #fafafa !important;
+    }
+
+    /* Retro-Editorial Tags, Pills & Badges (0px sharp, mono bordered) */
+    .s1-pill,
+    .cms-tag,
+    .stack-also-pill,
+    .process-detail-bar {
+      background: #fafafa !important;
+      border: 1px solid #d4d4d8 !important;
+      box-shadow: none !important;
+    }
+
+    .s1-pill {
+      border-color: #080707 !important;
+      color: #080707 !important;
+    }
+
+    .s1-pill-dot,
+    .eyebrow-dot {
+      width: 6px !important;
+      height: 6px !important;
+      background: #c4112f !important;
+    }
+
+    /* Primary & Secondary Retro-Editorial Buttons */
+    .btn-primary,
+    .s10-cta-primary {
+      background: #c4112f !important;
+      color: #ffffff !important;
+      border: 1px solid #080707 !important;
+      box-shadow: 3px 3px 0px #080707 !important;
+    }
+
+    .btn-primary:hover,
+    .s10-cta-primary:hover {
+      background: #080707 !important;
+      color: #ffffff !important;
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0px #c4112f !important;
+    }
+
+    .btn-secondary,
+    .s10-cta-secondary {
+      background: #ffffff !important;
+      color: #080707 !important;
+      border: 1px solid #080707 !important;
+      box-shadow: 3px 3px 0px #e4e4e7 !important;
+    }
+
+    .btn-secondary:hover,
+    .s10-cta-secondary:hover {
+      background: #fafafa !important;
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0px #080707 !important;
+    }
+
+    /* Bottom Navigation Dock: Crisp Architectural Toolbar */
+    .deck-nav-dock,
+    .nav-dock {
+      background: #ffffff !important;
+      border: 1px solid #080707 !important;
+      box-shadow: 4px 4px 0px #080707 !important;
+    }
+
+    .nav-btn,
+    .dock-btn {
+      border: 1px solid #e4e4e7;
+      background: #ffffff;
+      color: #080707;
+    }
+
+    .nav-btn:hover:not(:disabled),
+    .dock-btn:hover:not(:disabled) {
+      background: #080707 !important;
+      color: #ffffff !important;
+      border-color: #080707 !important;
+    }
+
+    /* Square / Bar Slide Indicators instead of rounded dots */
+    .dot-btn {
+      width: 14px !important;
+      height: 5px !important;
+      background: #d4d4d8 !important;
+    }
+
+    .dot-btn:hover {
+      background: #080707 !important;
+    }
+
+    .dot-btn.active {
+      width: 24px !important;
+      background: #c4112f !important;
+    }
+
+    /* Overview Modal */
+    .overview-panel {
+      background: #ffffff !important;
+      border: 1px solid #080707 !important;
+      box-shadow: 6px 6px 0px #080707 !important;
+    }
+
+    /* Slide Title Accent & Editorial Rule */
+    .slide-header {
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e4e4e7;
+    }
+
+    .tech-logo-box {
+      border: 1px solid #e4e4e7 !important;
+      background: #ffffff !important;
+      box-shadow: none !important;
+    }
   </style>
 </head>
 <body>
@@ -2369,7 +2592,7 @@
       <div class="header-logo-wrap is-hidden" id="headerLogoWrap">
         <a href="https://rajtechbd.com/" data-logo-home class="logo-home-link" aria-label="Go to RajTechBD landing page" title="Go to RajTechBD Homepage">
         <img
-          src="{{THEME_URI}}/assets/images/rajtechbd-logo.svg"
+          src="https://rajtechbd.com/wp-content/uploads/2024/09/black-logo.png" onerror="this.onerror=null;this.src='{{THEME_URI}}/assets/images/black-logo-1.png';"
           alt="RajTechBD Logo"
           class="header-logo-img"
         />
@@ -2409,7 +2632,7 @@
           <!-- Left Editorial Column -->
           <div>
             <a href="https://rajtechbd.com/" data-logo-home class="logo-home-link stagger stagger-1" aria-label="Go to RajTechBD landing page" title="Go to RajTechBD Homepage"><img
-              src="{{THEME_URI}}/assets/images/rajtechbd-logo.svg"
+              src="https://rajtechbd.com/wp-content/uploads/2024/09/black-logo.png" onerror="this.onerror=null;this.src='{{THEME_URI}}/assets/images/black-logo-1.png';"
               alt="RajTechBD Official Logo"
               class="s1-logo stagger stagger-1"
             /></a>
@@ -3914,7 +4137,7 @@
       <div class="slide-inner">
         <div class="glass-card s10-card">
           <a href="https://rajtechbd.com/" data-logo-home class="logo-home-link stagger stagger-1" aria-label="Go to RajTechBD landing page" title="Go to RajTechBD Homepage"><img
-            src="{{THEME_URI}}/assets/images/rajtechbd-logo.svg"
+            src="https://rajtechbd.com/wp-content/uploads/2024/09/black-logo.png" onerror="this.onerror=null;this.src='{{THEME_URI}}/assets/images/black-logo-1.png';"
             alt="RajTechBD Logo"
             class="s10-logo stagger stagger-1"
           /></a>
