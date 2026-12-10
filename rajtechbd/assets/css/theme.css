@@ -1085,6 +1085,46 @@ html.rajtech-session-active #rajtech-preloader {
 }
 
 /* ================= NESTAPI FRAMEWORK PAGE COMPONENTS ================= */
+.nestapi-nav-logo {
+  height: 16px;
+  width: auto;
+  display: block;
+}
+
+.nestapi-inline-logo {
+  height: 14px;
+  width: auto;
+  display: block;
+}
+
+.nestapi-cta-logo {
+  height: 18px;
+  width: auto;
+  display: block;
+}
+
+.nestapi-hero-logo-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  padding: 0.55rem;
+  background-color: #FFFFFF;
+  border: 1px solid var(--raj-border);
+  border-top: 2px solid var(--raj-crimson);
+  border-radius: var(--raj-radius);
+  box-shadow: 0 8px 20px -12px rgba(8, 7, 7, 0.16);
+  flex-shrink: 0;
+}
+
+.nestapi-hero-logo {
+  width: 100%;
+  height: auto;
+  max-height: 2.35rem;
+  display: block;
+}
+
 .nestapi-inline-code {
   font-family: var(--raj-font-mono);
   font-size: 0.85em;

@@ -454,6 +454,7 @@ function rajtechbd_output_structured_data() {
             'version'             => '0.2.0',
             'description'         => 'Django-inspired domain apps, NestJS-inspired DI and common AOP layers, Prisma ORM, and a full CRUD CLI — built on FastAPI.',
             'url'                 => 'https://nestapi-org.github.io/',
+            'image'               => 'https://raw.githubusercontent.com/shakib5560/NestAPI/main/nestapi.svg',
             'codeRepository'      => 'https://github.com/shakib5560/NestAPI',
             'programmingLanguage' => 'Python 3.11+',
             'license'             => 'https://github.com/shakib5560/NestAPI/blob/main/LICENSE',

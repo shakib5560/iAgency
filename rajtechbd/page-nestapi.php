@@ -17,6 +17,8 @@ $nestapi_site_url   = 'https://nestapi-org.github.io/';
 $nestapi_docs_url   = 'https://nestapi-org.github.io/docs/getting-started';
 $nestapi_github_url = 'https://github.com/shakib5560/NestAPI';
 $nestapi_pypi_url   = 'https://pypi.org/project/nestapi-framework/';
+$nestapi_logo_url   = 'https://raw.githubusercontent.com/shakib5560/NestAPI/main/nestapi.svg';
+$nestapi_logo_local = $theme_uri . '/assets/images/nestapi-logo.svg';
 $contributor_url    = 'https://shamiulshakib.me/';
 
 // Check if page is edited with or previewed in Elementor
@@ -73,13 +75,32 @@ else :
 
         <!-- Left Column: Framework Value Proposition -->
         <div class="lg:col-span-6 flex flex-col items-start">
-          <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1.5 rounded-[2px] bg-[#FAFAFA] border border-[#E4E4E7] text-[#323232] text-[11px] font-mono-tag font-bold tracking-[0.08em] uppercase mb-6">
-            <span class="w-1.5 h-1.5 rounded-[1px] bg-[#C4112F]" aria-hidden="true"></span>
-            <span>V0.2.0 &bull; DJANGO-INSPIRED APPS + NESTJS ARCHITECTURE &bull; PEP 561</span>
+          <!-- Official NestAPI Brand Emblem Lockup -->
+          <div class="flex flex-wrap items-center gap-4 mb-6">
+            <div class="nestapi-hero-logo-box">
+              <img src="<?php echo esc_url( $nestapi_logo_url ); ?>"
+                   alt="NestAPI Official Logo"
+                   width="54"
+                   height="40"
+                   decoding="async"
+                   fetchpriority="high"
+                   class="nestapi-hero-logo object-contain"
+                   style="aspect-ratio: 1138 / 838;"
+                   onerror="this.onerror=null;this.src='<?php echo esc_url( $nestapi_logo_local ); ?>';">
+            </div>
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="text-lg font-extrabold text-[#080707] tracking-tight leading-none">NestAPI</span>
+                <span class="px-2 py-1 rounded-[2px] bg-[#080707] text-white text-[10px] font-mono-tag font-bold uppercase tracking-wider leading-none">v0.2.0</span>
+              </div>
+              <div class="text-[11px] font-mono-tag font-bold text-[#71717A] uppercase tracking-wider">
+                Django-Inspired Apps + NestJS Architecture &bull; PEP 561
+              </div>
+            </div>
           </div>
 
           <h1 class="text-4xl sm:text-5xl lg:text-[52px] font-extrabold text-[#080707] leading-[1.08] tracking-[-0.035em] mb-5">
-            NestAPI &mdash; Hybrid Architecture for FastAPI.
+            Hybrid Architecture for FastAPI.
           </h1>
 
           <p class="text-base sm:text-[17px] text-[#323232] leading-[1.7] mb-7 max-w-2xl">
@@ -132,7 +153,14 @@ else :
           <div class="nestapi-code-window">
             <div class="nestapi-code-header">
               <div class="flex items-center gap-2.5">
-                <span class="w-1.5 h-1.5 rounded-[1px] bg-[#C4112F]" aria-hidden="true"></span>
+                <img src="<?php echo esc_url( $nestapi_logo_url ); ?>"
+                     alt="NestAPI"
+                     width="19"
+                     height="14"
+                     decoding="async"
+                     class="nestapi-inline-logo shrink-0 object-contain"
+                     style="aspect-ratio: 1138 / 838;"
+                     onerror="this.onerror=null;this.src='<?php echo esc_url( $nestapi_logo_local ); ?>';">
                 <span class="font-mono-tag text-xs font-bold text-white">src/app.py</span>
               </div>
               <div class="flex items-center gap-3">
@@ -691,7 +719,20 @@ app = <span class="nt-cls">NestAPI</span>(title=<span class="nt-str">"NestAPI"</
           <thead>
             <tr>
               <th scope="col">Capability</th>
-              <th scope="col" class="nestapi-col-highlight">NestAPI</th>
+              <th scope="col" class="nestapi-col-highlight">
+                <span class="inline-flex items-center gap-2">
+                  <img src="<?php echo esc_url( $nestapi_logo_url ); ?>"
+                       alt="NestAPI"
+                       width="19"
+                       height="14"
+                       loading="lazy"
+                       decoding="async"
+                       class="nestapi-inline-logo shrink-0 object-contain"
+                       style="aspect-ratio: 1138 / 838;"
+                       onerror="this.onerror=null;this.src='<?php echo esc_url( $nestapi_logo_local ); ?>';">
+                  <span>NestAPI</span>
+                </span>
+              </th>
               <th scope="col">Vanilla FastAPI</th>
               <th scope="col">Django Ninja</th>
               <th scope="col">Litestar</th>
@@ -914,8 +955,16 @@ app = <span class="nt-cls">NestAPI</span>(title=<span class="nt-str">"NestAPI"</
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start pb-12 border-b border-[#27272A]">
         <div class="lg:col-span-7">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-[2px] bg-[#141313] border border-[#27272A] text-white text-[11px] font-mono-tag font-bold uppercase tracking-wider mb-5">
-            <span class="w-1.5 h-1.5 rounded-[1px] bg-[#C4112F]" aria-hidden="true"></span>
+          <div class="inline-flex items-center gap-3 px-3.5 py-2 rounded-[2px] bg-[#141313] border border-[#27272A] text-white text-[11px] font-mono-tag font-bold uppercase tracking-wider mb-5">
+            <img src="<?php echo esc_url( $nestapi_logo_url ); ?>"
+                 alt="NestAPI Logo"
+                 width="24"
+                 height="18"
+                 loading="lazy"
+                 decoding="async"
+                 class="nestapi-cta-logo shrink-0 object-contain"
+                 style="aspect-ratio: 1138 / 838;"
+                 onerror="this.onerror=null;this.src='<?php echo esc_url( $nestapi_logo_local ); ?>';">
             <span>NESTAPI V0.2.0 &bull; MIT LICENSE</span>
           </div>
           <h2 class="text-3xl sm:text-4xl lg:text-[46px] font-extrabold text-white tracking-[-0.03em] leading-[1.1] mb-4">

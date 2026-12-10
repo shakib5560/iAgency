@@ -12,6 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 $theme_uri       = get_template_directory_uri();
 $contact_url     = function_exists( 'rajtechbd_get_page_url' ) ? rajtechbd_get_page_url( 'contact' ) : esc_url( home_url( '/contact/' ) );
 $nestapi_url     = function_exists( 'rajtechbd_get_page_url' ) ? rajtechbd_get_page_url( 'nestapi' ) : esc_url( home_url( '/nestapi/' ) );
+$nestapi_logo    = 'https://raw.githubusercontent.com/shakib5560/NestAPI/main/nestapi.svg';
 $is_nestapi_page = is_page_template( 'page-nestapi.php' ) || is_page( 'nestapi' ) || ( function_exists( 'rajtechbd_is_request_slug' ) && rajtechbd_is_request_slug( array( 'nestapi', 'nestapi-framework' ) ) );
 $is_main_landing = is_front_page() || is_home();
 ?><!DOCTYPE html>
@@ -411,7 +412,14 @@ $is_main_landing = is_front_page() || is_home();
       <div class="flex items-center gap-2.5">
         <!-- NestAPI Open-Source Framework Dedicated Page CTA -->
         <a href="<?php echo $nestapi_url; ?>" class="hidden md:inline-flex items-center gap-2 px-3.5 py-2.5 rounded-[2px] text-xs font-bold font-mono-tag uppercase tracking-wider transition-colors <?php echo $is_nestapi_page ? 'bg-[#080707] border border-[#080707] text-white' : 'bg-[#FAFAFA] border border-[#E4E4E7] text-[#080707] hover:border-[#080707] hover:bg-white'; ?>"<?php echo $is_nestapi_page ? ' aria-current="page"' : ''; ?>>
-          <span class="w-1.5 h-1.5 rounded-[1px] bg-[#C4112F]" aria-hidden="true"></span>
+          <img src="<?php echo esc_url( $nestapi_logo ); ?>"
+               alt="NestAPI Logo"
+               width="22"
+               height="16"
+               decoding="async"
+               class="nestapi-nav-logo shrink-0 object-contain"
+               style="aspect-ratio: 1138 / 838;"
+               onerror="this.onerror=null;this.src='<?php echo esc_url( $theme_uri . '/assets/images/nestapi-logo.svg' ); ?>';">
           <span>NestAPI</span>
         </a>
 
@@ -475,7 +483,15 @@ $is_main_landing = is_front_page() || is_home();
     <!-- Mobile Drawer Footer CTA & Contact -->
     <div class="pt-5 border-t border-[#E4E4E7] space-y-2.5">
       <a href="<?php echo $nestapi_url; ?>" class="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-[2px] text-xs font-bold font-mono-tag uppercase tracking-wider transition-colors <?php echo $is_nestapi_page ? 'bg-[#080707] border border-[#080707] text-white' : 'bg-[#FAFAFA] border border-[#D4D4D8] text-[#080707] hover:border-[#080707]'; ?>"<?php echo $is_nestapi_page ? ' aria-current="page"' : ''; ?>>
-        <span class="w-1.5 h-1.5 rounded-[1px] bg-[#C4112F]" aria-hidden="true"></span>
+        <img src="<?php echo esc_url( $nestapi_logo ); ?>"
+             alt="NestAPI Logo"
+             width="22"
+             height="16"
+             loading="lazy"
+             decoding="async"
+             class="nestapi-nav-logo shrink-0 object-contain"
+             style="aspect-ratio: 1138 / 838;"
+             onerror="this.onerror=null;this.src='<?php echo esc_url( $theme_uri . '/assets/images/nestapi-logo.svg' ); ?>';">
         <span>NestAPI Framework</span>
       </a>
       <a id="rajtechbd-mobile-schedule-btn" href="<?php echo $contact_url; ?>" data-open-meeting-modal class="btn-liquid w-full inline-flex items-center justify-center px-5 py-3 rounded-[2px] font-bold text-xs font-mono-tag uppercase tracking-wider">
