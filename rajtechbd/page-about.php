@@ -169,7 +169,7 @@ else :
             <span class="text-[#C4112F]">Core Lead</span>
           </div>
           <div class="raj-team-photo-frame border-b border-[#E4E4E7]">
-            <img src="https://rajtechbd.com/wp-content/uploads/2026/12/Mohammad-Abid.png" 
+            <img src="https://rajtechbd.com/wp-content/uploads/2026/12/Casual-Developer-Workspace-Portrait1.png" 
                  alt="Mohammad Abid - Lead Software Engineer at RajTech BD Limited" 
                  width="600"
                  height="600"
