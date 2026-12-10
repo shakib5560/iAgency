@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly
 }
 
-define( 'RAJTECHBD_VERSION', '2.0.9' );
+define( 'RAJTECHBD_VERSION', '2.1.0' );
 define( 'RAJTECHBD_DIR', get_template_directory() );
 define( 'RAJTECHBD_URI', get_template_directory_uri() );
 

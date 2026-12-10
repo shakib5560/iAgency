@@ -39,9 +39,23 @@ foreach ( $presentation_paths as $presentation_file ) {
 				header( 'Content-Type: text/html; charset=UTF-8' );
 			}
 
-			// Ensure logo links point to the active WordPress landing page URL.
-			$home_url = esc_url( home_url( '/' ) );
-			$html     = str_replace( 'href="https://rajtechbd.com/" data-logo-home', 'href="' . $home_url . '" data-logo-home', $html );
+			// Ensure logo & back-to-site links point to the active WordPress landing page URL,
+			// and resolve theme asset placeholders for fast external asset loading.
+			$home_url  = esc_url( home_url( '/' ) );
+			$theme_uri = esc_url( RAJTECHBD_URI );
+			$html      = str_replace(
+				array(
+					'href="https://rajtechbd.com/" data-logo-home',
+					'href="https://rajtechbd.com/" data-home-link',
+					'{{THEME_URI}}',
+				),
+				array(
+					'href="' . $home_url . '" data-logo-home',
+					'href="' . $home_url . '" data-home-link',
+					$theme_uri,
+				),
+				$html
+			);
 
 			// Inject the Schedule a Meeting popup modal & assets when enabled.
 			if ( class_exists( 'RajTechBD_Meeting_Frontend' ) && class_exists( 'RajTechBD_Meeting_Settings' ) ) {

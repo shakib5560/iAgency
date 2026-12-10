@@ -94,9 +94,14 @@ else :
                 <span class="px-2 py-1 rounded-[2px] bg-[#080707] text-white text-[10px] font-mono-tag font-bold uppercase tracking-wider leading-none">v0.2.0</span>
               </div>
               <div class="text-[11px] font-mono-tag font-bold text-[#71717A] uppercase tracking-wider">
-                Django-Inspired Apps + NestJS Architecture &bull; PEP 561
+                RajTech BD Go-To Framework &bull; Django-Inspired Apps + NestJS Architecture &bull; PEP 561
               </div>
             </div>
+          </div>
+
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-[2px] bg-[#FAFAFA] border border-[#E4E4E7] text-[11px] font-mono-tag font-bold text-[#080707] uppercase tracking-wider mb-4">
+            <span class="w-1.5 h-1.5 rounded-[1px] bg-[#C4112F]" aria-hidden="true"></span>
+            <span>RajTech BD Flagship Engineering Achievement</span>
           </div>
 
           <h1 class="text-4xl sm:text-5xl lg:text-[52px] font-extrabold text-[#080707] leading-[1.08] tracking-[-0.035em] mb-5">
@@ -104,7 +109,7 @@ else :
           </h1>
 
           <p class="text-base sm:text-[17px] text-[#323232] leading-[1.7] mb-7 max-w-2xl">
-            Django-inspired domain apps, NestJS-inspired Dependency Injection and common AOP layers, first-class Prisma ORM with <code class="nestapi-inline-code">@Transactional()</code>, and a full CRUD CLI &mdash; engineered on top of <strong class="text-[#080707]">FastAPI</strong> and published on PyPI as <code class="nestapi-inline-code">nestapi-framework</code>.
+            <strong class="text-[#080707]">RajTech BD Limited's go-to production framework</strong> and flagship open-source contribution. Built with Django-inspired domain apps, NestJS-inspired Dependency Injection and AOP layers, first-class Prisma ORM with <code class="nestapi-inline-code">@Transactional()</code>, and a full CRUD CLI &mdash; engineered on <strong class="text-[#080707]">FastAPI</strong> and published on PyPI as <code class="nestapi-inline-code">nestapi-framework</code>.
           </p>
 
           <!-- Primary External CTAs -->
@@ -679,6 +684,127 @@ app = <span class="nt-cls">NestAPI</span>(title=<span class="nt-str">"NestAPI"</
     </div>
   </section>
 
+  <!-- ================= 5.5 RAJTECH BD GO-TO FRAMEWORK & CLIENT VALUE ================= -->
+  <section id="rajtech-framework" data-liquid-section class="py-20 lg:py-24 bg-white border-b border-[#E4E4E7] scroll-mt-24">
+    <div class="max-w-[1280px] mx-auto px-6">
+
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div class="max-w-3xl">
+          <div class="inline-flex items-center gap-2 text-xs font-mono-tag font-bold text-[#C4112F] uppercase tracking-[0.14em] mb-2.5">
+            <span class="w-1.5 h-1.5 rounded-[1px] bg-[#C4112F]" aria-hidden="true"></span>
+            <span>RAJTECH BD GO-TO FRAMEWORK &amp; ACHIEVEMENT</span>
+          </div>
+          <h2 class="liquid-text text-3xl sm:text-[40px] font-extrabold tracking-[-0.03em] leading-tight mb-3">
+            Built to Power <span class="liquid-accent">Our Products &amp; Client Systems.</span>
+          </h2>
+          <p class="text-base text-[#323232] leading-relaxed m-0">
+            NestAPI is RajTech BD Limited's proudest open-source engineering contribution &mdash; and our primary go-to backend framework for delivering fast, reliable, and endlessly flexible software.
+          </p>
+        </div>
+        <div class="shrink-0">
+          <span class="inline-flex items-center gap-2 px-4 py-2.5 rounded-[2px] bg-[#080707] text-white font-mono-tag text-xs font-bold uppercase tracking-wider">
+            <span class="w-1.5 h-1.5 rounded-[1px] bg-[#C4112F]" aria-hidden="true"></span>
+            <span>Production Standard at RajTech BD</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="liquid-rail-x mb-12" aria-hidden="true"></div>
+
+      <!-- 4-Pillar Swiss Grid: Achievement, Company Products, Client Solutions, Flexibility -->
+      <div class="swiss-grid grid-cols-1 md:grid-cols-2 rounded-[2px] mb-10 reveal">
+        <article class="cell-liquid bg-white p-7 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-4">
+              <span class="text-[11px] font-mono-tag font-bold text-[#C4112F] uppercase tracking-[0.14em]">01 / ENGINEERING ACHIEVEMENT</span>
+              <span class="px-2 py-1 rounded-[2px] bg-[#FAFAFA] border border-[#E4E4E7] text-[10px] font-mono-tag font-bold text-[#080707] uppercase">PyPI &bull; MIT</span>
+            </div>
+            <h3 class="text-xl font-extrabold text-[#080707] tracking-tight mb-3">
+              A Landmark Contribution to Python Engineering
+            </h3>
+            <p class="text-sm text-[#323232] leading-relaxed mb-5">
+              Created and maintained inside RajTech BD Limited, NestAPI (<code class="nestapi-inline-code">nestapi-framework</code>) bridges the gap between raw FastAPI scripts and enterprise architecture. Published on PyPI with full PEP 561 strict typing, it reflects our team's deep systems engineering standard.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-[#E4E4E7] flex flex-wrap gap-2 text-[11px] font-mono-tag text-[#71717A]">
+            <span class="text-[#080707] font-semibold">Open-Source Flagship</span>
+            <span>&bull;</span>
+            <span>PEP 561 Typed</span>
+            <span>&bull;</span>
+            <span>Battle-Tested Core</span>
+          </div>
+        </article>
+
+        <article class="cell-liquid bg-white p-7 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-4">
+              <span class="text-[11px] font-mono-tag font-bold text-[#C4112F] uppercase tracking-[0.14em]">02 / PRODUCT VELOCITY</span>
+              <span class="px-2 py-1 rounded-[2px] bg-[#FAFAFA] border border-[#E4E4E7] text-[10px] font-mono-tag font-bold text-[#080707] uppercase">In-House Stack</span>
+            </div>
+            <h3 class="text-xl font-extrabold text-[#080707] tracking-tight mb-3">
+              How It Accelerates RajTech BD Products
+            </h3>
+            <p class="text-sm text-[#323232] leading-relaxed mb-5">
+              Every internal SaaS, ERP, and AI platform we build starts with <code class="nestapi-inline-code">nestapi g</code> scaffolding, pre-wired <code class="nestapi-inline-code">JwtModule</code>, <code class="nestapi-inline-code">ConfigModule</code>, and isolated <code class="nestapi-inline-code">@App</code> domain modules. Multiple squads ship features in parallel without architectural drift or setup overhead.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-[#E4E4E7] flex flex-wrap gap-2 text-[11px] font-mono-tag text-[#71717A]">
+            <span class="text-[#080707] font-semibold">Zero Boilerplate</span>
+            <span>&bull;</span>
+            <span>Parallel Squads</span>
+            <span>&bull;</span>
+            <span>Consistent Codebase</span>
+          </div>
+        </article>
+
+        <article class="cell-liquid bg-white p-7 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-4">
+              <span class="text-[11px] font-mono-tag font-bold text-[#C4112F] uppercase tracking-[0.14em]">03 / CLIENT PROBLEM SOLVING</span>
+              <span class="px-2 py-1 rounded-[2px] bg-[#FAFAFA] border border-[#E4E4E7] text-[10px] font-mono-tag font-bold text-[#080707] uppercase">Enterprise SLA</span>
+            </div>
+            <h3 class="text-xl font-extrabold text-[#080707] tracking-tight mb-3">
+              Solving Client Challenges Faster &amp; Safer
+            </h3>
+            <p class="text-sm text-[#323232] leading-relaxed mb-5">
+              Clients need rapid delivery without sacrificing data integrity. NestAPI's <code class="nestapi-inline-code">@Transactional()</code> Unit of Work, request-scoped DataLoader (eliminating N+1 queries), and automatic OpenAPI 3.1 Swagger docs mean fewer production bugs, faster QA sign-off, and effortless client team handover.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-[#E4E4E7] flex flex-wrap gap-2 text-[11px] font-mono-tag text-[#71717A]">
+            <span class="text-[#080707] font-semibold">ACID Transactions</span>
+            <span>&bull;</span>
+            <span>Zero N+1 Queries</span>
+            <span>&bull;</span>
+            <span>Clean Handover</span>
+          </div>
+        </article>
+
+        <article class="cell-liquid bg-white p-7 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-4">
+              <span class="text-[11px] font-mono-tag font-bold text-[#C4112F] uppercase tracking-[0.14em]">04 / FLEXIBLE ARCHITECTURE</span>
+              <span class="px-2 py-1 rounded-[2px] bg-[#FAFAFA] border border-[#E4E4E7] text-[10px] font-mono-tag font-bold text-[#080707] uppercase">MVP to Scale</span>
+            </div>
+            <h3 class="text-xl font-extrabold text-[#080707] tracking-tight mb-3">
+              One Flexible Project for Any Workload
+            </h3>
+            <p class="text-sm text-[#323232] leading-relaxed mb-5">
+              Whether a client needs a lean 3-endpoint MVP, a multi-tenant SaaS, a high-concurrency fintech gateway, or an AI/LLM agentic pipeline, NestAPI adapts without lock-in. It stays 100% compatible with native FastAPI, Starlette, Pydantic v2, and the entire Python AI ecosystem.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-[#E4E4E7] flex flex-wrap gap-2 text-[11px] font-mono-tag text-[#71717A]">
+            <span class="text-[#080707] font-semibold">AI &amp; LLM Ready</span>
+            <span>&bull;</span>
+            <span>Microservices &amp; Monoliths</span>
+            <span>&bull;</span>
+            <span>Zero Lock-In</span>
+          </div>
+        </article>
+      </div>
+
+    </div>
+  </section>
+
   <!-- ================= 6. FRAMEWORK COMPARISON MATRIX ================= -->
   <section id="comparison" data-liquid-section class="py-20 lg:py-24 bg-[#FAFAFA] border-b border-[#E4E4E7] scroll-mt-24">
     <div class="max-w-[1280px] mx-auto px-6">
@@ -686,31 +812,50 @@ app = <span class="nt-cls">NestAPI</span>(title=<span class="nt-str">"NestAPI"</
       <div class="max-w-3xl mb-10">
         <div class="inline-flex items-center gap-2 text-xs font-mono-tag font-bold text-[#C4112F] uppercase tracking-[0.14em] mb-2.5">
           <span class="w-1.5 h-1.5 rounded-[1px] bg-[#C4112F]" aria-hidden="true"></span>
-          <span>FRAMEWORK MATRIX</span>
+          <span>SPEED, RELIABILITY &amp; FRAMEWORK MATRIX</span>
         </div>
         <h2 class="liquid-text text-3xl sm:text-[40px] font-extrabold tracking-[-0.03em] leading-tight mb-3">
-          How NestAPI <span class="liquid-accent">Compares.</span>
+          How NestAPI Compares to <span class="liquid-accent">Django, Laravel &amp; .NET.</span>
         </h2>
         <p class="text-base text-[#323232] leading-relaxed m-0">
-          Enterprise architecture without abandoning FastAPI's ecosystem, performance profile, or OpenAPI 3.1 tooling.
+          Built on async ASGI (<strong class="text-[#080707]">Uvicorn + Starlette + AnyIO</strong>) and Rust-backed <strong class="text-[#080707]">Pydantic v2</strong>, NestAPI delivers higher I/O concurrency than traditional Django or Laravel, rivals compiled .NET Minimal APIs on async workloads, and keeps 100% native Python &amp; AI velocity.
         </p>
       </div>
 
       <div class="liquid-rail-x mb-10" aria-hidden="true"></div>
 
+      <!-- Speed & Reliability Advantage Strip -->
+      <div class="swiss-grid grid-cols-1 md:grid-cols-3 rounded-[2px] mb-10 reveal">
+        <div class="cell-liquid bg-white p-6">
+          <span class="text-[10px] font-mono-tag font-bold text-[#C4112F] uppercase tracking-wider block mb-2">ASYNC THROUGHPUT</span>
+          <h3 class="text-base font-extrabold text-[#080707] mb-1.5">Faster I/O Than Django &amp; Laravel</h3>
+          <p class="text-xs text-[#323232] leading-relaxed m-0">Non-blocking ASGI event loop with Rust-compiled Pydantic v2 validation handles high-concurrency APIs and LLM streaming without WSGI/PHP-FPM worker bottlenecks.</p>
+        </div>
+        <div class="cell-liquid bg-white p-6">
+          <span class="text-[10px] font-mono-tag font-bold text-[#C4112F] uppercase tracking-wider block mb-2">ENTERPRISE RELIABILITY</span>
+          <h3 class="text-base font-extrabold text-[#080707] mb-1.5">Built-In @Transactional() &amp; N+1 Guard</h3>
+          <p class="text-xs text-[#323232] leading-relaxed m-0">Unlike Django, Laravel, or .NET where N+1 protection requires manual tuning, NestAPI ships request-scoped DataLoader, N+1 profiling, and <code class="nestapi-inline-code">contextvars</code> UoW out of the box.</p>
+        </div>
+        <div class="cell-liquid bg-white p-6">
+          <span class="text-[10px] font-mono-tag font-bold text-[#C4112F] uppercase tracking-wider block mb-2">AI-NATIVE FLEXIBILITY</span>
+          <h3 class="text-base font-extrabold text-[#080707] mb-1.5">.NET Structure Without Leaving Python</h3>
+          <p class="text-xs text-[#323232] leading-relaxed m-0">Brings .NET-grade constructor DI and AOP Guards/Interceptors directly into Python &mdash; avoiding the cross-service serialization bridge required by PHP or C# for AI/ML.</p>
+        </div>
+      </div>
+
       <?php
       $matrix_rows = array(
-          array( 'Encapsulated Modules (@Module)', '✓ Built-in', '—', '—', '—' ),
-          array( 'Zero-Boilerplate Constructor DI', '✓ Type-hint driven', 'Manual Depends()', '—', 'Partial' ),
-          array( 'SINGLETON / REQUEST / TRANSIENT', '✓ Built-in', 'Manual', '—', 'Partial' ),
-          array( 'Guards, Interceptors & Exception Filters', '✓ Full AOP', '—', '—', 'Guards only' ),
-          array( 'Prisma ORM + @Transactional()', '✓ contextvars UoW', '—', 'Django ORM', '—' ),
-          array( 'Request-Scoped DataLoader & N+1 Profiler', '✓ Built-in', '—', '—', '—' ),
-          array( 'Strict camelCase Pydantic v2 DTOs', '✓ BaseDTO', 'Manual ConfigDict', '—', '—' ),
-          array( 'Native FastAPI OpenAPI / Swagger UI', '✓ 100% Compatible', '✓ Native', '✓ Built-in', '✓ Built-in' ),
-          array( 'Resource Scaffolding CLI', '✓ nestapi g', '—', '—', '—' ),
-          array( 'Application-Wide Global Modules', '✓ @Global()', '—', '—', '—' ),
-          array( 'Built-in Config & JWT Auth Modules', '✓ ConfigModule / JwtModule', '—', 'Partial', '—' ),
+          array( 'Execution Model & Async Speed', '✓ Native ASGI + AnyIO (Non-blocking)', 'WSGI first (ASGI partial)', 'PHP-FPM / Octane', '✓ Kestrel Async (Compiled)' ),
+          array( 'Validation & Serialization Engine', '✓ Rust-backed Pydantic v2', 'Python DRF Serializers', 'PHP FormRequest', 'System.Text.Json / Fluent' ),
+          array( 'Native AI / ML & Python Ecosystem', '✓ 100% Native (Zero Bridge)', '✓ 100% Native', 'External Bridge / API', 'External Bridge / ML.NET' ),
+          array( 'Modular Domain Apps (@App / @Module)', '✓ Built-in (@App + @Module)', 'Django Apps (No DI)', 'Service Providers', 'Clean Arch / Assemblies' ),
+          array( 'Zero-Boilerplate Constructor DI', '✓ Type-hint driven', '— (Manual wiring)', 'Service Container', '✓ Built-in DI Container' ),
+          array( 'AOP Lifecycle (Guards, Interceptors, Filters)', '✓ Full AOP Pipeline', 'Middleware only', 'Middleware only', 'Filters & Middleware' ),
+          array( 'Transactions & N+1 Query Protection', '✓ @Transactional() + DataLoader', 'atomic() (Manual N+1)', 'DB::transaction() (Manual N+1)', 'EF Core (Manual N+1)' ),
+          array( 'Resource Scaffolding CLI', '✓ nestapi g (Full CRUD)', 'startapp (Basic)', '✓ artisan make:', 'dotnet new / scaffold' ),
+          array( 'Native OpenAPI 3.1 / Swagger UI', '✓ 100% Built-in', 'Plugin (drf-spectacular)', 'Plugin (L5-Swagger)', 'Plugin (Swashbuckle)' ),
+          array( 'Strict End-to-End Type Safety', '✓ PEP 561 + MyPy Strict', 'Optional (django-stubs)', 'Dynamic PHP / PHPStan', '✓ Static C# Typing' ),
+          array( 'Memory Footprint & Flexibility', '✓ Lightweight (MVP to Enterprise)', 'Heavyweight monolith', 'Full-stack monolith', 'Heavier CLR runtime' ),
       );
       ?>
 
@@ -718,7 +863,7 @@ app = <span class="nt-cls">NestAPI</span>(title=<span class="nt-str">"NestAPI"</
         <table class="nestapi-matrix-table">
           <thead>
             <tr>
-              <th scope="col">Capability</th>
+              <th scope="col">Capability &amp; Architecture</th>
               <th scope="col" class="nestapi-col-highlight">
                 <span class="inline-flex items-center gap-2">
                   <img src="<?php echo esc_url( $nestapi_logo_url ); ?>"
@@ -730,12 +875,12 @@ app = <span class="nt-cls">NestAPI</span>(title=<span class="nt-str">"NestAPI"</
                        class="nestapi-inline-logo shrink-0 object-contain"
                        style="aspect-ratio: 3 / 2;"
                        onerror="this.onerror=null;this.src='<?php echo esc_url( $nestapi_logo_local ); ?>';">
-                  <span>NestAPI</span>
+                  <span>NestAPI (RajTech Go-To)</span>
                 </span>
               </th>
-              <th scope="col">Vanilla FastAPI</th>
-              <th scope="col">Django Ninja</th>
-              <th scope="col">Litestar</th>
+              <th scope="col">Django (DRF)</th>
+              <th scope="col">Laravel (PHP)</th>
+              <th scope="col">.NET (ASP.NET Core)</th>
             </tr>
           </thead>
           <tbody>
@@ -745,9 +890,9 @@ app = <span class="nt-cls">NestAPI</span>(title=<span class="nt-str">"NestAPI"</
                 <td class="nestapi-col-highlight font-mono-tag font-bold text-[#080707]">
                   <span class="text-[#C4112F] mr-2">&#10003;</span><?php echo esc_html( ltrim( $row[1], "✓ " ) ); ?>
                 </td>
-                <td class="font-mono-tag text-xs <?php echo ( '—' === $row[2] ) ? 'text-[#A1A1AA]' : 'text-[#323232]'; ?>"><?php echo esc_html( $row[2] ); ?></td>
-                <td class="font-mono-tag text-xs <?php echo ( '—' === $row[3] ) ? 'text-[#A1A1AA]' : 'text-[#323232]'; ?>"><?php echo esc_html( $row[3] ); ?></td>
-                <td class="font-mono-tag text-xs <?php echo ( '—' === $row[4] ) ? 'text-[#A1A1AA]' : 'text-[#323232]'; ?>"><?php echo esc_html( $row[4] ); ?></td>
+                <td class="font-mono-tag text-xs <?php echo ( false !== strpos( $row[2], '—' ) ) ? 'text-[#A1A1AA]' : 'text-[#323232]'; ?>"><?php echo esc_html( $row[2] ); ?></td>
+                <td class="font-mono-tag text-xs <?php echo ( false !== strpos( $row[3], '—' ) ) ? 'text-[#A1A1AA]' : 'text-[#323232]'; ?>"><?php echo esc_html( $row[3] ); ?></td>
+                <td class="font-mono-tag text-xs <?php echo ( false !== strpos( $row[4], '—' ) ) ? 'text-[#A1A1AA]' : 'text-[#323232]'; ?>"><?php echo esc_html( $row[4] ); ?></td>
               </tr>
             <?php endforeach; ?>
           </tbody>
@@ -968,10 +1113,10 @@ app = <span class="nt-cls">NestAPI</span>(title=<span class="nt-str">"NestAPI"</
             <span>NESTAPI V0.2.0 &bull; MIT LICENSE</span>
           </div>
           <h2 class="text-3xl sm:text-4xl lg:text-[46px] font-extrabold text-white tracking-[-0.03em] leading-[1.1] mb-4">
-            Start Building Today.
+            Build Faster with RajTech BD's Go-To Framework.
           </h2>
           <p class="text-base text-[#A1A1AA] leading-relaxed max-w-2xl mb-8">
-            Your next production-ready FastAPI application starts with a better architecture. Explore the open-source framework or partner with <strong class="text-white">RajTech BD Limited</strong> to architect custom Python &amp; AI backends.
+            From internal SaaS products to mission-critical client platforms, NestAPI powers <strong class="text-white">RajTech BD Limited's</strong> fastest, most reliable Python &amp; AI backends. Explore the open-source framework or partner with our engineering team to build yours.
           </p>
           <div class="flex flex-wrap items-center gap-3">
             <a href="<?php echo esc_url( $nestapi_docs_url ); ?>" target="_blank" rel="noopener noreferrer" class="btn-liquid inline-flex items-center gap-2 px-6 py-3.5 rounded-[2px] font-bold text-sm">
